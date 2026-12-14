@@ -257,7 +257,7 @@ ${ORDER.map((s, i) => { const m = model(s); return `
     ${split('h2', 'big vrow__name', m.name, `id="vr-${s}"`)}
     <p class="vrow__tag" data-a>${m.tag}</p>
     <ul class="chips" data-a><li>${m.kind}</li>${m.variants[0].engine !== TBC ? `<li>${m.variants[0].engine.replace('Petrol', 'petrol').replace('Diesel', 'diesel')}</li>` : ''}<li>${m.variants.length} ${m.variants.length > 1 ? 'variants' : 'variant'}</li></ul>
-    <div class="vrow__cta" data-a>${btn(s + '.html', 'Explore Model')} ${btn('contact.html?vehicle=' + encodeURIComponent(model(s).name), 'Download brochure', 'btn--line', `data-brochure="${s}" data-label="Download brochure"`)}</div>
+    <div class="vrow__cta" data-a>${btn(s + '.html', 'Explore Model')}</div>
   </div>
   ${i === 2 ? `<figure class="vrow__car" data-car>${img(m.cut, m.name, 520, Math.round(520 * m.cutAr))}${wheelDiscs(m)}</figure>` : ""}
 </section>`; }).join('')}
@@ -623,7 +623,7 @@ page('article.html', {
   <div class="art__figure wrap"><figure class="clip" data-clip id="artFig"></figure></div>
   <div class="art__body wrap"><div class="prose" id="artBody"></div></div>
 </article>
-<section class="strip strip--light"><div class="wrap strip__in"><div>${eyebrow('Keep reading')}<h2 class="h2">More from Mitsubishi</h2></div><div>${btn('media.html', 'News &amp; events')} ${btn('blog.html', 'Blog', 'btn--ghost', 'id="artBlogBtn"')}</div></div></section>`,
+<section class="strip strip--light"><div class="wrap strip__in"><div>${eyebrow('Keep reading')}<h2 class="h2">More from Mitsubishi</h2></div><div>${btn('media.html', 'News &amp; events')}</div></div></section>`,
   after: `<script>window.MMK_ARTICLES=${JSON.stringify({ news: NEWS, blog: BLOG })};</script>`
 });
 
