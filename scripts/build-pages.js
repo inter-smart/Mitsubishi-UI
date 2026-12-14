@@ -134,7 +134,6 @@ const footer = () => `
             <li><a href="${SOCIAL.facebook}" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a></li>
             <li><a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a></li>
             <li><a href="${SOCIAL.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></li>
-            <li><a data-social="youtube" aria-disabled="true" aria-label="YouTube"><svg class="ic"><use href="#i-youtube"/></svg></a></li>
           </ul>
         </div>
         <nav class="footer__grid" aria-label="Footer">
@@ -265,7 +264,7 @@ ${ORDER.map((s, i) => { const m = model(s); return `
 <section class="strip">
   <div class="wrap strip__in"><div>${eyebrow('Find your fit')}${split('h2', 'h2', 'Compare the variants')}<p class="lede" data-a>Put engines, drivetrains and trims side by side before you decide.</p></div><div data-a>${btn('compare.html', 'Compare variants')}</div></div>
 </section>
-${ctaBand({ title: 'Test the range', text: 'Speak to our team about the vehicle that suits you.', imgSrc: 'assets/img/drive.webp' })}`
+${ctaBand({ title: 'Make an Enquiry', text: 'Speak to our team about the vehicle that suits you.', imgSrc: 'assets/img/drive.webp' })}`
 });
 
 /* ======================================================================== VEHICLE DETAIL ===== */

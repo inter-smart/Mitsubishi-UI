@@ -3709,9 +3709,27 @@ button.ccar__link {
 }
 
 @media (max-width: 1023px) {
-  .hs__car {
-    display: none;
+  /* room above the track so the timeline dots and their glow are not clipped by its sideways scroll */
+  .hs__track--tl {
+    padding-top: 12px;
   }
+
+  .hist .hs__pin {
+    padding-bottom: 110px;
+  }
+
+  .hist .hs__bar {
+    display: block;
+  }
+
+  .hs__car {
+    width: 150px;
+    bottom: -10px;
+  }
+}
+
+.no-js .hist .hs__bar {
+  display: none;
 }
 
 /* ---- model page: XFORCE-style layout ---- */
@@ -6848,32 +6866,30 @@ html {
   padding-top: 18px;
 }
 
-/* article: text panel and image share the same width */
-.art__figure.wrap,
-.art__body.wrap {
-  max-width: var(--max);
+/* article: image stays at container width; the white text area and closing strip run edge to edge,
+   with their content lined up with the image */
+.art {
+  background: var(--paper);
 }
 
-.art__body.wrap {
-  width: calc(100% - 2 * var(--pad));
-  max-width: calc(var(--max) - 2 * var(--pad));
-  padding-inline: clamp(20px, 3.5vw, 56px);
+.art__figure.wrap {
+  max-width: var(--max);
+  margin-top: clamp(20px, 3vw, 44px);
+}
+
+.art__body.wrap,
+.strip--light {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   box-sizing: border-box;
+  padding-inline: max(var(--pad), (100% - var(--max)) / 2 + var(--pad));
 }
 
 .art__body .prose {
   max-width: none;
   width: 100%;
   margin-inline: 0;
-}
-
-/* article: the closing white strip has the same width as the image and text panel above it */
-.strip--light {
-  width: calc(100% - 2 * var(--pad));
-  max-width: calc(var(--max) - 2 * var(--pad));
-  margin-inline: auto;
-  box-sizing: border-box;
-  padding-inline: clamp(20px, 3.5vw, 56px);
 }
 
 .strip--light>.wrap {
@@ -7131,4 +7147,45 @@ html {
   place-items: center start;
   text-align: left;
   padding-inline: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+}
+/* ---- mobile fixes ---- */
+@media (max-width: 899px) {
+  /* About "The group": let the column shrink to the screen so text is not cut off on narrow phones */
+  .grp__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grp__grid>* {
+    min-width: 0;
+  }
+
+  /* bigger tap areas; the padding is cancelled by negative margin so the layout does not move */
+  .crumb a,
+  .ccar__act .ccar__link {
+    display: inline-block;
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+
+  .back,
+  .office2__map {
+    min-height: 32px;
+  }
+
+  .legal__more a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  /* gallery dots: 25px tall to tap, still drawn as a 3px bar */
+  .gslide__dots button,
+  .gslide__dots button[aria-current="true"] {
+    height: 25px;
+    padding-block: 11px;
+    background-clip: content-box;
+  }
+
+  .nextm span {
+    font-size: 11px;
+  }
 }

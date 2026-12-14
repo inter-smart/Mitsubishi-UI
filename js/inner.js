@@ -167,36 +167,56 @@
       t.addEventListener('mousemove', e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'rotateY(' + (x * 22) + 'deg) rotateX(' + (-y * 16) + 'deg)'; });
       t.addEventListener('mouseleave', () => { c.style.transform = ''; });
     });
+    /* history timeline: a car drives along the red line. It starts as the previous-generation L200 (1.png), rolls to the centre where it hands over to the new L200 (2.png), then carries on to the end.
+       Returns drive(progress 0..1) and remove() */
+    const historyCar = barEl => {
+      const ERAS = [{ y: '1976', src: 'assets/img/hist-l200-1.webp', w: [[255, 255], [680, 255]], r: 53 }, { y: 'Today', src: 'assets/img/hist-l200-2.webp', w: [[255, 255], [676, 252]], r: 52 }]; // wheel centres / tyre radius in the 847x360 photos
+      const driveCar = document.createElement('div'); driveCar.className = 'hs__car'; driveCar.setAttribute('aria-hidden', 'true');
+      const WK = .84, HR = 360 / 847;
+      driveCar.innerHTML = ERAS.map(e => { const sz = 2 * (e.r / 847) * WK; return `<span class="hs__era"><img src="${e.src}" alt="" width="847" height="360" decoding="async"><em>${e.y}</em>` + e.w.map(([cx, cy]) => { const fx = cx / 847, fy = cy / 360; return `<i class="wheel" aria-hidden="true" style="left:${fx * 100}%;top:${fy * 100}%;width:${sz * 100}%;background-image:url(${e.src});background-size:${100 / sz}% auto;background-position:${(sz / 2 - fx) / (sz - 1) * 100}% ${(sz / 2 - fy * HR) / (sz - HR) * 100}%"></i>`; }).join('') + `</span>`; }).join('');
+      barEl.appendChild(driveCar);
+      const eras = [...driveCar.children], wheels = $$('.wheel', driveCar);
+      gsap.set(wheels, { xPercent: -50, yPercent: -50 });
+      const drive = p => {
+        const cw = driveCar.offsetWidth, x = p * (barEl.clientWidth - cw); // car width comes from CSS (smaller on phones)
+        driveCar.style.transform = 'translateX(' + x + 'px)';
+        gsap.set(wheels, { rotation: x / (52 / 847 * cw) * 57.2958 }); // rolls without slip: angle = distance / tyre radius
+        const k = Math.max(0, Math.min(1, (p - .46) / .08)); // hand-over at the centre
+        eras[0].style.opacity = 1 - k; eras[1].style.opacity = k;
+      };
+      drive(0);
+      return { drive, remove: () => driveCar.remove() };
+    };
     // pinned horizontal storytelling (desktop)
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
+      const cars = [];
       $$('[data-hs]').forEach(sec => {
         const track = $('[data-hs-track]', sec), bar = $('[data-hs-bar]', sec), now = $('[data-hs-now]', sec), n = track.children.length;
         const dist = () => Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft) * 2);
-        /* history timeline: a car drives along the red line. It starts as the previous-generation L200 (1.png), rolls to the centre where it hands over to the new L200 (2.png), then carries on to the end */
-        let driveCar = null;
-        const CW = 240; // car width in px (the photos are 847x360)
-        if (bar && track.classList.contains('hs__track--tl')) {
-          const barEl = bar.parentElement;
-          const ERAS = [{ y: '1976', src: 'assets/img/hist-l200-1.webp', w: [[255, 255], [680, 255]], r: 53 }, { y: 'Today', src: 'assets/img/hist-l200-2.webp', w: [[255, 255], [676, 252]], r: 52 }]; // wheel centres / tyre radius in the 847x360 photos
-          driveCar = document.createElement('div'); driveCar.className = 'hs__car'; driveCar.setAttribute('aria-hidden', 'true');
-          const WK = .84, HR = 360 / 847;
-          driveCar.innerHTML = ERAS.map(e => { const sz = 2 * (e.r / 847) * WK; return `<span class="hs__era"><img src="${e.src}" alt="" width="847" height="360" decoding="async"><em>${e.y}</em>` + e.w.map(([cx, cy]) => { const fx = cx / 847, fy = cy / 360; return `<i class="wheel" aria-hidden="true" style="left:${fx * 100}%;top:${fy * 100}%;width:${sz * 100}%;background-image:url(${e.src});background-size:${100 / sz}% auto;background-position:${(sz / 2 - fx) / (sz - 1) * 100}% ${(sz / 2 - fy * HR) / (sz - HR) * 100}%"></i>`; }).join('') + `</span>`; }).join('');
-          barEl.appendChild(driveCar);
-        }
-        const eras = driveCar ? [...driveCar.children] : [];
-        const wheels = driveCar ? $('.wheel', driveCar) : [];
-        if (wheels.length) gsap.set(wheels, { xPercent: -50, yPercent: -50 });
-        const drive = p => {
-          driveCar.style.transform = 'translateX(' + p * (bar.parentElement.clientWidth - CW) + 'px)';
-          const spin = p * (bar.parentElement.clientWidth - CW) / (52 / 847 * CW) * 57.2958; gsap.set(wheels, { rotation: spin }); // rolls without slip: angle = distance / tyre radius
-          const k = Math.max(0, Math.min(1, (p - .46) / .08)); // hand-over at the centre
-          eras[0].style.opacity = 1 - k; eras[1].style.opacity = k;
-        };
-        if (driveCar) drive(0);
+        const car = bar && track.classList.contains('hs__track--tl') ? historyCar(bar.parentElement) : null;
+        if (car) cars.push(car);
         gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1,
-          onUpdate: s => { if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; if (driveCar) drive(s.progress); if (now) now.textContent = '0' + (Math.min(n, Math.floor(s.progress * n * .999) + 1)); } } });
+          onUpdate: s => { if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; if (car) car.drive(s.progress); if (now) now.textContent = '0' + (Math.min(n, Math.floor(s.progress * n * .999) + 1)); } } });
       });
+      return () => cars.forEach(c => c.remove());
+    });
+    // phones / tablets: the timeline is swiped sideways, so the swipe drives the car, the red line and the counter
+    mm.add('(max-width: 1023px)', () => {
+      const offs = [];
+      $$('[data-hs]').forEach(sec => {
+        const track = $('[data-hs-track]', sec), bar = $('[data-hs-bar]', sec), now = $('[data-hs-now]', sec), n = track.children.length;
+        if (!bar || !track.classList.contains('hs__track--tl')) return;
+        const car = historyCar(bar.parentElement);
+        const update = () => {
+          const max = track.scrollWidth - track.clientWidth, p = max > 0 ? Math.max(0, Math.min(1, track.scrollLeft / max)) : 0;
+          bar.style.transform = 'scaleX(' + p + ')'; car.drive(p);
+          if (now) now.textContent = '0' + (Math.min(n, Math.floor(p * n * .999) + 1));
+        };
+        track.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+        offs.push(() => { track.removeEventListener('scroll', update); removeEventListener('resize', update); car.remove(); bar.style.transform = ''; });
+      });
+      return () => offs.forEach(off => off());
     });
     // scroll progress line
     const prog = document.createElement('div'); prog.className = 'prog'; prog.setAttribute('aria-hidden', 'true'); body.appendChild(prog);
