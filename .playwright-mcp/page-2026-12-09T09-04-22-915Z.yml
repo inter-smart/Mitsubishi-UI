@@ -1,0 +1,184 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e5]:
+    - generic [ref=f1e6]:
+      - link "Mitsubishi Motors Libya, home" [ref=f1e8] [cursor=pointer]:
+        - /url: index.html
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=f1e9]
+      - button "Open menu" [ref=f1e10] [cursor=pointer]
+  - main [ref=f1e13]:
+    - generic [ref=f1e15]:
+      - paragraph [ref=f1e16]: Media
+      - heading "News & Events" [level=1] [ref=f1e17]:
+        - generic [ref=f1e18]: News
+        - generic [ref=f1e20]: "&"
+        - generic [ref=f1e22]: Events
+      - paragraph [ref=f1e25]: What’s new at Mitsubishi.
+    - generic [ref=f1e27]:
+      - article [ref=f1e28]:
+        - 'link "Featured Now Available: The New Mitsubishi L200 Sportero The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis. This vehicle is therefore larger, more powerful, and better equipped, but is still more fuel efficient than the current model. Read more" [ref=f1e29] [cursor=pointer]':
+          - /url: article.html?id=l200-sportero&k=news
+          - figure [ref=f1e30]:
+            - 'img "Now Available: The New Mitsubishi L200 Sportero" [ref=f1e31]'
+          - generic [ref=f1e32]:
+            - paragraph [ref=f1e33]:
+              - generic [ref=f1e34]: Featured
+            - 'heading "Now Available: The New Mitsubishi L200 Sportero" [level=2] [ref=f1e35]':
+              - generic [ref=f1e36]: Now
+              - generic [ref=f1e38]: "Available:"
+              - generic [ref=f1e40]: The
+              - generic [ref=f1e42]: New
+              - generic [ref=f1e44]: Mitsubishi
+              - generic [ref=f1e46]: L200
+              - generic [ref=f1e48]: Sportero
+            - paragraph [ref=f1e50]: The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis. This vehicle is therefore larger, more powerful, and better equipped, but is still more fuel efficient than the current model.
+            - emphasis [ref=f1e51]: Read more
+      - heading "Recent highlights" [level=2] [ref=f1e55]
+      - list [ref=f1e56]:
+        - listitem [ref=f1e57]:
+          - link "Event November 14, 2019 Hot Off The Press! ARIA Week 2019 presented by Mitsubishi Read more" [ref=f1e58] [cursor=pointer]:
+            - /url: article.html?id=aria-week&k=news
+            - figure [ref=f1e59]:
+              - img "Hot Off The Press! ARIA Week 2019 presented by Mitsubishi" [ref=f1e60]
+            - paragraph [ref=f1e61]:
+              - generic [ref=f1e62]: Event
+              - time [ref=f1e63]: November 14, 2019
+            - heading "Hot Off The Press! ARIA Week 2019 presented by Mitsubishi" [level=3] [ref=f1e64]
+            - emphasis [ref=f1e65]: Read more
+        - listitem [ref=f1e68]:
+          - link "News July 25, 2019 Mitsubishi Motors Globally Debuts New Pajero Sport Read more" [ref=f1e69] [cursor=pointer]:
+            - /url: article.html?id=pajero-sport&k=news
+            - figure [ref=f1e70]:
+              - img "Mitsubishi Motors Globally Debuts New Pajero Sport" [ref=f1e71]
+            - paragraph [ref=f1e72]:
+              - generic [ref=f1e73]: News
+              - time [ref=f1e74]: July 25, 2019
+            - heading "Mitsubishi Motors Globally Debuts New Pajero Sport" [level=3] [ref=f1e75]
+            - emphasis [ref=f1e76]: Read more
+        - listitem [ref=f1e79]:
+          - 'link "News Middle East Group: More Than 25 Years with Mitsubishi in Libya Read more" [ref=f1e80] [cursor=pointer]':
+            - /url: article.html?id=over-25-years&k=news
+            - figure [ref=f1e81]:
+              - 'img "Middle East Group: More Than 25 Years with Mitsubishi in Libya" [ref=f1e82]'
+            - paragraph [ref=f1e83]:
+              - generic [ref=f1e84]: News
+            - 'heading "Middle East Group: More Than 25 Years with Mitsubishi in Libya" [level=3] [ref=f1e85]'
+            - emphasis [ref=f1e86]: Read more
+      - generic [ref=f1e89]:
+        - heading "From the blog" [level=2] [ref=f1e90]
+        - link "All articles" [ref=f1e92] [cursor=pointer]:
+          - /url: blog.html
+      - list [ref=f1e95]:
+        - listitem [ref=f1e96]:
+          - link "Blog A Simple Service Checklist to Keep Your Mitsubishi Running Well Read more" [ref=f1e97] [cursor=pointer]:
+            - /url: article.html?id=service-checklist&k=blog
+            - figure [ref=f1e98]:
+              - img "A Simple Service Checklist to Keep Your Mitsubishi Running Well" [ref=f1e99]
+            - paragraph [ref=f1e100]:
+              - generic [ref=f1e101]: Blog
+            - heading "A Simple Service Checklist to Keep Your Mitsubishi Running Well" [level=3] [ref=f1e102]
+            - emphasis [ref=f1e103]: Read more
+        - listitem [ref=f1e106]:
+          - link "Blog Why Genuine Parts Matter for Your Mitsubishi Read more" [ref=f1e107] [cursor=pointer]:
+            - /url: article.html?id=genuine-parts&k=blog
+            - figure [ref=f1e108]:
+              - img "Why Genuine Parts Matter for Your Mitsubishi" [ref=f1e109]
+            - paragraph [ref=f1e110]:
+              - generic [ref=f1e111]: Blog
+            - heading "Why Genuine Parts Matter for Your Mitsubishi" [level=3] [ref=f1e112]
+            - emphasis [ref=f1e113]: Read more
+        - listitem [ref=f1e116]:
+          - link "Blog Getting Your Pickup Ready for a Long Drive Read more" [ref=f1e117] [cursor=pointer]:
+            - /url: article.html?id=long-drive-prep&k=blog
+            - figure [ref=f1e118]:
+              - img "Getting Your Pickup Ready for a Long Drive" [ref=f1e119]
+            - paragraph [ref=f1e120]:
+              - generic [ref=f1e121]: Blog
+            - heading "Getting Your Pickup Ready for a Long Drive" [level=3] [ref=f1e122]
+            - emphasis [ref=f1e123]: Read more
+    - region "Stay in the loop" [ref=f1e126]:
+      - generic [ref=f1e129]:
+        - paragraph [ref=f1e130]: Get in touch
+        - heading "Stay in the loop" [level=2] [ref=f1e131]:
+          - generic [ref=f1e132]: Stay
+          - generic [ref=f1e134]: in
+          - generic [ref=f1e136]: the
+          - generic [ref=f1e138]: loop
+        - paragraph [ref=f1e140]: Ask our team about the latest offers and vehicles.
+        - link "Enquire now" [ref=f1e142] [cursor=pointer]:
+          - /url: contact.html
+  - contentinfo [ref=f1e145]:
+    - generic [ref=f1e146]:
+      - generic [ref=f1e147]:
+        - generic [ref=f1e148]:
+          - link "Mitsubishi Motors Libya" [ref=f1e150] [cursor=pointer]:
+            - /url: index.html
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=f1e151]
+          - list "Social media" [ref=f1e152]:
+            - listitem [ref=f1e153]:
+              - link "Facebook" [ref=f1e154] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=f1e157]:
+              - link "Instagram" [ref=f1e158] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=f1e161]:
+              - link "LinkedIn" [ref=f1e162] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=f1e165]:
+              - generic "YouTube" [ref=f1e166]
+        - navigation "Footer" [ref=f1e169]:
+          - generic [ref=f1e170]:
+            - heading "Explore" [level=3] [ref=f1e171]
+            - list [ref=f1e172]:
+              - listitem [ref=f1e173]:
+                - link "Cars" [ref=f1e174] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=f1e175]:
+                - link "Parts" [ref=f1e176] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=f1e177]:
+                - link "Fleet" [ref=f1e178] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=f1e179]:
+                - link "Media" [ref=f1e180] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=f1e181]:
+            - heading "Company" [level=3] [ref=f1e182]
+            - list [ref=f1e183]:
+              - listitem [ref=f1e184]:
+                - link "About Us" [ref=f1e185] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=f1e186]:
+                - link "Compare" [ref=f1e187] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=f1e188]:
+                - link "Contact Us" [ref=f1e189] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=f1e190]:
+            - heading "Legal information" [level=3] [ref=f1e191]
+            - list [ref=f1e192]:
+              - listitem [ref=f1e193]:
+                - link "Privacy Policy" [ref=f1e194] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=f1e195]:
+                - link "Terms and Conditions" [ref=f1e196] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=f1e197]:
+                - link "Data Protection" [ref=f1e198] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=f1e199]:
+                - link "Legal Disclaimer" [ref=f1e200] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=f1e201]:
+        - paragraph [ref=f1e202]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=f1e203]:
+          - text: "Designed by:"
+          - generic [ref=f1e204]: iNTERSMART
+  - navigation "Quick contact":
+    - link "WhatsApp":
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us":
+      - /url: tel:+218918804961
+    - link "Enquire":
+      - /url: contact.html

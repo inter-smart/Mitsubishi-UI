@@ -1,0 +1,236 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "Mitsubishi Motors Libya, home" [ref=e8] [cursor=pointer]:
+        - /url: index.html
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=e9]
+      - button "Open menu" [ref=e10] [cursor=pointer]
+  - main [ref=e13]:
+    - region "L200" [ref=e14]:
+      - generic [ref=e17]:
+        - navigation "Breadcrumb" [ref=e18]:
+          - link "Home" [ref=e19] [cursor=pointer]:
+            - /url: index.html
+          - generic [ref=e20]: /
+          - link "Cars" [ref=e21] [cursor=pointer]:
+            - /url: vehicles.html
+          - generic [ref=e22]: /
+          - generic [ref=e23]: L200
+        - paragraph [ref=e24]: Pickup · Mitsubishi Motors Libya
+        - heading "L200" [level=1] [ref=e25]
+        - paragraph [ref=e26]: A rugged pickup built for work and adventure.
+        - list [ref=e27]:
+          - listitem [ref=e28]:
+            - generic [ref=e33]: Double cab
+          - listitem [ref=e34]:
+            - generic [ref=e39]: Alloy wheels
+          - listitem [ref=e40]:
+            - generic [ref=e44]: LED tail lamps
+        - generic [ref=e45]:
+          - link "Enquire now" [ref=e46] [cursor=pointer]:
+            - /url: contact.html?vehicle=L200
+          - link "Download brochure" [ref=e47] [cursor=pointer]:
+            - /url: assets/brochures/l200-brochure.pdf
+    - region "Beyond tough" [ref=e48]:
+      - generic [ref=e52]:
+        - paragraph [ref=e53]: Drive
+        - heading "Beyond tough" [level=2] [ref=e54]
+        - paragraph [ref=e55]: Engineered for the harshest conditions, with a 2442 cc diesel tuned for load-carrying and everyday strength.
+        - link "Enquire now" [ref=e57] [cursor=pointer]:
+          - /url: contact.html?vehicle=L200
+    - region "Class-leading cabin" [ref=e58]:
+      - generic [ref=e62]:
+        - paragraph [ref=e63]: Space
+        - heading "Class-leading cabin" [level=2] [ref=e64]
+        - paragraph [ref=e65]: Travel comfortably in the double cab, with generous space and ergonomically designed, high-quality seating.
+        - link "Enquire now" [ref=e67] [cursor=pointer]:
+          - /url: contact.html?vehicle=L200
+    - region "Active safety" [ref=e68]:
+      - generic [ref=e72]:
+        - paragraph [ref=e73]: Control
+        - heading "Active safety" [level=2] [ref=e74]
+        - paragraph [ref=e75]: ABS with brake assist, ESP with traction control and hill start assist come with the GLX.
+        - link "Enquire now" [ref=e77] [cursor=pointer]:
+          - /url: contact.html?vehicle=L200
+    - region "A quiet, comfortable ride" [ref=e78]:
+      - generic [ref=e80]:
+        - paragraph [ref=e81]: Safety
+        - heading "A quiet, comfortable ride" [level=2] [ref=e82]
+        - paragraph [ref=e83]: Strategically placed sound insulation and vibration damping material keep the cabin calm.
+        - link "Explore safety" [ref=e85] [cursor=pointer]:
+          - /url: "#variants"
+      - img "L200" [ref=e87]
+    - region "Explore the L200" [ref=e88]:
+      - generic [ref=e89]:
+        - heading "Explore the L200" [level=2] [ref=e90]
+        - generic [ref=e91]:
+          - tablist "L200 views" [ref=e92]:
+            - tab "Interior" [selected] [ref=e93] [cursor=pointer]
+            - tab "Exterior" [ref=e94] [cursor=pointer]
+          - tabpanel "Interior" [ref=e95]:
+            - region "L200 interior" [ref=e96]:
+              - generic [ref=e97]:
+                - figure [ref=e98]:
+                  - img "L200 interior 1" [ref=e99]
+                - figure [ref=e100]:
+                  - img "L200 interior 2" [ref=e101]
+              - button "Previous image" [disabled]
+              - button "Next image" [disabled]
+    - region "Choose your L200" [ref=e102]:
+      - generic [ref=e103]:
+        - heading "Choose your L200" [level=2] [ref=e104]
+        - paragraph [ref=e105]: Pick a variant to see its specifications.
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - button "Previous variants" [disabled] [ref=e108]
+            - tablist "L200 variants" [ref=e111]:
+              - tab "4WD GLX Diesel Double Cabin" [selected] [ref=e112] [cursor=pointer]
+              - tab "4WD GL Diesel Double Cabin" [ref=e113] [cursor=pointer]
+              - tab "2WD GL Diesel Double Cabin" [ref=e114] [cursor=pointer]
+              - tab "4WD GL Diesel Single Cabin" [ref=e115] [cursor=pointer]
+              - tab "4WD GLS Petrol Double Cabin" [ref=e116] [cursor=pointer]
+              - tab "4WD GL Petrol Double Cabin" [ref=e117] [cursor=pointer]
+              - tab "Sportero Diesel Double Cabin" [ref=e118] [cursor=pointer]
+            - button "Next variants" [ref=e119] [cursor=pointer]
+          - tabpanel "4WD GLX Diesel Double Cabin" [ref=e122]:
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - heading "4WD GLX Diesel Double Cabin" [level=3] [ref=e125]
+                - paragraph [ref=e126]: 2.4L Diesel · Manual · 4WD
+                - link "Compare this variant" [ref=e127] [cursor=pointer]:
+                  - /url: compare.html?m=l200&v=l200-glx
+                - button "Show less" [expanded] [ref=e226] [cursor=pointer]
+              - img "L200 4WD GLX Diesel Double Cabin" [ref=e132]
+            - generic [ref=e228]:
+              - generic [ref=e229]:
+                - heading [level=5] [ref=e230]:
+                  - button "Specification +" [ref=e231] [cursor=pointer]
+                - region "Specification"
+              - generic [ref=e232]:
+                - heading [level=5] [ref=e233]:
+                  - button "Safety −" [expanded] [ref=e234] [cursor=pointer]
+                - region "Safety" [ref=e235]:
+                  - list [ref=e237]:
+                    - listitem [ref=e238]: SRS airbag (Driver) / Prentensioner (Driver) / Force limiter (Driver)
+                    - listitem [ref=e239]: Emergency Stop Signal Systme[ESS] / Brake override system
+                    - listitem [ref=e240]: Anti - lock Braking System [ABS] / Brake assist system
+                    - listitem [ref=e241]: Belt anchor (Adjustable Type)
+                    - listitem [ref=e242]: Electronic Brake force Distribution [EBD] /Anti - theft engine immobilizer
+                    - listitem [ref=e243]: Seat Belt (Rear) 3- piont seatbelt with Emergency Locking
+                    - listitem [ref=e244]: Retractor [ELR] (Both side) ,2 point seat belt (Center)
+                    - listitem [ref=e245]: Front 3- point seatbelt with Emergency Locking Retractor [ ELR]
+              - generic [ref=e246]:
+                - heading [level=5] [ref=e247]:
+                  - button "Interior +" [ref=e248] [cursor=pointer]
+                - region "Interior"
+              - generic [ref=e249]:
+                - heading [level=5] [ref=e250]:
+                  - button "Exterior +" [ref=e251] [cursor=pointer]
+                - region "Exterior"
+          - text: − + + + − + + + − + + + − + + + − + + + − + + +
+    - region "Legal" [ref=e133]:
+      - paragraph [ref=e135]: "Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details. Items marked “On request” are being confirmed."
+    - region "Take the next step" [ref=e136]:
+      - generic [ref=e137]:
+        - heading "Take the next step" [level=2] [ref=e138]
+        - list [ref=e139]:
+          - listitem [ref=e140]:
+            - link "Enquire now Ask our team about the L200." [ref=e141] [cursor=pointer]:
+              - /url: contact.html?vehicle=L200
+              - generic [ref=e142]: Enquire now
+              - generic [ref=e143]: Ask our team about the L200.
+          - listitem [ref=e144]:
+            - link "Download brochure Request the L200 brochure." [ref=e145] [cursor=pointer]:
+              - /url: assets/brochures/l200-brochure.pdf
+              - generic [ref=e146]: Download brochure
+              - generic [ref=e147]: Request the L200 brochure.
+          - listitem [ref=e148]:
+            - link "Compare variants See the variants side by side." [ref=e149] [cursor=pointer]:
+              - /url: compare.html?m=l200
+              - generic [ref=e150]: Compare variants
+              - generic [ref=e151]: See the variants side by side.
+          - listitem [ref=e152]:
+            - link "Contact us Talk to our team about availability." [ref=e153] [cursor=pointer]:
+              - /url: contact.html
+              - generic [ref=e154]: Contact us
+              - generic [ref=e155]: Talk to our team about availability.
+    - link "Next vehicle Outlander" [ref=e156] [cursor=pointer]:
+      - /url: outlander.html
+      - generic [ref=e157]: Next vehicle
+      - generic [ref=e158]: Outlander
+  - contentinfo [ref=e163]:
+    - generic [ref=e164]:
+      - generic [ref=e165]:
+        - generic [ref=e166]:
+          - link "Mitsubishi Motors Libya" [ref=e168] [cursor=pointer]:
+            - /url: index.html
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=e169]
+          - list "Social media" [ref=e170]:
+            - listitem [ref=e171]:
+              - link "Facebook" [ref=e172] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=e175]:
+              - link "Instagram" [ref=e176] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=e179]:
+              - link "LinkedIn" [ref=e180] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=e183]:
+              - generic "YouTube" [ref=e184]
+        - navigation "Footer" [ref=e187]:
+          - generic [ref=e188]:
+            - heading "Explore" [level=3] [ref=e189]
+            - list [ref=e190]:
+              - listitem [ref=e191]:
+                - link "Cars" [ref=e192] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=e193]:
+                - link "Parts" [ref=e194] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=e195]:
+                - link "Fleet" [ref=e196] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=e197]:
+                - link "Media" [ref=e198] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=e199]:
+            - heading "Company" [level=3] [ref=e200]
+            - list [ref=e201]:
+              - listitem [ref=e202]:
+                - link "About Us" [ref=e203] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=e204]:
+                - link "Compare" [ref=e205] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=e206]:
+                - link "Contact Us" [ref=e207] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=e208]:
+            - heading "Legal information" [level=3] [ref=e209]
+            - list [ref=e210]:
+              - listitem [ref=e211]:
+                - link "Privacy Policy" [ref=e212] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=e213]:
+                - link "Terms and Conditions" [ref=e214] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=e215]:
+                - link "Data Protection" [ref=e216] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=e217]:
+                - link "Legal Disclaimer" [ref=e218] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=e219]:
+        - paragraph [ref=e220]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=e221]:
+          - text: "Designed by:"
+          - generic [ref=e222]: iNTERSMART
+  - navigation "Quick contact" [ref=e252]:
+    - link "WhatsApp" [ref=e253] [cursor=pointer]:
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us" [ref=e256] [cursor=pointer]:
+      - /url: tel:+218918804961
+    - link "Enquire" [ref=e259] [cursor=pointer]:
+      - /url: contact.html

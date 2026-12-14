@@ -1,0 +1,343 @@
+- generic [ref=f2e1]:
+  - dialog "إدارة الموافقة" [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link [active] [ref=f2e5] [cursor=pointer]:
+        - /url: https://mitsubishi-motors.com.sa/en/
+        - img "Mitsubishi" [ref=f2e6]
+      - generic [ref=f2e7]: إدارة الموافقة
+    - paragraph [ref=f2e10]: لتقديم أفضل تجربة ممكنة، نستخدم تقنيات مثل ملفات تعريف الارتباط لتخزين معلومات الجهاز والوصول إليها. بموافقتك على هذه التقنيات، سنتمكن من معالجة بيانات مثل سلوك التصفح أو المعرّفات الفريدة على هذا الموقع. قد يؤثر عدم الموافقة أو سحبها سلبًا على بعض الميزات والوظائف.
+    - generic [ref=f2e11]:
+      - button "موافق" [ref=f2e12] [cursor=pointer]
+      - button "رفض" [ref=f2e13] [cursor=pointer]
+      - button "عرض التفضيلات" [ref=f2e14] [cursor=pointer]
+    - list [ref=f2e16]:
+      - listitem [ref=f2e17]:
+        - link "Cookies" [ref=f2e18] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/en/cookies/
+      - listitem [ref=f2e19]:
+        - link "Privacy Policy" [ref=f2e20] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/en/privacy-policy/
+      - listitem
+  - paragraph
+  - generic [ref=f2e24]:
+    - link [ref=f2e26] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/
+      - img "Mitsubishi" [ref=f2e27]
+    - generic [ref=f2e28]:
+      - link "Book Test Drive" [ref=f2e29] [cursor=pointer]:
+        - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+      - button "Open menu" [ref=f2e30] [cursor=pointer]
+  - generic [ref=f2e35]:
+    - heading "Xpander" [level=2] [ref=f2e36]
+    - paragraph [ref=f2e37]: Made for Everyday City Life
+    - generic [ref=f2e38]:
+      - link "Start your 360° tour." [ref=f2e39] [cursor=pointer]:
+        - /url: https://mitsubishi-motors.com.sa/en/360-view/?car_id=3693
+      - link "Request a Quote" [ref=f2e40] [cursor=pointer]:
+        - /url: "#get-price"
+  - main [ref=f2e41]:
+    - generic [ref=f2e44]:
+      - heading "Xpander" [level=2] [ref=f2e45]
+      - generic [ref=f2e46]:
+        - button "Overview" [ref=f2e47] [cursor=pointer]
+        - button "Driving" [ref=f2e48] [cursor=pointer]
+        - button "Exterior" [ref=f2e49] [cursor=pointer]
+        - button "Interior" [ref=f2e50] [cursor=pointer]
+        - button "Safety" [ref=f2e51] [cursor=pointer]
+        - button "Accessories" [ref=f2e52] [cursor=pointer]
+        - button "Full specifications" [ref=f2e53] [cursor=pointer]
+        - button "Compare" [ref=f2e54] [cursor=pointer]
+    - generic [ref=f2e55]:
+      - generic [ref=f2e58]:
+        - generic [ref=f2e60]:
+          - generic [ref=f2e61]:
+            - paragraph [ref=f2e62]: Register your interest now.
+            - heading "Request a quote or the driving experience" [level=2] [ref=f2e63]
+          - paragraph [ref=f2e64]: Fill in your details, and a sales consultant will contact you to schedule your test drive as soon as possible.
+        - generic [ref=f2e67]:
+          - generic [ref=f2e70]:
+            - generic [ref=f2e71] [cursor=pointer]: Choose car *
+            - combobox [aria-hidden] [ref=f2e72]
+            - combobox [ref=f2e75] [cursor=pointer]:
+              - textbox "اختر السيارة" [ref=f2e76]
+              - generic [aria-hidden] [ref=f2e77]: ⌄
+          - generic [ref=f2e80]:
+            - generic [ref=f2e81] [cursor=pointer]: City *
+            - combobox [aria-hidden] [ref=f2e82]
+            - combobox [ref=f2e85] [cursor=pointer]:
+              - textbox "Select an option" [ref=f2e86]
+              - generic [aria-hidden] [ref=f2e87]: ⌄
+          - radiogroup "Nationality *" [ref=f2e90]:
+            - generic "مواطن":
+              - radio "Citizen"
+              - generic [aria-hidden] [ref=f2e92] [cursor=pointer]
+              - generic [ref=f2e93] [cursor=pointer]: Citizen
+            - generic "مقيم":
+              - radio "Resident"
+              - generic [aria-hidden] [ref=f2e94] [cursor=pointer]
+              - generic [ref=f2e95] [cursor=pointer]: Resident
+          - radiogroup "Purchase Type *" [ref=f2e98]:
+            - generic "كاش":
+              - radio "Cash"
+              - generic [aria-hidden] [ref=f2e100] [cursor=pointer]
+              - generic [ref=f2e101] [cursor=pointer]: Cash
+            - generic "تمويل بنكي":
+              - radio "Bank Financing"
+              - generic [aria-hidden] [ref=f2e102] [cursor=pointer]
+              - generic [ref=f2e103] [cursor=pointer]: Bank Financing
+            - generic "تمويل شركات التمويل":
+              - radio "Finance Companies"
+              - generic [aria-hidden] [ref=f2e104] [cursor=pointer]
+              - generic [ref=f2e105] [cursor=pointer]: Finance Companies
+          - radiogroup "Purchase Readiness *" [ref=f2e108]:
+            - generic "خلال شهر":
+              - radio "Within a month"
+              - generic [aria-hidden] [ref=f2e110] [cursor=pointer]
+              - generic [ref=f2e111] [cursor=pointer]: Within a month
+            - generic "خلال شهرين":
+              - radio "Within 2 months"
+              - generic [aria-hidden] [ref=f2e112] [cursor=pointer]
+              - generic [ref=f2e113] [cursor=pointer]: Within 2 months
+            - generic "أكثر من 3 أشهر":
+              - radio "More than 3 months"
+              - generic [aria-hidden] [ref=f2e114] [cursor=pointer]
+              - generic [ref=f2e115] [cursor=pointer]: More than 3 months
+            - generic "استكشاف فقط":
+              - radio "Just exploring"
+              - generic [aria-hidden] [ref=f2e116] [cursor=pointer]
+              - generic [ref=f2e117] [cursor=pointer]: Just exploring
+          - radiogroup "Salary Range *" [ref=f2e120]:
+            - generic "أقل من 4000 ريال":
+              - radio "Less than SAR 4,000"
+              - generic [aria-hidden] [ref=f2e122] [cursor=pointer]
+              - generic [ref=f2e123] [cursor=pointer]: Less than SAR 4,000
+            - generic "من 4000 إلى 14,999 ريال":
+              - radio "SAR 4,000 – 14,999"
+              - generic [aria-hidden] [ref=f2e124] [cursor=pointer]
+              - generic [ref=f2e125] [cursor=pointer]: SAR 4,000 – 14,999
+            - generic "أكثر من 15,000 ريال":
+              - radio "More than SAR 15,000"
+              - generic [aria-hidden] [ref=f2e126] [cursor=pointer]
+              - generic [ref=f2e127] [cursor=pointer]: More than SAR 15,000
+          - radiogroup "Age *" [ref=f2e130]:
+            - generic "من 18 - 30 سنة":
+              - radio "18 – 30 years"
+              - generic [aria-hidden] [ref=f2e132] [cursor=pointer]
+              - generic [ref=f2e133] [cursor=pointer]: 18 – 30 years
+            - generic "من 31 - 55 سنة":
+              - radio "31 – 55 years"
+              - generic [aria-hidden] [ref=f2e134] [cursor=pointer]
+              - generic [ref=f2e135] [cursor=pointer]: 31 – 55 years
+            - generic "56 سنة فأكثر":
+              - radio "56 years and above"
+              - generic [aria-hidden] [ref=f2e136] [cursor=pointer]
+              - generic [ref=f2e137] [cursor=pointer]: 56 years and above
+          - generic [ref=f2e140]:
+            - heading "Contact Information" [level=2] [ref=f2e141]
+            - heading "Please make sure your details are correct so we can contact you on time." [level=3] [ref=f2e142]
+          - generic [ref=f2e145]:
+            - generic: useEmail Address *
+            - textbox "useEmail Address *" [ref=f2e147]:
+              - /placeholder: ""
+          - generic [ref=f2e150]:
+            - generic: useFull Name *
+            - textbox "useFull Name *" [ref=f2e152]:
+              - /placeholder: ""
+          - generic [ref=f2e155]:
+            - generic: usePhone number *
+            - textbox "usePhone number *" [ref=f2e157]:
+              - /placeholder: ""
+          - generic [ref=f2e160]:
+            - generic [ref=f2e161] [cursor=pointer]: The right time to call
+            - listbox [aria-hidden] [ref=f2e162]:
+              - option [ref=f2e163]: 10 AM - 12 PM
+              - option [ref=f2e164]: 12 PM - 03 PM
+              - option [ref=f2e165]: 03 PM - 05 PM
+            - combobox [ref=f2e168] [cursor=pointer]:
+              - list "اختر الوقت المناسب للإتصال" [ref=f2e169]:
+                - listitem [ref=f2e170]: Choose the right time to call.
+              - generic [aria-hidden] [ref=f2e171]: ⌄
+          - generic [ref=f2e174]:
+            - heading "Privacy Review and Consent" [level=2] [ref=f2e175]
+            - heading "Your data will be used by Alesayi Motors only to contact you." [level=3] [ref=f2e176]
+          - generic [ref=f2e180]:
+            - generic:
+              - checkbox
+              - generic [aria-hidden] [ref=f2e181] [cursor=pointer]: ✓
+            - generic [ref=f2e182]:
+              - paragraph [ref=f2e183]:
+                - text: I have read and agree to the
+                - link "Website Terms and Conditions" [ref=f2e184] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/terms-and-conditions/
+                - text: .
+              - button "Show more" [ref=f2e185] [cursor=pointer]
+          - button "Send" [ref=f2e189] [cursor=pointer]
+      - generic [ref=f2e196]:
+        - heading "Driving and Performance" [level=2] [ref=f2e197]
+        - paragraph [ref=f2e198]: The Mitsubishi Xpander combines practical performance with everyday comfort to deliver a balanced driving experience. It offers fuel efficiency and high reliability, with smoothness in the city and stability on long journeys. Its technologies also enhance ease of use and reduce driver fatigue, while its durable design gives you confident, economical driving that suits your daily needs.
+        - button "Discover Driving and Performance" [ref=f2e199] [cursor=pointer]
+      - generic [ref=f2e203]:
+        - heading "Exterior" [level=2] [ref=f2e204]
+        - paragraph [ref=f2e205]: Discover new family adventures in elegant style with the new Mitsubishi Xpander. A sophisticated, dynamic design that turns heads on every road, and reflects a confident presence that matches the admiration it leaves wherever it goes.
+        - button "Discover the Exterior" [ref=f2e206] [cursor=pointer]
+      - generic [ref=f2e209]:
+        - heading "Interior" [level=2] [ref=f2e210]
+        - paragraph [ref=f2e211]: The spacious interior design ensures unmatched comfort for all passengers. Supportive seats for 7 adults, the latest conveniences, and high-quality materials all contribute to an unrivaled driving pleasure.
+        - button "Discover the Interior" [ref=f2e212] [cursor=pointer]
+      - generic [ref=f2e216]:
+        - paragraph [ref=f2e217]: The Mitsubishi Xpander provides a practical level of safety that supports confident everyday driving, through systems that help maintain the vehicle's stability and control in various conditions and improve stopping performance when needed. It also supports smooth starts on inclines, along with alerting the driver to stay focused on long trips, while providing essential occupant protection through built-in safety features.
+        - button "Discover Safety" [ref=f2e218] [cursor=pointer]
+    - generic [ref=f2e224]:
+      - generic [ref=f2e225]:
+        - heading "Book a test drive Xpander" [level=4] [ref=f2e228]
+        - paragraph [ref=f2e229]: Please fill out the test drive booking form.
+        - link "Book Test Drive" [ref=f2e230] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/en/book-drive/?car_id=3693
+      - generic [ref=f2e231]:
+        - paragraph [ref=f2e232]: Everything you need to know about Xpander
+        - link "Download catalog" [ref=f2e234] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/wp-content/uploads/2026/04/26MY_Xpander_LHD_Brochure_En-Ar-2.pdf
+  - generic [ref=f2e238]:
+    - link [ref=f2e239] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+      - img "Test Drive" [ref=f2e240]
+      - text: Test Drive
+    - link [ref=f2e241] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/cars/
+      - img "Choose Your Vehicle" [ref=f2e242]
+      - text: Choose Your Vehicle
+    - link [ref=f2e243] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+      - img "Our Branches" [ref=f2e244]
+      - text: Our Branches
+    - link [ref=f2e245] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/offers/
+      - img "Offers" [ref=f2e246]
+      - text: Offers
+  - contentinfo [ref=f2e247]:
+    - generic [ref=f2e248]:
+      - generic [ref=f2e249]:
+        - generic [ref=f2e250]:
+          - generic [ref=f2e251]:
+            - heading "Cars" [level=4] [ref=f2e252]
+            - navigation "Cars Menu - English" [ref=f2e253]:
+              - list [ref=f2e254]:
+                - listitem [ref=f2e255]:
+                  - link "Destinator" [ref=f2e256] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/destinator/
+                - listitem [ref=f2e257]:
+                  - link "Montero sport" [ref=f2e258] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/montero-sport/
+                - listitem [ref=f2e259]:
+                  - link "Outlander" [ref=f2e260] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/outlander/
+                - listitem [ref=f2e261]:
+                  - link "Xpander Cross" [ref=f2e262] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/xpander-cross/
+                - listitem [ref=f2e263]:
+                  - link "Xpander" [ref=f2e264] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/xpander/
+                - listitem [ref=f2e265]:
+                  - link "Eclipse Cross" [ref=f2e266] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/eclipse-cross/
+                - listitem [ref=f2e267]:
+                  - link "ASX" [ref=f2e268] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/asx/
+                - listitem [ref=f2e269]:
+                  - link "L200" [ref=f2e270] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/l200/
+          - generic [ref=f2e271]:
+            - heading "Purchase" [level=4] [ref=f2e272]
+            - navigation "Buy Footer - English" [ref=f2e273]:
+              - list [ref=f2e274]:
+                - listitem [ref=f2e275]:
+                  - link "Choose your car" [ref=f2e276] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/
+                - listitem [ref=f2e277]:
+                  - link "Our Branches" [ref=f2e278] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+                - listitem [ref=f2e279]:
+                  - link "Book Test Drive" [ref=f2e280] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+                - listitem [ref=f2e281]:
+                  - link "Offers" [ref=f2e282] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/offers/
+          - generic [ref=f2e283]:
+            - heading "Al-Esayi Motors Company" [level=4] [ref=f2e284]
+            - navigation "About - English" [ref=f2e285]:
+              - list [ref=f2e286]:
+                - listitem [ref=f2e287]:
+                  - link "About the Company" [ref=f2e288] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/about-the-company/
+                - listitem [ref=f2e289]:
+                  - link "Our Branches" [ref=f2e290] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+                - listitem [ref=f2e291]:
+                  - link "News" [ref=f2e292] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/news/
+                - listitem [ref=f2e293]:
+                  - link "Contact us" [ref=f2e294] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/contact-us/
+          - generic [ref=f2e295]:
+            - heading "After-Sales Services" [level=4] [ref=f2e296]
+            - navigation "Services Menu - English" [ref=f2e297]:
+              - list [ref=f2e298]:
+                - listitem [ref=f2e299]:
+                  - link "Service Guide" [ref=f2e300] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/service-guide/
+                - listitem [ref=f2e301]:
+                  - link "Service Schedule" [ref=f2e302] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/service-schedule/
+                - listitem [ref=f2e303]:
+                  - link "Book a Service Appointment" [ref=f2e304] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/book-a-service-appointment/
+                - listitem [ref=f2e305]:
+                  - link "Book a Service Appointment - Fuso" [ref=f2e306] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/book-a-service-appointment-fuso/
+                - listitem [ref=f2e307]:
+                  - link "Recall campaigns" [ref=f2e308] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/recall-campaigns/
+        - generic [ref=f2e309]:
+          - figure [ref=f2e311]
+          - list [ref=f2e312]:
+            - listitem [ref=f2e313]:
+              - link "Facebook" [ref=f2e314] [cursor=pointer]:
+                - /url: https://www.facebook.com/AlesayiMotorsOfficial
+            - listitem [ref=f2e318]:
+              - link "Instagram" [ref=f2e319] [cursor=pointer]:
+                - /url: https://www.instagram.com/mitsubishimotorsksa/
+            - listitem [ref=f2e323]:
+              - link "X" [ref=f2e324] [cursor=pointer]:
+                - /url: https://x.com/alesayi_motors/
+            - listitem [ref=f2e328]:
+              - link "Threads" [ref=f2e329] [cursor=pointer]:
+                - /url: https://www.threads.com/@mitsubishimotorsksa?xmt
+            - listitem [ref=f2e333]:
+              - link "TikTok" [ref=f2e334] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@mitsubishiksa
+          - generic [ref=f2e340]:
+            - figure [ref=f2e342]:
+              - link [ref=f2e343] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.otolink.alesayiapp&pcampaignid=web_share
+            - figure [ref=f2e345]:
+              - link [ref=f2e346] [cursor=pointer]:
+                - /url: https://apps.apple.com/eg/app/alesayi-motors/id6444101705
+      - generic [ref=f2e347]:
+        - generic [ref=f2e348]:
+          - generic [ref=f2e349]:
+            - paragraph [ref=f2e350]: © Mitsubishi Motors
+            - paragraph [ref=f2e351]: "2026"
+            - paragraph [ref=f2e352]: All Rights Reserved Al-Esayi Motors
+          - navigation "Legal - English" [ref=f2e353]:
+            - list [ref=f2e354]:
+              - listitem [ref=f2e355]:
+                - link "Privacy Policy" [ref=f2e356] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/privacy-policy/
+              - listitem [ref=f2e357]:
+                - link "Cookies" [ref=f2e358] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/cookies/
+              - listitem [ref=f2e359]:
+                - link "Terms and Conditions" [ref=f2e360] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/terms-and-conditions/
+        - paragraph
+  - paragraph

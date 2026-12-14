@@ -1,0 +1,230 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - link "Mitsubishi Motors Libya, home" [ref=f2e8] [cursor=pointer]:
+        - /url: index.html
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=f2e9]
+      - button "Open menu" [ref=f2e10] [cursor=pointer]
+  - main [ref=f2e13]:
+    - generic [ref=f2e14]:
+      - img "Black Mitsubishi L200 single cab kicking up dust in the mountains" [ref=f2e16]
+      - generic [ref=f2e18]:
+        - paragraph [ref=f2e19]: Fleet solutions
+        - heading "Driving your business further" [level=1] [ref=f2e20]:
+          - generic [ref=f2e21]: Driving
+          - generic [ref=f2e23]: your
+          - generic [ref=f2e25]: business
+          - generic [ref=f2e27]: further
+        - generic [ref=f2e30]:
+          - paragraph [ref=f2e31]: Whether there’s just one employee in your company or 500, there is something in the range to suit.
+          - link "Start your enquiry" [ref=f2e33] [cursor=pointer]:
+            - /url: "#fleet-form"
+    - region "Fleet service" [ref=f2e36]:
+      - generic [ref=f2e38]:
+        - paragraph [ref=f2e39]: From detailed diagnostics to general repair, minor and major services, engine rebuilds, and bodywork, paint and upholstery, our certified Mitsubishi specialists keep your fleet on the road.
+        - paragraph [ref=f2e40]: You get an honest estimate and a full condition report before any work starts, and advice on keeping your vehicles healthy afterwards.
+      - generic [ref=f2e41]:
+        - paragraph [ref=f2e42]: How we help
+        - heading "Fleet service" [level=2] [ref=f2e43]:
+          - generic [ref=f2e44]: Fleet
+          - generic [ref=f2e46]: service
+        - generic [ref=f2e48]:
+          - article [ref=f2e49]:
+            - heading "Tailored business solutions" [level=3] [ref=f2e50]
+            - paragraph [ref=f2e51]: Our hand-picked fleet professionals bring experience, know-how and service skills, with expert knowledge of every car and finance option, plus personalised plans and exclusive deals.
+          - article [ref=f2e52]:
+            - heading "The right car for your business" [level=3] [ref=f2e53]
+            - paragraph [ref=f2e54]: Whether you need a hatchback, SUV, pickup truck or electric car, the team is trained to help you find the best vehicles to create your ideal fleet.
+          - article [ref=f2e55]:
+            - heading "Finance your fleet" [level=3] [ref=f2e56]
+            - paragraph [ref=f2e57]: The team will guide you through the options to find the best way to finance your fleet, so the whole experience stays simple.
+    - region "Choose your fleet" [ref=f2e58]:
+      - generic [ref=f2e59]:
+        - generic [ref=f2e60]:
+          - paragraph [ref=f2e61]: Featured fleet vehicles
+          - heading "Choose your fleet" [level=2] [ref=f2e62]:
+            - generic [ref=f2e63]: Choose
+            - generic [ref=f2e65]: your
+            - generic [ref=f2e67]: fleet
+        - generic [ref=f2e69]:
+          - button "Previous" [ref=f2e70] [cursor=pointer]
+          - button "Next" [ref=f2e73] [cursor=pointer]
+      - list [ref=f2e77]:
+        - listitem [ref=f2e78]:
+          - link [ref=f2e79] [cursor=pointer]:
+            - /url: l200.html
+            - figure [ref=f2e80]:
+              - img "L200"
+            - generic [ref=f2e81]:
+              - text: Pickup
+              - heading "L200" [level=3] [ref=f2e82]
+              - paragraph [ref=f2e83]: A rugged pickup built for work and adventure.
+              - emphasis [ref=f2e84]: Explore Model
+        - listitem [ref=f2e87]:
+          - link [ref=f2e88] [cursor=pointer]:
+            - /url: outlander.html
+            - figure [ref=f2e89]:
+              - img "Outlander"
+            - generic [ref=f2e90]:
+              - text: SUV
+              - heading "Outlander" [level=3] [ref=f2e91]
+              - paragraph [ref=f2e92]: An agile compact SUV for the city and the weekend.
+              - emphasis [ref=f2e93]: Explore Model
+        - listitem [ref=f2e96]:
+          - link [ref=f2e97] [cursor=pointer]:
+            - /url: xpander.html
+            - figure [ref=f2e98]:
+              - img "Xpander"
+            - generic [ref=f2e99]:
+              - text: Family MPV
+              - heading "Xpander" [level=3] [ref=f2e100]
+              - paragraph [ref=f2e101]: A spacious family MPV with room for everyone.
+              - emphasis [ref=f2e102]: Explore Model
+        - listitem [ref=f2e105]:
+          - link [ref=f2e106] [cursor=pointer]:
+            - /url: destinator.html
+            - figure [ref=f2e107]:
+              - img "Destinator"
+            - generic [ref=f2e108]:
+              - text: SUV
+              - heading "Destinator" [level=3] [ref=f2e109]
+              - paragraph [ref=f2e110]: A bold, modern SUV built for the family.
+              - emphasis [ref=f2e111]: Explore Model
+    - region "Start your fleet enquiry" [ref=f2e114]:
+      - generic [ref=f2e115]:
+        - generic [ref=f2e116]:
+          - paragraph [ref=f2e117]: Fleet enquiry
+          - heading "Start your fleet enquiry" [level=2] [ref=f2e118]:
+            - generic [ref=f2e119]: Start
+            - generic [ref=f2e121]: your
+            - generic [ref=f2e123]: fleet
+            - generic [ref=f2e125]: enquiry
+          - paragraph [ref=f2e127]: Tell us about your business and what you need.
+        - generic [ref=f2e128]:
+          - generic [ref=f2e129]:
+            - generic [ref=f2e130]: Company name
+            - textbox "Company name" [ref=f2e131]
+          - generic [ref=f2e132]:
+            - generic [ref=f2e133]: Name *
+            - textbox "Name *" [ref=f2e134]
+          - generic [ref=f2e135]:
+            - generic [ref=f2e136]: Phone number *
+            - textbox "Phone number *" [ref=f2e137]:
+              - /placeholder: +218 ...
+          - generic [ref=f2e138]:
+            - generic [ref=f2e139]: Email *
+            - textbox "Email *" [ref=f2e140]
+          - generic [ref=f2e141]:
+            - generic [ref=f2e142]: Fleet size
+            - textbox "Fleet size" [ref=f2e143]:
+              - /placeholder: e.g. 10 vehicles
+          - generic [ref=f2e144]:
+            - generic [ref=f2e145]: Vehicle type
+            - combobox "Vehicle type" [ref=f2e146]:
+              - option "Select a vehicle" [selected]
+              - option "Destinator"
+              - option "L200"
+              - option "Outlander"
+              - option "Xpander"
+              - option "Pajero Sport"
+          - generic [ref=f2e147]:
+            - generic [ref=f2e148]: Message
+            - textbox "Message" [ref=f2e149]
+          - generic [ref=f2e150]:
+            - checkbox "I agree to the use of my personal data for this enquiry and have read the Privacy Policy." [ref=f2e151]
+            - generic [ref=f2e152]:
+              - text: I agree to the use of my personal data for this enquiry and have read the
+              - link "Privacy Policy" [ref=f2e153] [cursor=pointer]:
+                - /url: privacy-policy.html
+              - text: .
+          - textbox [aria-hidden] [ref=f2e154]
+          - button "Send fleet enquiry" [ref=f2e156] [cursor=pointer]
+    - region "The right car for your business" [ref=f2e160]:
+      - generic [ref=f2e163]:
+        - paragraph [ref=f2e164]: Get in touch
+        - heading "The right car for your business" [level=2] [ref=f2e165]:
+          - generic [ref=f2e166]: The
+          - generic [ref=f2e168]: right
+          - generic [ref=f2e170]: car
+          - generic [ref=f2e172]: for
+          - generic [ref=f2e174]: your
+          - generic [ref=f2e176]: business
+        - paragraph [ref=f2e178]: Talk to the fleet team about the vehicles that fit your work.
+        - link "Enquire now" [ref=f2e180] [cursor=pointer]:
+          - /url: contact.html
+  - contentinfo [ref=f2e183]:
+    - generic [ref=f2e184]:
+      - generic [ref=f2e185]:
+        - generic [ref=f2e186]:
+          - link "Mitsubishi Motors Libya" [ref=f2e188] [cursor=pointer]:
+            - /url: index.html
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=f2e189]
+          - list "Social media" [ref=f2e190]:
+            - listitem [ref=f2e191]:
+              - link "Facebook" [ref=f2e192] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=f2e195]:
+              - link "Instagram" [ref=f2e196] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=f2e199]:
+              - link "LinkedIn" [ref=f2e200] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=f2e203]:
+              - generic "YouTube" [ref=f2e204]
+        - navigation "Footer" [ref=f2e207]:
+          - generic [ref=f2e208]:
+            - heading "Explore" [level=3] [ref=f2e209]
+            - list [ref=f2e210]:
+              - listitem [ref=f2e211]:
+                - link "Cars" [ref=f2e212] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=f2e213]:
+                - link "Parts" [ref=f2e214] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=f2e215]:
+                - link "Fleet" [ref=f2e216] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=f2e217]:
+                - link "Media" [ref=f2e218] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=f2e219]:
+            - heading "Company" [level=3] [ref=f2e220]
+            - list [ref=f2e221]:
+              - listitem [ref=f2e222]:
+                - link "About Us" [ref=f2e223] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=f2e224]:
+                - link "Compare" [ref=f2e225] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=f2e226]:
+                - link "Contact Us" [ref=f2e227] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=f2e228]:
+            - heading "Legal information" [level=3] [ref=f2e229]
+            - list [ref=f2e230]:
+              - listitem [ref=f2e231]:
+                - link "Privacy Policy" [ref=f2e232] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=f2e233]:
+                - link "Terms and Conditions" [ref=f2e234] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=f2e235]:
+                - link "Data Protection" [ref=f2e236] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=f2e237]:
+                - link "Legal Disclaimer" [ref=f2e238] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=f2e239]:
+        - paragraph [ref=f2e240]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=f2e241]:
+          - text: "Designed by:"
+          - generic [ref=f2e242]: iNTERSMART
+  - navigation "Quick contact":
+    - link "WhatsApp":
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us":
+      - /url: tel:+218918804961
+    - link "Enquire":
+      - /url: contact.html

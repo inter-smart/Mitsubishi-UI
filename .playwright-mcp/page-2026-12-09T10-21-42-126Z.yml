@@ -1,0 +1,363 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "Mitsubishi Motors Libya, home" [ref=f3e6] [cursor=pointer]:
+        - /url: "#top"
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=f3e7]
+      - navigation "Primary" [ref=f3e8]:
+        - list [ref=f3e9]:
+          - listitem [ref=f3e10]:
+            - link "Home" [ref=f3e11] [cursor=pointer]:
+              - /url: "#top"
+          - listitem [ref=f3e12]:
+            - link "About Us" [ref=f3e13] [cursor=pointer]:
+              - /url: about.html
+          - listitem [ref=f3e14]:
+            - link "Cars" [ref=f3e15] [cursor=pointer]:
+              - /url: vehicles.html
+          - listitem [ref=f3e18]:
+            - link "Parts" [ref=f3e19] [cursor=pointer]:
+              - /url: parts.html
+          - listitem [ref=f3e20]:
+            - link "Fleet" [ref=f3e21] [cursor=pointer]:
+              - /url: fleet.html
+          - listitem [ref=f3e22]:
+            - link "Compare" [ref=f3e23] [cursor=pointer]:
+              - /url: compare.html
+          - listitem [ref=f3e24]:
+            - link "Media" [ref=f3e25] [cursor=pointer]:
+              - /url: media.html
+          - listitem [ref=f3e26]:
+            - link "Contact Us" [ref=f3e27] [cursor=pointer]:
+              - /url: contact.html
+      - generic [ref=f3e28]:
+        - link "Call +218 918 804 961" [ref=f3e29] [cursor=pointer]:
+          - /url: tel:+218918804961
+          - generic [ref=f3e32]: +218 918 804 961
+        - link "Enquire now" [ref=f3e34] [cursor=pointer]:
+          - /url: "#contact"
+  - main [ref=f3e35]:
+    - region "Drive your Ambition" [ref=f3e36]:
+      - generic [ref=f3e40]:
+        - paragraph [ref=f3e41]: Mitsubishi Motors Libya
+        - heading "Drive your Ambition" [level=1] [ref=f3e42]:
+          - generic [ref=f3e43]: Drive
+          - generic [ref=f3e45]: your
+          - generic [ref=f3e47]: Ambition
+        - generic [ref=f3e49]:
+          - paragraph [ref=f3e50]: Explore the full Mitsubishi range in Libya, from compact city cars to rugged pickups.
+          - generic [ref=f3e51]:
+            - link "Explore the range" [ref=f3e52] [cursor=pointer]:
+              - /url: vehicles.html
+            - link "Make an enquiry" [ref=f3e55] [cursor=pointer]:
+              - /url: "#contact"
+      - link "Scroll to content" [ref=f3e56] [cursor=pointer]:
+        - /url: "#cars"
+        - generic [ref=f3e57]: Scroll
+    - region "Mitsubishi models" [ref=f3e59]:
+      - generic [ref=f3e60]:
+        - region "Mitsubishi models" [ref=f3e61]:
+          - generic [ref=f3e62]:
+            - heading "Destinator" [level=3] [ref=f3e63]
+            - paragraph [ref=f3e64]: Mitsubishi Destinator in the M Line trim.
+            - paragraph [ref=f3e65]: Price upon enquiry
+            - link "Enquire now" [ref=f3e67] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=f3e68]:
+            - tablist "Vehicle information" [ref=f3e69]:
+              - tab "Design" [selected] [ref=f3e70] [cursor=pointer]
+              - tab "Performance" [ref=f3e71] [cursor=pointer]
+              - tab "Safety" [ref=f3e72] [cursor=pointer]
+              - tab "Comfort" [ref=f3e73] [cursor=pointer]
+            - tabpanel "Design" [ref=f3e74]:
+              - generic [ref=f3e75]:
+                - generic [ref=f3e76]:
+                  - term [ref=f3e77]: Model
+                  - definition [ref=f3e78]: Destinator
+                - generic [ref=f3e79]:
+                  - term [ref=f3e80]: Trim
+                  - definition [ref=f3e81]: M Line
+                - generic [ref=f3e82]:
+                  - term [ref=f3e83]: Roof
+                  - definition [ref=f3e84]: Two-tone
+                - generic [ref=f3e85]:
+                  - term [ref=f3e86]: Wheels
+                  - definition [ref=f3e87]: Alloy
+          - generic:
+            - generic:
+              - generic:
+                - img "Destinator"
+          - group "Showcase controls" [ref=f3e88]:
+            - button "Previous model" [ref=f3e89] [cursor=pointer]
+            - button "Next model" [ref=f3e92] [cursor=pointer]
+            - button "Pause automatic rotation" [pressed] [ref=f3e95] [cursor=pointer]
+        - tablist "Select a model" [ref=f3e100]:
+          - tab "Destinator" [selected] [ref=f3e101] [cursor=pointer]
+          - tab "L200" [ref=f3e103] [cursor=pointer]
+          - tab "Outlander" [ref=f3e105] [cursor=pointer]
+          - tab "Xpander" [ref=f3e107] [cursor=pointer]
+          - tab "Pajero Sport" [ref=f3e109] [cursor=pointer]
+    - region "Mitsubishi in Libya" [ref=f3e111]:
+      - generic [ref=f3e120]:
+        - generic [ref=f3e121]:
+          - heading "Mitsubishi in Libya" [level=2] [ref=f3e122]
+          - generic [ref=f3e123]:
+            - button "Previous vehicle" [ref=f3e124] [cursor=pointer]
+            - generic [ref=f3e127]:
+              - button "Show Destinator (01 of 05)" [ref=f3e128] [cursor=pointer]
+              - button "Show L200 (02 of 05)" [ref=f3e129] [cursor=pointer]
+              - button "Show Outlander (03 of 05)" [ref=f3e130] [cursor=pointer]
+              - button "Show Xpander (04 of 05)" [ref=f3e131] [cursor=pointer]
+              - button "Show Pajero Sport (05 of 05)" [ref=f3e132] [cursor=pointer]
+            - button "Next vehicle" [ref=f3e133] [cursor=pointer]
+            - button "Pause automatic sliding" [pressed] [ref=f3e136] [cursor=pointer]
+        - article [ref=f3e140]:
+          - paragraph [ref=f3e141]: SUV
+          - heading "Destinator" [level=3] [ref=f3e142]
+          - paragraph [ref=f3e145]:
+            - generic [aria-hidden] [ref=f3e146]: "161"
+            - generic [aria-hidden] [ref=f3e147]: hp
+          - paragraph [aria-hidden] [ref=f3e148]: Turbocharged engine power
+          - link "Explore vehicle" [ref=f3e150] [cursor=pointer]:
+            - /url: "#cars"
+    - region "Middle East Group has built a strong presence in Libya’s automotive sector through its longstanding relationship with Mitsubishi Motors Corporation, extending over 25 years." [ref=f3e153]:
+      - generic [ref=f3e154]:
+        - generic [ref=f3e155]:
+          - generic [ref=f3e156]:
+            - paragraph [ref=f3e157]: About Us · Distributors over 25 years
+            - heading "Middle East Group has built a strong presence in Libya’s automotive sector through its longstanding relationship with Mitsubishi Motors Corporation, extending over 25 years." [level=2] [ref=f3e158]:
+              - generic [aria-hidden] [ref=f3e159]: Middle
+              - generic [aria-hidden] [ref=f3e160]: East
+              - generic [aria-hidden] [ref=f3e161]: Group
+              - generic [aria-hidden] [ref=f3e162]: has
+              - generic [aria-hidden] [ref=f3e163]: built
+              - generic [aria-hidden] [ref=f3e164]: a
+              - generic [aria-hidden] [ref=f3e165]: strong
+              - generic [aria-hidden] [ref=f3e166]: presence
+              - generic [aria-hidden] [ref=f3e167]: in
+              - generic [aria-hidden] [ref=f3e168]: Libya’s
+              - generic [aria-hidden] [ref=f3e169]: automotive
+              - generic [aria-hidden] [ref=f3e170]: sector
+              - generic [aria-hidden] [ref=f3e171]: through
+              - generic [aria-hidden] [ref=f3e172]: its
+              - generic [aria-hidden] [ref=f3e173]: longstanding
+              - generic [aria-hidden] [ref=f3e174]: relationship
+              - generic [aria-hidden] [ref=f3e175]: with
+              - generic [aria-hidden] [ref=f3e176]: Mitsubishi
+              - generic [aria-hidden] [ref=f3e177]: Motors
+              - generic [aria-hidden] [ref=f3e178]: Corporation,
+              - generic [aria-hidden] [ref=f3e179]: extending
+              - generic [aria-hidden] [ref=f3e180]: over
+              - generic [aria-hidden] [ref=f3e181]: "25"
+              - generic [aria-hidden] [ref=f3e182]: years.
+            - paragraph [ref=f3e183]: Middle East Group offers an unbeaten choice of Mitsubishi passenger cars, SUVs and commercial vehicles, backed by professional customer service and a growing network of hi-tech service centres.
+            - generic [ref=f3e184]:
+              - link "Connect Us" [ref=f3e185] [cursor=pointer]:
+                - /url: "#contact"
+              - link "Explore" [ref=f3e188] [cursor=pointer]:
+                - /url: "#cars"
+          - figure [ref=f3e191]:
+            - img "Mitsubishi pickup driving through a forest trail" [ref=f3e192]
+        - list [ref=f3e193]:
+          - listitem [ref=f3e194]:
+            - strong [ref=f3e195]: "0"
+            - generic [ref=f3e196]: Years creating innovative vehicles
+          - listitem [ref=f3e197]:
+            - strong [ref=f3e198]: "0"
+            - generic [ref=f3e199]: Vehicles in the showcase
+          - listitem [ref=f3e200]:
+            - strong [ref=f3e201]: 0%
+            - generic [ref=f3e202]: Genuine Mitsubishi parts and accessories
+          - listitem [ref=f3e203]:
+            - strong [ref=f3e204]: 0/7
+            - generic [ref=f3e205]: Customer support and assistance
+    - region "Ownership, looked after." [ref=f3e206]:
+      - generic [ref=f3e207]:
+        - generic [ref=f3e209]:
+          - paragraph [ref=f3e210]: Why Mitsubishi Motors Libya
+          - heading "Ownership, looked after." [level=2] [ref=f3e211]
+        - list [ref=f3e212]:
+          - listitem [ref=f3e213]:
+            - heading "Genuine Mitsubishi vehicles" [level=3] [ref=f3e214]
+            - paragraph [ref=f3e215]: Eleven models across hatchback, saloon, SUV, MPV and pickup, each backed by the manufacturer.
+          - listitem [ref=f3e216]:
+            - heading "Service & maintenance" [level=3] [ref=f3e217]
+            - paragraph [ref=f3e218]: Service centres in Al Rai, Fahaheel, Ahmadi and Jahra, with online service booking and warranty information.
+          - listitem [ref=f3e219]:
+            - heading "Genuine spare parts" [level=3] [ref=f3e220]
+            - paragraph [ref=f3e221]: Parts bought at our counters and fitted in Al Mulla service garages are covered by the manufacturer’s warranty for material defects.
+          - listitem [ref=f3e222]:
+            - heading "Customer support" [level=3] [ref=f3e223]
+            - paragraph [ref=f3e224]:
+              - text: Call customer service on
+              - link "+218 918 804 961" [ref=f3e225] [cursor=pointer]:
+                - /url: tel:+218918804961
+              - text: ", between 8am and 8pm, or reach us on WhatsApp. Road assistance is available too."
+    - region "Driving your business further." [ref=f3e226]:
+      - generic [ref=f3e227]:
+        - paragraph [ref=f3e228]: Fleet solutions
+        - heading "Driving your business further." [level=2] [ref=f3e229]
+        - generic [ref=f3e230]:
+          - paragraph [ref=f3e231]: Every business has unique transportation needs. From one vehicle to a complete fleet, our dedicatedteam helps you find the right vehicles to support your daily operations and long-term growth.
+          - link "Explore fleet solutions" [ref=f3e233] [cursor=pointer]:
+            - /url: fleet.html
+    - region "What’s new at Mitsubishi." [ref=f3e236]:
+      - generic [ref=f3e237]:
+        - generic [ref=f3e238]:
+          - paragraph [ref=f3e239]: Media, news & offers
+          - heading "What’s new at Mitsubishi." [level=2] [ref=f3e240]
+          - link "Discover more" [ref=f3e242] [cursor=pointer]:
+            - /url: media.html
+          - figure [aria-hidden] [ref=f3e245]
+        - list [ref=f3e246]:
+          - listitem [ref=f3e247]:
+            - 'link "News Now Available: The New Mitsubishi L200 Sportero The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis." [ref=f3e248]':
+              - /url: article.html?id=l200-sportero&k=news
+              - generic [ref=f3e249]: News
+              - 'heading "Now Available: The New Mitsubishi L200 Sportero" [level=3] [ref=f3e250]'
+              - paragraph [ref=f3e251]: The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis.
+          - listitem [ref=f3e254]:
+            - link "Event Hot Off The Press! ARIA Week 2019 presented by Mitsubishi The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards." [ref=f3e255]:
+              - /url: article.html?id=aria-week&k=news
+              - generic [ref=f3e256]: Event
+              - heading "Hot Off The Press! ARIA Week 2019 presented by Mitsubishi" [level=3] [ref=f3e257]
+              - paragraph [ref=f3e258]: The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards.
+          - listitem [ref=f3e261]:
+            - link "News Mitsubishi Motors Globally Debuts New Pajero Sport Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there." [ref=f3e262]:
+              - /url: article.html?id=pajero-sport&k=news
+              - generic [ref=f3e263]: News
+              - heading "Mitsubishi Motors Globally Debuts New Pajero Sport" [level=3] [ref=f3e264]
+              - paragraph [ref=f3e265]: Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there.
+    - region "Let’s talk cars." [ref=f3e268]:
+      - generic [ref=f3e269]:
+        - generic [ref=f3e270]:
+          - paragraph [ref=f3e271]: Contact us
+          - heading "Let’s talk cars." [level=2] [ref=f3e272]
+          - link "+218 918 804 961 Libya office" [ref=f3e273] [cursor=pointer]:
+            - /url: tel:+218918804961
+            - text: +218 918 804 961
+            - generic [ref=f3e274]: Libya office
+          - list [ref=f3e275]:
+            - listitem [ref=f3e276]:
+              - link "Chat on WhatsApp" [ref=f3e279] [cursor=pointer]:
+                - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+          - generic [ref=f3e281]:
+            - heading "Libya" [level=4] [ref=f3e282]
+            - link [ref=f3e283] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=Swani+Road+Al+Fallah+Street+Tripoli+Libya
+              - generic [ref=f3e284]: P O Box 5166, Swani RoadAl Fallah Street, Tripoli, Libya
+            - paragraph [ref=f3e285]:
+              - link "+218 918 804 961" [ref=f3e286] [cursor=pointer]:
+                - /url: tel:+218918804961
+              - link "+218 925 818 264" [ref=f3e287] [cursor=pointer]:
+                - /url: tel:+218925818264
+        - generic [ref=f3e288]:
+          - heading "Make an enquiry" [level=3] [ref=f3e289]
+          - generic [ref=f3e290]:
+            - generic [ref=f3e291]: Name *
+            - textbox "Name *" [ref=f3e292]
+          - generic [ref=f3e293]:
+            - generic [ref=f3e294]: Phone number *
+            - textbox "Phone number *" [ref=f3e295]:
+              - /placeholder: e.g. 9999 9999
+          - generic [ref=f3e296]:
+            - generic [ref=f3e297]: Email *
+            - textbox "Email *" [ref=f3e298]
+          - generic [ref=f3e299]:
+            - generic [ref=f3e300]: Vehicle of interest
+            - combobox "Vehicle of interest" [ref=f3e301]:
+              - option "Select a vehicle" [selected]
+              - option "Destinator"
+              - option "L200"
+              - option "Outlander"
+              - option "Xpander"
+              - option "Pajero Sport"
+              - option "Not sure yet"
+          - generic [ref=f3e302]:
+            - generic [ref=f3e303]: Message
+            - textbox "Message" [ref=f3e304]
+          - generic [ref=f3e305]:
+            - checkbox "I agree to the use of my personal data for this enquiry and have read the Privacy Policy." [ref=f3e306]
+            - generic [ref=f3e307]:
+              - text: I agree to the use of my personal data for this enquiry and have read the
+              - link "Privacy Policy" [ref=f3e308] [cursor=pointer]:
+                - /url: privacy-policy.html
+              - text: .
+          - textbox [aria-hidden] [ref=f3e309]
+          - button "Submit enquiry" [ref=f3e311] [cursor=pointer]
+  - contentinfo [ref=f3e315]:
+    - generic [ref=f3e316]:
+      - generic [ref=f3e317]:
+        - generic [ref=f3e318]:
+          - link "Mitsubishi Motors Libya" [ref=f3e320] [cursor=pointer]:
+            - /url: "#top"
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=f3e321]
+          - list "Social media" [ref=f3e322]:
+            - listitem [ref=f3e323]:
+              - link "Facebook" [ref=f3e324] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=f3e327]:
+              - link "Instagram" [ref=f3e328] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=f3e331]:
+              - link "LinkedIn" [ref=f3e332] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=f3e335]:
+              - generic "YouTube" [ref=f3e336]
+        - navigation "Footer" [ref=f3e339]:
+          - generic [ref=f3e340]:
+            - heading "Explore" [level=3] [ref=f3e341]
+            - list [ref=f3e342]:
+              - listitem [ref=f3e343]:
+                - link "Cars" [ref=f3e344] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=f3e345]:
+                - link "Parts" [ref=f3e346] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=f3e347]:
+                - link "Fleet" [ref=f3e348] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=f3e349]:
+                - link "Media" [ref=f3e350] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=f3e351]:
+            - heading "Company" [level=3] [ref=f3e352]
+            - list [ref=f3e353]:
+              - listitem [ref=f3e354]:
+                - link "About Us" [ref=f3e355] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=f3e356]:
+                - link "Compare" [ref=f3e357] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=f3e358]:
+                - link "Contact Us" [ref=f3e359] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=f3e360]:
+            - heading "Legal information" [level=3] [ref=f3e361]
+            - list [ref=f3e362]:
+              - listitem [ref=f3e363]:
+                - link "Privacy Policy" [ref=f3e364] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=f3e365]:
+                - link "Terms and Conditions" [ref=f3e366] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=f3e367]:
+                - link "Data Protection" [ref=f3e368] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=f3e369]:
+                - link "Legal Disclaimer" [ref=f3e370] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=f3e371]:
+        - paragraph [ref=f3e372]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=f3e373]:
+          - text: "Designed by:"
+          - generic [ref=f3e374]: iNTERSMART
+  - navigation "Quick contact":
+    - link "WhatsApp":
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us":
+      - /url: tel:+218918804961
+    - link "Enquire":
+      - /url: "#contact"

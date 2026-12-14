@@ -1,0 +1,204 @@
+- generic [active] [ref=f7e1]:
+  - link "Skip to content" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f7e5]:
+    - generic [ref=f7e6]:
+      - link "Mitsubishi Motors Libya, home" [ref=f7e8] [cursor=pointer]:
+        - /url: index.html
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=f7e9]
+      - navigation "Primary" [ref=f7e10]:
+        - list [ref=f7e11]:
+          - listitem [ref=f7e12]:
+            - link "Home" [ref=f7e13] [cursor=pointer]:
+              - /url: index.html
+          - listitem [ref=f7e14]:
+            - link "About Us" [ref=f7e15] [cursor=pointer]:
+              - /url: about.html
+          - listitem [ref=f7e16]:
+            - link "Cars" [ref=f7e17] [cursor=pointer]:
+              - /url: vehicles.html
+          - listitem [ref=f7e20]:
+            - link "Parts" [ref=f7e21] [cursor=pointer]:
+              - /url: parts.html
+          - listitem [ref=f7e22]:
+            - link "Fleet" [ref=f7e23] [cursor=pointer]:
+              - /url: fleet.html
+          - listitem [ref=f7e24]:
+            - link "Compare" [ref=f7e25] [cursor=pointer]:
+              - /url: compare.html
+          - listitem [ref=f7e26]:
+            - link "Media" [ref=f7e27] [cursor=pointer]:
+              - /url: media.html
+          - listitem [ref=f7e28]:
+            - link "Contact Us" [ref=f7e29] [cursor=pointer]:
+              - /url: contact.html
+      - generic [ref=f7e30]:
+        - link "Call +218 918 804 961" [ref=f7e31] [cursor=pointer]:
+          - /url: tel:+218918804961
+          - generic [ref=f7e34]: +218 918 804 961
+        - link "Enquire now" [ref=f7e36] [cursor=pointer]:
+          - /url: contact.html
+  - main [ref=f7e37]:
+    - generic [ref=f7e38]:
+      - heading "We don’t just sell cars We help you choose" [level=2]: We don’t just sell carsWe help you choose
+      - generic [ref=f7e39]:
+        - heading "Compare variants" [level=1] [ref=f7e40]:
+          - generic [ref=f7e41]: Compare
+          - generic [ref=f7e43]: variants
+        - paragraph [ref=f7e46]: Choose up to four vehicles or variants and see exactly what changes, side by side.
+    - region "Vehicle comparison" [ref=f7e47]:
+      - generic [ref=f7e48]:
+        - generic [ref=f7e49]:
+          - generic [ref=f7e50]:
+            - heading "Variant comparison" [level=2] [ref=f7e51]
+            - paragraph [ref=f7e52]: Pick a vehicle, then press + to add up to four of its variants side by side.
+          - generic [ref=f7e53] [cursor=pointer]:
+            - checkbox "Display the differences only" [ref=f7e54]
+            - generic [ref=f7e55]: Display the differences only
+        - generic [ref=f7e57]:
+          - article [ref=f7e58]:
+            - generic [ref=f7e59]:
+              - combobox "Vehicle" [ref=f7e60] [cursor=pointer]:
+                - option "Destinator"
+                - option "L200" [selected]
+                - option "Outlander"
+                - option "Xpander"
+                - option "Pajero Sport"
+              - combobox "Variant 1" [ref=f7e61] [cursor=pointer]:
+                - option "4WD GLX Diesel Double Cabin" [selected]
+                - option "4WD GL Diesel Double Cabin"
+                - option "2WD GL Diesel Double Cabin"
+                - option "4WD GL Diesel Single Cabin"
+                - option "4WD GLS Petrol Double Cabin"
+                - option "4WD GL Petrol Double Cabin"
+                - option "Sportero Diesel Double Cabin"
+            - figure [ref=f7e62]:
+              - img "L200 4WD GLX Diesel Double Cabin" [ref=f7e63]
+            - generic [ref=f7e64]:
+              - heading "L200" [level=3] [ref=f7e65]
+              - paragraph [ref=f7e66]: 4WD GLX Diesel Double Cabin
+            - generic [ref=f7e67]:
+              - link "Enquire" [ref=f7e68] [cursor=pointer]:
+                - /url: contact.html?vehicle=L200
+              - link "Discover L200" [ref=f7e69] [cursor=pointer]:
+                - /url: l200.html
+            - generic [ref=f7e70]:
+              - generic [ref=f7e71]: Engine
+              - generic [ref=f7e72]: 2.4L Diesel
+            - generic [ref=f7e73]:
+              - generic [ref=f7e74]: Fuel
+              - generic [ref=f7e75]: Diesel
+            - generic [ref=f7e76]:
+              - generic [ref=f7e77]: Cylinders
+              - generic [ref=f7e78]: "4"
+            - generic [ref=f7e79]:
+              - generic [ref=f7e80]: Power
+              - generic [ref=f7e81]: 148 HP / 3,500 rpm
+            - generic [ref=f7e82]:
+              - generic [ref=f7e83]: Torque
+              - generic [ref=f7e84]: 330 Nm / 1,500 - 3,000 rpm
+            - generic [ref=f7e85]:
+              - generic [ref=f7e86]: Transmission
+              - generic [ref=f7e87]: Manual
+            - generic [ref=f7e88]:
+              - generic [ref=f7e89]: Drive
+              - generic [ref=f7e90]: 4WD
+            - generic [ref=f7e91]:
+              - generic [ref=f7e92]: Body
+              - generic [ref=f7e93]: Double Cabin
+          - article [ref=f7e94]:
+            - generic [ref=f7e98] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f7e99]: +
+              - generic [ref=f7e100]: Add a variant
+              - combobox "Add a variant to compare" [ref=f7e101]:
+                - option "Add a variant" [selected]
+                - option "4WD GL Diesel Double Cabin"
+                - option "2WD GL Diesel Double Cabin"
+                - option "4WD GL Diesel Single Cabin"
+                - option "4WD GLS Petrol Double Cabin"
+                - option "4WD GL Petrol Double Cabin"
+                - option "Sportero Diesel Double Cabin"
+    - region "Found your variant?" [ref=f7e112]:
+      - generic [ref=f7e115]:
+        - paragraph [ref=f7e116]: Get in touch
+        - heading "Found your variant?" [level=2] [ref=f7e117]:
+          - generic [ref=f7e118]: Found
+          - generic [ref=f7e120]: your
+          - generic [ref=f7e122]: variant?
+        - paragraph [ref=f7e124]: Tell us which one you prefer and we will take it from there.
+        - link "Enquire now" [ref=f7e126] [cursor=pointer]:
+          - /url: contact.html
+  - contentinfo [ref=f7e129]:
+    - generic [ref=f7e130]:
+      - generic [ref=f7e131]:
+        - generic [ref=f7e132]:
+          - link "Mitsubishi Motors Libya" [ref=f7e134] [cursor=pointer]:
+            - /url: index.html
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=f7e135]
+          - list "Social media" [ref=f7e136]:
+            - listitem [ref=f7e137]:
+              - link "Facebook" [ref=f7e138] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=f7e141]:
+              - link "Instagram" [ref=f7e142] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=f7e145]:
+              - link "LinkedIn" [ref=f7e146] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=f7e149]:
+              - generic "YouTube" [ref=f7e150]
+        - navigation "Footer" [ref=f7e153]:
+          - generic [ref=f7e154]:
+            - heading "Explore" [level=3] [ref=f7e155]
+            - list [ref=f7e156]:
+              - listitem [ref=f7e157]:
+                - link "Cars" [ref=f7e158] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=f7e159]:
+                - link "Parts" [ref=f7e160] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=f7e161]:
+                - link "Fleet" [ref=f7e162] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=f7e163]:
+                - link "Media" [ref=f7e164] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=f7e165]:
+            - heading "Company" [level=3] [ref=f7e166]
+            - list [ref=f7e167]:
+              - listitem [ref=f7e168]:
+                - link "About Us" [ref=f7e169] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=f7e170]:
+                - link "Compare" [ref=f7e171] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=f7e172]:
+                - link "Contact Us" [ref=f7e173] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=f7e174]:
+            - heading "Legal information" [level=3] [ref=f7e175]
+            - list [ref=f7e176]:
+              - listitem [ref=f7e177]:
+                - link "Privacy Policy" [ref=f7e178] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=f7e179]:
+                - link "Terms and Conditions" [ref=f7e180] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=f7e181]:
+                - link "Data Protection" [ref=f7e182] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=f7e183]:
+                - link "Legal Disclaimer" [ref=f7e184] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=f7e185]:
+        - paragraph [ref=f7e186]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=f7e187]:
+          - text: "Designed by:"
+          - generic [ref=f7e188]: iNTERSMART
+  - navigation "Quick contact":
+    - link "WhatsApp":
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us":
+      - /url: tel:+218918804961
+    - link "Enquire":
+      - /url: contact.html

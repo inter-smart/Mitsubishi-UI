@@ -1,0 +1,187 @@
+- generic [active] [ref=f5e1]:
+  - link "Skip to content" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f5e5]:
+    - generic [ref=f5e6]:
+      - link "Mitsubishi Motors Libya, home" [ref=f5e8] [cursor=pointer]:
+        - /url: index.html
+        - img "Mitsubishi Motors, Drive your Ambition" [ref=f5e9]
+      - button "Open menu" [ref=f5e10] [cursor=pointer]
+  - main [ref=f5e13]:
+    - region "Xpander" [ref=f5e14]:
+      - generic [ref=f5e17]:
+        - navigation "Breadcrumb" [ref=f5e18]:
+          - link "Home" [ref=f5e19] [cursor=pointer]:
+            - /url: index.html
+          - generic [ref=f5e20]: /
+          - link "Cars" [ref=f5e21] [cursor=pointer]:
+            - /url: vehicles.html
+          - generic [ref=f5e22]: /
+          - generic [ref=f5e23]: Xpander
+        - paragraph [ref=f5e24]: Family MPV · Mitsubishi Motors Libya
+        - heading "Xpander" [level=1] [ref=f5e25]
+        - paragraph [ref=f5e26]: A spacious family MPV with room for everyone.
+        - list [ref=f5e27]:
+          - listitem [ref=f5e28]:
+            - generic [ref=f5e32]: Seven seats
+          - listitem [ref=f5e33]:
+            - generic [ref=f5e37]: Tall roofline
+          - listitem [ref=f5e38]:
+            - generic [ref=f5e42]: Wide cabin
+        - generic [ref=f5e43]:
+          - link "Enquire now" [ref=f5e44] [cursor=pointer]:
+            - /url: contact.html?vehicle=Xpander
+          - link "Download brochure" [ref=f5e45] [cursor=pointer]:
+            - /url: contact.html?vehicle=Xpander
+    - region "Room for seven" [ref=f5e46]:
+      - generic [ref=f5e50]:
+        - paragraph [ref=f5e51]: Drive
+        - heading "Room for seven" [level=2] [ref=f5e52]
+        - paragraph [ref=f5e53]: A practical, space-focused body with a tall roofline and wide cabin.
+        - link "Enquire now" [ref=f5e55] [cursor=pointer]:
+          - /url: contact.html?vehicle=Xpander
+    - region "Built around everyone" [ref=f5e56]:
+      - generic [ref=f5e60]:
+        - paragraph [ref=f5e61]: Family
+        - heading "Built around everyone" [level=2] [ref=f5e62]
+        - paragraph [ref=f5e63]: Seven seats make the Xpander the family vehicle of the range.
+        - link "Enquire now" [ref=f5e65] [cursor=pointer]:
+          - /url: contact.html?vehicle=Xpander
+    - region "Explore the Xpander" [ref=f5e66]:
+      - generic [ref=f5e67]:
+        - heading "Explore the Xpander" [level=2] [ref=f5e68]
+        - generic [ref=f5e69]:
+          - tablist "Xpander views" [ref=f5e70]:
+            - tab "Interior" [selected] [ref=f5e71] [cursor=pointer]
+            - tab "Exterior" [ref=f5e72] [cursor=pointer]
+          - tabpanel "Interior" [ref=f5e73]:
+            - region "Xpander interior" [ref=f5e74]:
+              - generic [ref=f5e75]:
+                - figure [ref=f5e76]:
+                  - img "Xpander interior 1" [ref=f5e77]
+                - figure [ref=f5e78]:
+                  - img "Xpander interior 2" [ref=f5e79]
+              - button "Previous image" [disabled]
+              - button "Next image" [disabled]
+    - region "The Xpander" [ref=f5e80]:
+      - generic [ref=f5e81]:
+        - heading "The Xpander" [level=2] [ref=f5e82]
+        - paragraph [ref=f5e83]: Key specifications at a glance.
+        - generic [ref=f5e84]:
+          - tablist "Xpander variants" [ref=f5e86]:
+            - tab "Xpander" [selected] [ref=f5e87] [cursor=pointer]
+          - tabpanel "Xpander" [ref=f5e88]:
+            - generic [ref=f5e89]:
+              - generic [ref=f5e90]:
+                - heading "Xpander" [level=3] [ref=f5e91]
+                - paragraph [ref=f5e92]: 1.5L · Automatic · 2WD
+                - link "Compare this variant" [ref=f5e93] [cursor=pointer]:
+                  - /url: compare.html?m=xpander&v=xpander
+                - button "Show more" [ref=f5e94] [cursor=pointer]
+              - img "Xpander Xpander" [ref=f5e98]
+            - text: − + + + +
+    - region "Legal" [ref=f5e99]:
+      - paragraph [ref=f5e101]: "Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details. Items marked “On request” are being confirmed."
+    - region "Take the next step" [ref=f5e102]:
+      - generic [ref=f5e103]:
+        - heading "Take the next step" [level=2] [ref=f5e104]
+        - list [ref=f5e105]:
+          - listitem [ref=f5e106]:
+            - link "Enquire now Ask our team about the Xpander." [ref=f5e107] [cursor=pointer]:
+              - /url: contact.html?vehicle=Xpander
+              - generic [ref=f5e108]: Enquire now
+              - generic [ref=f5e109]: Ask our team about the Xpander.
+          - listitem [ref=f5e110]:
+            - link "Download brochure Request the Xpander brochure." [ref=f5e111] [cursor=pointer]:
+              - /url: contact.html?vehicle=Xpander
+              - generic [ref=f5e112]: Download brochure
+              - generic [ref=f5e113]: Request the Xpander brochure.
+          - listitem [ref=f5e114]:
+            - link "Compare variants See the variants side by side." [ref=f5e115] [cursor=pointer]:
+              - /url: compare.html?m=xpander
+              - generic [ref=f5e116]: Compare variants
+              - generic [ref=f5e117]: See the variants side by side.
+          - listitem [ref=f5e118]:
+            - link "Contact us Talk to our team about availability." [ref=f5e119] [cursor=pointer]:
+              - /url: contact.html
+              - generic [ref=f5e120]: Contact us
+              - generic [ref=f5e121]: Talk to our team about availability.
+        - paragraph [ref=f5e122]: The downloadable brochure is being prepared. Request it from our team in the meantime.
+    - link "Next vehicle Pajero Sport" [ref=f5e123] [cursor=pointer]:
+      - /url: pajero-sport.html
+      - generic [ref=f5e124]: Next vehicle
+      - generic [ref=f5e125]: Pajero Sport
+  - contentinfo [ref=f5e130]:
+    - generic [ref=f5e131]:
+      - generic [ref=f5e132]:
+        - generic [ref=f5e133]:
+          - link "Mitsubishi Motors Libya" [ref=f5e135] [cursor=pointer]:
+            - /url: index.html
+            - img "Mitsubishi Motors, Drive your Ambition" [ref=f5e136]
+          - list "Social media" [ref=f5e137]:
+            - listitem [ref=f5e138]:
+              - link "Facebook" [ref=f5e139] [cursor=pointer]:
+                - /url: https://www.facebook.com/Middle-East-Group-101187085923646
+            - listitem [ref=f5e142]:
+              - link "Instagram" [ref=f5e143] [cursor=pointer]:
+                - /url: https://www.instagram.com/official.middleeastgrp/
+            - listitem [ref=f5e146]:
+              - link "LinkedIn" [ref=f5e147] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/middle-east-grp/
+            - listitem [ref=f5e150]:
+              - generic "YouTube" [ref=f5e151]
+        - navigation "Footer" [ref=f5e154]:
+          - generic [ref=f5e155]:
+            - heading "Explore" [level=3] [ref=f5e156]
+            - list [ref=f5e157]:
+              - listitem [ref=f5e158]:
+                - link "Cars" [ref=f5e159] [cursor=pointer]:
+                  - /url: vehicles.html
+              - listitem [ref=f5e160]:
+                - link "Parts" [ref=f5e161] [cursor=pointer]:
+                  - /url: parts.html
+              - listitem [ref=f5e162]:
+                - link "Fleet" [ref=f5e163] [cursor=pointer]:
+                  - /url: fleet.html
+              - listitem [ref=f5e164]:
+                - link "Media" [ref=f5e165] [cursor=pointer]:
+                  - /url: media.html
+          - generic [ref=f5e166]:
+            - heading "Company" [level=3] [ref=f5e167]
+            - list [ref=f5e168]:
+              - listitem [ref=f5e169]:
+                - link "About Us" [ref=f5e170] [cursor=pointer]:
+                  - /url: about.html
+              - listitem [ref=f5e171]:
+                - link "Compare" [ref=f5e172] [cursor=pointer]:
+                  - /url: compare.html
+              - listitem [ref=f5e173]:
+                - link "Contact Us" [ref=f5e174] [cursor=pointer]:
+                  - /url: contact.html
+          - generic [ref=f5e175]:
+            - heading "Legal information" [level=3] [ref=f5e176]
+            - list [ref=f5e177]:
+              - listitem [ref=f5e178]:
+                - link "Privacy Policy" [ref=f5e179] [cursor=pointer]:
+                  - /url: privacy-policy.html
+              - listitem [ref=f5e180]:
+                - link "Terms and Conditions" [ref=f5e181] [cursor=pointer]:
+                  - /url: terms-and-conditions.html
+              - listitem [ref=f5e182]:
+                - link "Data Protection" [ref=f5e183] [cursor=pointer]:
+                  - /url: data-protection.html
+              - listitem [ref=f5e184]:
+                - link "Legal Disclaimer" [ref=f5e185] [cursor=pointer]:
+                  - /url: legal-disclaimer.html
+      - generic [ref=f5e186]:
+        - paragraph [ref=f5e187]: © Mitsubishi Motors Corporation 2026. All rights reserved.
+        - paragraph [ref=f5e188]:
+          - text: "Designed by:"
+          - generic [ref=f5e189]: iNTERSMART
+  - navigation "Quick contact" [ref=f5e190]:
+    - link "WhatsApp" [ref=f5e191] [cursor=pointer]:
+      - /url: https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry.
+    - link "Call us" [ref=f5e195] [cursor=pointer]:
+      - /url: tel:+218918804961
+    - link "Enquire" [ref=f5e199] [cursor=pointer]:
+      - /url: contact.html

@@ -1,0 +1,250 @@
+- generic [ref=f7e1]:
+  - dialog "إدارة الموافقة" [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link [active] [ref=f7e5] [cursor=pointer]:
+        - /url: https://mitsubishi-motors.com.sa/en/
+        - img "Mitsubishi" [ref=f7e6]
+      - generic [ref=f7e7]: إدارة الموافقة
+    - paragraph [ref=f7e10]: لتقديم أفضل تجربة ممكنة، نستخدم تقنيات مثل ملفات تعريف الارتباط لتخزين معلومات الجهاز والوصول إليها. بموافقتك على هذه التقنيات، سنتمكن من معالجة بيانات مثل سلوك التصفح أو المعرّفات الفريدة على هذا الموقع. قد يؤثر عدم الموافقة أو سحبها سلبًا على بعض الميزات والوظائف.
+    - generic [ref=f7e11]:
+      - button "موافق" [ref=f7e12] [cursor=pointer]
+      - button "رفض" [ref=f7e13] [cursor=pointer]
+      - button "عرض التفضيلات" [ref=f7e14] [cursor=pointer]
+    - list [ref=f7e16]:
+      - listitem [ref=f7e17]:
+        - link "Cookies" [ref=f7e18] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/en/cookies/
+      - listitem [ref=f7e19]:
+        - link "Privacy Policy" [ref=f7e20] [cursor=pointer]:
+          - /url: https://mitsubishi-motors.com.sa/en/privacy-policy/
+      - listitem
+  - paragraph
+  - generic [ref=f7e24]:
+    - link [ref=f7e26] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/
+      - img "Mitsubishi" [ref=f7e27]
+    - generic [ref=f7e28]:
+      - link "Book Test Drive" [ref=f7e29] [cursor=pointer]:
+        - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+      - button "Open menu" [ref=f7e30] [cursor=pointer]
+  - generic [ref=f7e32]:
+    - generic [ref=f7e34]:
+      - button "Next slide" [ref=f7e35] [cursor=pointer]
+      - button "Previous slide" [disabled] [ref=f7e38]
+      - generic [ref=f7e42]:
+        - group "1 / 7" [ref=f7e43]:
+          - generic [ref=f7e45]:
+            - paragraph [ref=f7e46]: Outlander 2026
+            - heading "Outlander gives you confidence and motivation to set out boldly on the road" [level=2] [ref=f7e47]
+            - generic [ref=f7e48]:
+              - link "Discover the vehicle" [ref=f7e49] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/outlander/
+              - link "Book Test Drive" [ref=f7e50] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=3240
+        - group "2 / 7" [ref=f7e51]:
+          - generic [ref=f7e53]:
+            - paragraph [ref=f7e54]: Eclipse Cross 2025
+            - heading "Gives you energy and practicality, dependable for everyday use." [level=2] [ref=f7e55]
+            - generic [ref=f7e56]:
+              - link "Discover the vehicle" [ref=f7e57] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/eclipse-cross/
+              - link "Book Test Drive" [ref=f7e58] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=4024
+        - group "3 / 7" [ref=f7e59]:
+          - generic [ref=f7e61]:
+            - paragraph [ref=f7e62]: Montero Sport 2025
+            - heading "Masterful on any road — the result of generations and decades of development." [level=2] [ref=f7e63]
+            - generic [ref=f7e64]:
+              - link "Discover the vehicle" [ref=f7e65] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/montero-sport/
+              - link "Book Test Drive" [ref=f7e66] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=3499
+        - group "4 / 7" [ref=f7e67]:
+          - generic [ref=f7e69]:
+            - paragraph [ref=f7e70]: L200 2026
+            - heading "It takes on every challenge, rises to the highest levels, and overcomes the harshest conditions." [level=2] [ref=f7e71]
+            - generic [ref=f7e72]:
+              - link "Discover the vehicle" [ref=f7e73] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/l200/
+              - link "Book Test Drive" [ref=f7e74] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=4383
+        - group "5 / 7" [ref=f7e75]:
+          - generic [ref=f7e77]:
+            - paragraph [ref=f7e78]: Xpander 2026
+            - heading "Xpander gives you spaciousness and practicality, for comfortable travel around the city." [level=2] [ref=f7e79]
+            - generic [ref=f7e80]:
+              - link "Discover the vehicle" [ref=f7e81] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/xpander/
+              - link "Book Test Drive" [ref=f7e82] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=3693
+        - group "6 / 7" [ref=f7e83]:
+          - generic [ref=f7e85]:
+            - paragraph [ref=f7e86]: Xpander Cross 2026
+            - heading "Gives you spaciousness and practicality, and comfortable travel within the city" [level=2] [ref=f7e87]
+            - generic [ref=f7e88]:
+              - link "Discover the vehicle" [ref=f7e89] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/xpander-cross/
+              - link "Book Test Drive" [ref=f7e90] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=4258
+        - group "7 / 7" [ref=f7e91]:
+          - generic [ref=f7e93]:
+            - paragraph [ref=f7e94]: ASX 2026
+            - heading "It has an adventurous character and adapts to the modern city." [level=2] [ref=f7e95]
+            - generic [ref=f7e96]:
+              - link "Discover the vehicle" [ref=f7e97] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/cars/asx/
+              - link "Book Test Drive" [ref=f7e98] [cursor=pointer]:
+                - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/?car_id=4259
+      - generic [ref=f7e99]:
+        - button "Outlander" [ref=f7e100] [cursor=pointer]
+        - button "Eclipse Cross" [ref=f7e103] [cursor=pointer]
+        - button "Montero Sport" [ref=f7e106] [cursor=pointer]
+        - button "L200" [ref=f7e109] [cursor=pointer]
+        - button "Xpander" [ref=f7e112] [cursor=pointer]
+        - button "Xpander Cross" [ref=f7e115] [cursor=pointer]
+        - button "ASX" [ref=f7e118] [cursor=pointer]
+    - paragraph
+  - generic [ref=f7e124]:
+    - link [ref=f7e125] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+      - img "Test Drive" [ref=f7e126]
+      - text: Test Drive
+    - link [ref=f7e127] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/cars/
+      - img "Choose Your Vehicle" [ref=f7e128]
+      - text: Choose Your Vehicle
+    - link [ref=f7e129] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+      - img "Our Branches" [ref=f7e130]
+      - text: Our Branches
+    - link [ref=f7e131] [cursor=pointer]:
+      - /url: https://mitsubishi-motors.com.sa/en/offers/
+      - img "Offers" [ref=f7e132]
+      - text: Offers
+  - contentinfo [ref=f7e133]:
+    - generic [ref=f7e134]:
+      - generic [ref=f7e135]:
+        - generic [ref=f7e136]:
+          - generic [ref=f7e137]:
+            - heading "Cars" [level=4] [ref=f7e138]
+            - navigation "Cars Menu - English" [ref=f7e139]:
+              - list [ref=f7e140]:
+                - listitem [ref=f7e141]:
+                  - link "Destinator" [ref=f7e142] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/destinator/
+                - listitem [ref=f7e143]:
+                  - link "Montero sport" [ref=f7e144] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/montero-sport/
+                - listitem [ref=f7e145]:
+                  - link "Outlander" [ref=f7e146] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/outlander/
+                - listitem [ref=f7e147]:
+                  - link "Xpander Cross" [ref=f7e148] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/xpander-cross/
+                - listitem [ref=f7e149]:
+                  - link "Xpander" [ref=f7e150] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/xpander/
+                - listitem [ref=f7e151]:
+                  - link "Eclipse Cross" [ref=f7e152] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/eclipse-cross/
+                - listitem [ref=f7e153]:
+                  - link "ASX" [ref=f7e154] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/asx/
+                - listitem [ref=f7e155]:
+                  - link "L200" [ref=f7e156] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/l200/
+          - generic [ref=f7e157]:
+            - heading "Purchase" [level=4] [ref=f7e158]
+            - navigation "Buy Footer - English" [ref=f7e159]:
+              - list [ref=f7e160]:
+                - listitem [ref=f7e161]:
+                  - link "Choose your car" [ref=f7e162] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/cars/
+                - listitem [ref=f7e163]:
+                  - link "Our Branches" [ref=f7e164] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+                - listitem [ref=f7e165]:
+                  - link "Book Test Drive" [ref=f7e166] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/book-test-drive/
+                - listitem [ref=f7e167]:
+                  - link "Offers" [ref=f7e168] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/offers/
+          - generic [ref=f7e169]:
+            - heading "Al-Esayi Motors Company" [level=4] [ref=f7e170]
+            - navigation "About - English" [ref=f7e171]:
+              - list [ref=f7e172]:
+                - listitem [ref=f7e173]:
+                  - link "About the Company" [ref=f7e174] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/about-the-company/
+                - listitem [ref=f7e175]:
+                  - link "Our Branches" [ref=f7e176] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/al-esayi-motors-company/our-branches/
+                - listitem [ref=f7e177]:
+                  - link "News" [ref=f7e178] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/news/
+                - listitem [ref=f7e179]:
+                  - link "Contact us" [ref=f7e180] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/contact-us/
+          - generic [ref=f7e181]:
+            - heading "After-Sales Services" [level=4] [ref=f7e182]
+            - navigation "Services Menu - English" [ref=f7e183]:
+              - list [ref=f7e184]:
+                - listitem [ref=f7e185]:
+                  - link "Service Guide" [ref=f7e186] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/service-guide/
+                - listitem [ref=f7e187]:
+                  - link "Service Schedule" [ref=f7e188] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/service-schedule/
+                - listitem [ref=f7e189]:
+                  - link "Book a Service Appointment" [ref=f7e190] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/book-a-service-appointment/
+                - listitem [ref=f7e191]:
+                  - link "Book a Service Appointment - Fuso" [ref=f7e192] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/book-a-service-appointment-fuso/
+                - listitem [ref=f7e193]:
+                  - link "Recall campaigns" [ref=f7e194] [cursor=pointer]:
+                    - /url: https://mitsubishi-motors.com.sa/en/after-sales-services/recall-campaigns/
+        - generic [ref=f7e195]:
+          - figure [ref=f7e197]
+          - list [ref=f7e198]:
+            - listitem [ref=f7e199]:
+              - link "Facebook" [ref=f7e200] [cursor=pointer]:
+                - /url: https://www.facebook.com/AlesayiMotorsOfficial
+            - listitem [ref=f7e204]:
+              - link "Instagram" [ref=f7e205] [cursor=pointer]:
+                - /url: https://www.instagram.com/mitsubishimotorsksa/
+            - listitem [ref=f7e209]:
+              - link "X" [ref=f7e210] [cursor=pointer]:
+                - /url: https://x.com/alesayi_motors/
+            - listitem [ref=f7e214]:
+              - link "Threads" [ref=f7e215] [cursor=pointer]:
+                - /url: https://www.threads.com/@mitsubishimotorsksa?xmt
+            - listitem [ref=f7e219]:
+              - link "TikTok" [ref=f7e220] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@mitsubishiksa
+          - generic [ref=f7e226]:
+            - figure [ref=f7e228]:
+              - link [ref=f7e229] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.otolink.alesayiapp&pcampaignid=web_share
+            - figure [ref=f7e231]:
+              - link [ref=f7e232] [cursor=pointer]:
+                - /url: https://apps.apple.com/eg/app/alesayi-motors/id6444101705
+      - generic [ref=f7e233]:
+        - generic [ref=f7e234]:
+          - generic [ref=f7e235]:
+            - paragraph [ref=f7e236]: © Mitsubishi Motors
+            - paragraph [ref=f7e237]: "2026"
+            - paragraph [ref=f7e238]: All Rights Reserved Al-Esayi Motors
+          - navigation "Legal - English" [ref=f7e239]:
+            - list [ref=f7e240]:
+              - listitem [ref=f7e241]:
+                - link "Privacy Policy" [ref=f7e242] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/privacy-policy/
+              - listitem [ref=f7e243]:
+                - link "Cookies" [ref=f7e244] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/cookies/
+              - listitem [ref=f7e245]:
+                - link "Terms and Conditions" [ref=f7e246] [cursor=pointer]:
+                  - /url: https://mitsubishi-motors.com.sa/en/terms-and-conditions/
+        - paragraph
+  - paragraph
