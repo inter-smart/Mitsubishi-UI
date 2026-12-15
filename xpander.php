@@ -7,7 +7,7 @@ $bodyClass = 'vd xf pg-xpander';
 $preload = 'assets/img/story-xpander.webp';
 $preloadSrcset = 'assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w';
 include "main.php"; ?>
-<div id="pageWrapper" class="xpanderPage">
+<div id="pageWrapper" class="xpanderPage modelPage">
 <section class="xh xh--c" style="--ac:#ff4545" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">

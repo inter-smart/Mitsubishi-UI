@@ -8,5 +8,3 @@ push.ps1
 php-vendor/
 .playwright-mcp/
 
-css/.dropped.json
-css/.bundle-src/

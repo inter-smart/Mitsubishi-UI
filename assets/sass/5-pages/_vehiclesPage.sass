@@ -1,0 +1,217 @@
+// Page styles: vehiclesPage (scoped by #pageWrapper)
+
+:where(#pageWrapper.vehiclesPage)
+  .marq
+    position: absolute
+    top: 22%
+    left: 0
+    right: 0
+    overflow: hidden
+    opacity: .07
+    pointer-events: none
+
+  .marq>div
+    display: flex
+    gap: 4vw
+    width: max-content
+    font: 600 clamp(120px, 20vw, 320px)/1 var(--display)
+    text-transform: uppercase
+    white-space: nowrap
+
+  .ph__index
+    display: grid
+    gap: 4px
+
+  .ph__index a
+    display: flex
+    gap: 18px
+    align-items: baseline
+    padding: 10px 0
+    border-bottom: 1px solid var(--line)
+    font: 600 clamp(20px, 2vw, 28px)/1 var(--display)
+    text-transform: uppercase
+    transition: color .3s, padding-left .5s var(--ease)
+
+  .ph__index a span
+    font: 600 12px/1 var(--body)
+    letter-spacing: .2em
+    color: var(--red-lit)
+
+  .ph__index a:hover
+    color: var(--red-lit)
+    padding-left: 12px
+
+  // vehicles listing rows
+  .ph--vehicles .ph__title
+    max-width: 11ch
+
+  .vrow
+    position: relative
+    min-height: 100svh
+    display: flex
+    align-items: center
+    overflow: hidden
+    padding-block: 96px 64px
+    background: var(--graphite)
+
+  .vrow__bg,
+  .vrow__shade
+    position: absolute
+    inset: 0
+
+  .vrow__bg img
+    width: 100%
+    height: 118%
+    object-fit: cover
+
+  .vrow__shade
+    background: linear-gradient(90deg, rgba(11, 11, 12, .9) 0, rgba(11, 11, 12, .55) 50%, rgba(11, 11, 12, .25))
+
+  .vrow__in
+    position: relative
+    z-index: 2
+
+  .vrow__no
+    font: 600 13px/1 var(--body)
+    letter-spacing: .24em
+    color: var(--ac)
+    margin-bottom: 18px
+
+  .vrow__name
+    font-size: var(--big)
+    margin-bottom: 18px
+
+  .vrow__tag
+    font-size: clamp(18px, 1.6vw, 24px)
+    max-width: 30ch
+    margin-bottom: 22px
+    color: #fff
+
+  .chips
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    margin-bottom: 30px
+
+  .chips li
+    padding: 8px 14px
+    border: 1px solid rgba(255, 255, 255, .3)
+    font: 600 12px/1 var(--body)
+    letter-spacing: .14em
+    text-transform: uppercase
+    backdrop-filter: blur(6px)
+
+  .vrow__car
+    position: absolute
+    z-index: 3
+    margin: 0
+    right: 3%
+    bottom: 8%
+    width: min(52vw, 740px)
+    filter: drop-shadow(0 36px 36px rgba(0, 0, 0, .55))
+
+  .vrow__car img
+    width: 100%
+
+@media (max-width: 899px)
+  :where(#pageWrapper.vehiclesPage)
+    .vrow__car
+      position: relative
+      right: auto
+      bottom: auto
+      width: 96%
+      margin: 28px auto 0
+
+    .vrow
+      flex-direction: column
+      align-items: stretch
+      justify-content: center
+
+:where(#pageWrapper.vehiclesPage)
+  .vrow--b
+    background: var(--graphite)
+
+  .vrow--b .vrow__bg
+    left: 40%
+    border-left: 1px solid var(--line)
+
+  .vrow--b .vrow__shade
+    background: linear-gradient(90deg, var(--graphite) 0, var(--graphite) 40%, rgba(20, 20, 22, .2) 62%, rgba(11, 11, 12, .1))
+
+@media (max-width: 899px)
+  :where(#pageWrapper.vehiclesPage)
+    .vrow--b .vrow__bg
+      left: 0
+
+    .vrow--b .vrow__shade
+      background: linear-gradient(180deg, rgba(11, 11, 12, .85), rgba(11, 11, 12, .55))
+
+:where(#pageWrapper.vehiclesPage)
+  .vrow--c
+    background: var(--paper)
+    color: var(--ink)
+
+  .vrow--c .vrow__bg
+    display: none
+
+  .vrow--c .vrow__shade
+    background: none
+
+  .vrow--c .vrow__tag
+    color: var(--ink)
+
+  .vrow--c .chips li
+    border-color: rgba(11, 11, 12, .35)
+
+  .vrow--c .vrow__no
+    color: var(--red-deep)
+
+  .vrow--c .vrow__name
+    color: transparent
+    -webkit-text-stroke: 2px var(--ink)
+
+  .vrow--c .btn--solid
+    color: #fff
+
+  .vrow--c .btn--solid:hover
+    color: var(--ink)
+
+  .vrow--d .vrow__shade
+    background: linear-gradient(90deg, rgba(60, 0, 0, .78) 0, rgba(11, 11, 12, .6) 55%, rgba(11, 11, 12, .35))
+
+  .vrow__cta
+    display: flex
+    flex-wrap: wrap
+    gap: 14px
+
+// Outlander listing image +30% (desktop)
+@media (min-width: 900px)
+  :where(#pageWrapper.vehiclesPage)
+    #v-outlander .vrow__car
+      width: min(67.6vw, 962px)
+
+:where(#pageWrapper.vehiclesPage)
+  .vrow__car .wheel
+    position: absolute
+    aspect-ratio: 1
+    border-radius: 50%
+    background-repeat: no-repeat
+    will-change: transform
+    pointer-events: none
+
+  .vrow__no
+    display: none !important
+
+  .ph__index a span
+    display: none
+
+// mobile: Explore Model and Download brochure buttons share the same width
+@media (max-width: 899px)
+  :where(#pageWrapper.vehiclesPage)
+    .vrow__cta
+      display: grid
+      grid-template-columns: max-content
+      justify-items: stretch
+
+    .vrow__cta>.btn
+      justify-content: center

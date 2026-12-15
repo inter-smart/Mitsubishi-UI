@@ -1,0 +1,350 @@
+// Page styles: fleetPage (scoped by #pageWrapper)
+
+:where(#pageWrapper.fleetPage)
+  // hero: fleet
+  .ph--fleet .ph__title
+    max-width: 13ch
+
+  .ph--fleet .ph__bg img
+    object-position: 82% 50%
+
+  .ffv__rail
+    overflow-x: auto
+    scrollbar-width: none
+    padding-inline: var(--pad)
+    cursor: grab
+    scroll-snap-type: x proximity
+
+  .ffv__rail::-webkit-scrollbar
+    display: none
+
+  .ffv__rail.is-drag
+    cursor: grabbing
+    scroll-snap-type: none
+
+  // fleet
+  .fsv .h2
+    margin-bottom: clamp(32px, 5vw, 64px)
+
+  .fsv__grid
+    display: grid
+    gap: 0
+
+  .fsv__grid article
+    padding: 34px 0
+    border-top: 1px solid var(--line-dark)
+    transition: background-color .5s
+
+  .fsv__grid span
+    font: 600 13px/1 var(--body)
+    letter-spacing: .22em
+    color: var(--red-deep)
+
+  .fsv__grid h3
+    font: 600 clamp(26px, 2.6vw, 38px)/1.05 var(--display)
+    text-transform: uppercase
+    margin: 14px 0 12px
+
+  .fsv__grid p
+    color: #35353a
+    max-width: 42ch
+
+@media (min-width: 900px)
+  :where(#pageWrapper.fleetPage)
+    .fsv__grid
+      grid-template-columns: repeat(3, 1fr)
+      gap: 3vw
+
+:where(#pageWrapper.fleetPage)
+  .ctrl2
+    display: flex
+    gap: 8px
+
+  .ctrl2 button
+    width: 52px
+    height: 52px
+    display: grid
+    place-items: center
+    border: 1px solid var(--line)
+    transition: background-color .3s, border-color .3s
+
+  .ctrl2 button:hover
+    background: var(--red)
+    border-color: var(--red)
+
+  .ffv .sec-head
+    margin-bottom: clamp(28px, 4vw, 52px)
+
+  .ffv__rail ul
+    display: flex
+    gap: 20px
+    width: max-content
+
+  .fcard
+    width: min(82vw, 620px)
+    scroll-snap-align: start
+    position: relative
+
+  .fcard a
+    display: block
+
+  .fcard figure
+    aspect-ratio: 16 / 10
+    overflow: hidden
+    margin: 0
+
+  .fcard img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    transition: transform 1.2s var(--ease)
+    pointer-events: none
+
+  .fcard a:hover img
+    transform: scale(1.06)
+
+  .fcard div
+    padding: 22px 0 6px
+    border-bottom: 2px solid var(--ac)
+
+  .fcard span
+    font: 600 12px/1 var(--body)
+    letter-spacing: .2em
+    text-transform: uppercase
+    color: var(--ac)
+
+  .fcard h3
+    font: 600 clamp(34px, 4vw, 56px)/1 var(--display)
+    text-transform: uppercase
+    margin: 8px 0
+
+  .fcard p
+    color: #c9c9cd
+    margin-bottom: 14px
+    max-width: 40ch
+
+  .fcard em
+    display: inline-flex
+    gap: 8px
+    align-items: center
+    font: 600 12px/1 var(--body)
+    letter-spacing: .16em
+    text-transform: uppercase
+    font-style: normal
+    margin-bottom: 14px
+
+// fleet services: cards stack and pin one on top of the next
+@media (min-width: 900px)
+  :where(#pageWrapper.fleetPage)
+    .fsv--stack .fsv__grid
+      display: block
+      position: relative
+      margin-top: 0
+
+    .fsv--stack .fsv__grid article
+      position: sticky
+      top: calc(var(--header-h) + 24px + var(--k, 0) * 28px)
+      min-height: 52svh
+      padding: clamp(36px, 4vw, 64px)
+      margin-bottom: 28px
+      display: grid
+      grid-template-rows: auto auto 1fr
+      align-content: start
+      justify-items: start
+      text-align: left
+      border: 0
+      box-shadow: 0 -20px 40px -24px rgba(0, 0, 0, .45)
+      transform-origin: 50% 0
+
+    .fsv--stack .fsv__grid article:nth-child(1)
+      --k: 0
+      background: var(--ink)
+      color: #fff
+
+    .fsv--stack .fsv__grid article:nth-child(2)
+      --k: 1
+      background: var(--red)
+      color: #fff
+
+    .fsv--stack .fsv__grid article:nth-child(3)
+      --k: 2
+      background: #fff
+      color: var(--ink)
+
+    .fsv--stack .fsv__grid span
+      font-size: clamp(60px, 7vw, 110px)
+      letter-spacing: 0
+      font-family: var(--display)
+      color: inherit
+      opacity: .35
+
+    .fsv--stack .fsv__grid h3
+      font-size: clamp(36px, 4.4vw, 68px)
+      max-width: 16ch
+      min-height: 2.1em
+      margin: 14px 0 12px
+
+    .fsv--stack .fsv__grid span
+      line-height: 1
+
+    .fsv--stack .fsv__grid p
+      color: inherit
+      opacity: .85
+      font-size: clamp(17px, 1.4vw, 21px)
+      max-width: 52ch
+
+    .fsv--stack .fsv__grid article:nth-child(3) span
+      color: var(--red-deep)
+      opacity: 1
+
+:where(#pageWrapper.fleetPage)
+  .fcard a
+    transition: transform .6s var(--ease), border-color .4s
+
+.pg-fleet .cta__bg img
+  object-position: right center
+
+.pg-fleet .cta__shade
+  background: linear-gradient(90deg, rgba(11, 11, 12, .92) 0, rgba(11, 11, 12, .6) 40%, rgba(11, 11, 12, .05) 100%)
+
+// Parts CTA: photo occupies the right side so the car never sits under the text
+@media (min-width: 900px)
+  .pg-fleet .cta
+    background: var(--ink)
+
+  .pg-fleet .cta__bg
+    left: 42%
+
+  .pg-fleet .cta__bg img
+    object-position: center
+
+  .pg-fleet .cta__shade
+    background: linear-gradient(90deg, var(--ink) 0, var(--ink) 42%, rgba(11, 11, 12, .0) 62%), linear-gradient(0deg, rgba(11, 11, 12, .35), transparent 40%)
+
+  :where(#pageWrapper.fleetPage)
+    .ph--fleet .ph__row>div:last-child
+      justify-self: end
+      text-align: right
+
+    .fsv--stack .fsv__grid article
+      grid-template-rows: auto 1fr
+
+    .fsv--stack .fsv__grid h3
+      margin-top: 0
+
+:where(#pageWrapper.fleetPage)
+  // "Choose your fleet": cards fit the container width (1 on mobile, 2 on tablet, 3 on desktop), rail aligned with the heading
+  .ffv__rail
+    padding-inline: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)))
+    scroll-padding-inline: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)))
+
+  .ffv .fcard
+    width: calc(min(100vw, var(--max)) - 2 * var(--pad))
+
+@media (min-width: 700px)
+  :where(#pageWrapper.fleetPage)
+    .ffv .fcard
+      width: calc((min(100vw, var(--max)) - 2 * var(--pad) - 20px) / 2)
+
+@media (min-width: 1100px)
+  :where(#pageWrapper.fleetPage)
+    .ffv .fcard
+      width: calc((min(100vw, var(--max)) - 2 * var(--pad) - 40px) / 3)
+
+:where(#pageWrapper.fleetPage)
+  // fleet: service block after the banner
+  .svc__grid
+    display: grid
+    gap: 32px
+    align-items: center
+
+  .svc__copy .h2
+    margin-bottom: 24px
+    max-width: 16ch
+
+  .svc__copy p
+    margin-bottom: 16px
+    max-width: 60ch
+
+@media (min-width: 900px)
+  :where(#pageWrapper.fleetPage)
+    .svc__grid
+      grid-template-columns: 1.1fr .9fr
+      gap: 6vw
+
+:where(#pageWrapper.fleetPage)
+  .svc__grid--in
+    margin-top: clamp(40px, 5vw, 72px)
+    padding-top: clamp(32px, 4vw, 56px)
+    border-top: 1px solid var(--line-dark)
+
+  .svc__copy h3
+    font: 600 clamp(26px, 2.6vw, 38px)/1.05 var(--display)
+    text-transform: uppercase
+    margin-bottom: 16px
+
+  // fleet service: block sits directly under the title, cards follow
+  .fsv .svc__grid--in
+    margin-top: clamp(24px, 3vw, 40px)
+    margin-bottom: clamp(32px, 4vw, 56px)
+    padding-top: 0
+    border-top: 0
+
+  .fsv .svc__grid--in
+    display: block
+
+  .fsv .svc__copy p
+    max-width: 70ch
+
+// fleet service (desktop): title on the left, service text on the right, cards below
+@media (min-width: 900px)
+  :where(#pageWrapper.fleetPage)
+    .fsv>.wrap
+      display: grid
+      grid-template-columns: 1fr 1fr
+      column-gap: 6vw
+      align-items: start
+
+    .fsv>.wrap>.eyebrow
+      grid-column: 1
+      grid-row: 1
+
+    .fsv>.wrap>.h2
+      grid-column: 1
+      grid-row: 2
+
+    .fsv>.wrap>.svc__grid--in
+      grid-column: 2
+      grid-row: 1 / span 2
+      margin: 0
+      align-self: end
+
+    .fsv>.wrap>.fsv__grid
+      grid-column: 1 / -1
+      grid-row: 3
+
+:where(#pageWrapper.fleetPage)
+  // fleet service: breathing space under the title / text block
+  .fsv>.wrap>.h2
+    margin-bottom: clamp(20px, 3vw, 32px)
+
+  .fsv .svc__grid--in
+    margin-bottom: clamp(40px, 5vw, 72px)
+
+  .fsv .svc__copy p:last-child
+    margin-bottom: 0
+
+@media (min-width: 900px)
+  :where(#pageWrapper.fleetPage)
+    .fsv>.wrap>.fsv__grid
+      margin-top: clamp(40px, 5vw, 72px)
+
+    .fsv>.wrap>.svc__grid--in
+      margin-bottom: 0
+
+    .fsv>.wrap>.svc__grid--in
+      grid-row: 2
+      align-self: start
+
+    .fsv>.wrap>.svc__grid--in .svc__copy p:first-child
+      margin-top: .5em

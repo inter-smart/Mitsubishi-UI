@@ -1,0 +1,338 @@
+// Footer and quick-contact dock
+
+.footer__brand
+  display: flex
+  align-items: center
+  align-self: start
+  gap: 18px
+
+// Footer
+// Floating dock
+.dock
+  position: fixed
+  right: 4px
+  bottom: 24px
+  z-index: 80
+  display: flex
+  flex-direction: column
+  gap: 8px
+  opacity: 0
+  transform: translateY(16px)
+  pointer-events: none
+  transition: opacity .5s var(--ease), transform .5s var(--ease)
+
+.dock.is-on
+  opacity: 1
+  transform: none
+  pointer-events: auto
+
+.dock a
+  position: relative
+  width: 40px
+  height: 40px
+  display: grid
+  place-items: center
+  background: var(--ink)
+  border: 1px solid var(--line)
+  color: #fff
+  transition: background-color .4s var(--ease), border-color .4s var(--ease)
+
+.dock a:hover
+  background: var(--red)
+  border-color: var(--red)
+
+.dock a .ic
+  width: 18px
+  height: 18px
+
+.dock a span
+  position: absolute
+  right: calc(100% + 10px)
+  top: 50%
+  transform: translateY(-50%) translateX(6px)
+  white-space: nowrap
+  background: #fff
+  color: var(--ink)
+  font: 600 12px/1 var(--body)
+  letter-spacing: .14em
+  text-transform: uppercase
+  padding: 9px 12px
+  opacity: 0
+  pointer-events: none
+  transition: opacity .3s, transform .4s var(--ease)
+
+.dock a:hover span,
+.dock a:focus-visible span
+  opacity: 1
+  transform: translateY(-50%)
+
+.dock__wa
+  background: var(--red) !important
+  border-color: var(--red) !important
+
+@media (max-width: 1023px)
+  // dock becomes a compact bottom bar that never overlaps content: the body reserves its height
+  .dock
+    inset: auto 0 0 0
+    flex-direction: row
+    gap: 0
+    transform: translateY(100%)
+    padding-bottom: env(safe-area-inset-bottom)
+    background: var(--ink)
+    border-top: 1px solid var(--line)
+
+  .dock.is-on
+    transform: none
+
+  .dock a
+    flex: 1
+    width: auto
+    height: 60px
+    border: 0
+    border-left: 1px solid var(--line)
+    gap: 10px
+    grid-auto-flow: column
+    justify-content: center
+
+  .dock a:first-child
+    border-left: 0
+
+  .dock a .ic
+    width: 20px
+    height: 20px
+
+  .dock a span
+    position: static
+    opacity: 1
+    transform: none
+    background: none
+    color: inherit
+    padding: 0
+    pointer-events: auto
+    font-size: 12px
+
+  .dock a:hover span
+    transform: none
+
+.footer
+  background: var(--ink)
+  padding-top: 0
+  border-top: 0
+
+.footer .wrap
+  border-top: 1px solid var(--line)
+
+.footer__main
+  display: grid
+  grid-template-columns: auto 1fr
+  align-items: start
+  gap: clamp(32px, 6vw, 112px)
+  padding-block: clamp(22px, 2.6vw, 32px)
+
+.footer__id
+  display: grid
+  gap: 14px
+
+.footer__logo
+  display: block
+  width: 84px
+
+.footer__logo img
+  width: 100%
+  height: auto
+
+.footer__social
+  display: flex
+  gap: 8px
+
+.footer__social a
+  width: 38px
+  height: 38px
+  display: grid
+  place-items: center
+  border: 1px solid var(--line)
+  border-radius: 50%
+  color: #d4d4d6
+  transition: border-color .4s var(--ease), color .4s var(--ease), background-color .4s var(--ease)
+
+.footer__social a:hover
+  border-color: var(--red)
+  background: var(--red)
+  color: #fff
+
+.footer__social .ic
+  width: 16px
+  height: 16px
+
+.footer__grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  column-gap: clamp(24px, 5vw, 96px)
+
+.footer h3
+  font: 600 12px/1 var(--body)
+  letter-spacing: .22em
+  text-transform: uppercase
+  color: var(--white)
+  margin-bottom: 12px
+
+.footer__col li+li
+  margin-top: 6px
+
+.footer__col a
+  color: var(--muted)
+  font-size: 15px
+  transition: color .3s
+
+.footer__col li a:hover
+  color: #fff
+
+.footer__base
+  display: grid
+  grid-template-columns: 1fr auto 1fr
+  align-items: center
+  gap: 16px 24px
+  padding: 14px 0 18px
+  border-top: 1px solid var(--line)
+  font-size: 13px
+  color: var(--muted)
+
+.footer__base ul
+  display: flex
+  gap: 6px 24px
+  flex-wrap: wrap
+  justify-self: center
+  justify-content: center
+
+.footer__base a
+  transition: color .3s
+
+.footer__base a:hover
+  color: #fff
+
+.footer__credit
+  justify-self: end
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  flex: none
+  font-size: 13px
+  color: var(--muted)
+
+.footer__credit img
+  width: 10px
+  height: 13px
+
+.footer__credit b
+  font-weight: 600
+  letter-spacing: .04em
+  color: #fff
+
+@media (max-width: 1023px)
+  .footer__base
+    grid-template-columns: 1fr
+    justify-items: start
+
+  .footer__base ul
+    justify-self: start
+    justify-content: flex-start
+
+  .footer__credit
+    justify-self: start
+
+@media (max-width: 700px)
+  .footer__main
+    grid-template-columns: 1fr
+    gap: 28px
+
+  .footer__grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    row-gap: 28px
+    column-gap: 20px
+
+  .footer__col:nth-child(3)
+    grid-column: 1 / -1
+
+// footer in the reference layout: brand + social stacked at the left, link columns pushed to the right, airy rows
+.footer__main
+  align-items: stretch
+
+.footer__id
+  align-content: space-between
+  gap: 28px
+
+.footer__grid
+  grid-template-columns: repeat(3, auto)
+  justify-content: end
+  column-gap: clamp(40px, 8vw, 150px)
+
+.footer h3
+  margin-bottom: 18px
+
+.footer__col li+li
+  margin-top: 0
+
+.footer__col a
+  display: block
+  padding: 7px 0
+  font-size: 15px
+
+.footer__social a
+  width: 40px
+  height: 40px
+
+.footer__base
+  grid-template-columns: 1fr auto 1fr
+  padding: 16px 0 18px
+
+@media (max-width: 700px)
+  .footer__grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    justify-content: stretch
+
+  .footer__col a
+    padding: 5px 0
+
+.footer a[aria-disabled="true"],
+.footer__social a[aria-disabled="true"]
+  cursor: default
+
+.footer__base .footer__credit
+  margin-left: auto
+
+@media (min-width: 701px)
+  .footer__base
+    grid-template-columns: 1fr auto
+
+  .footer__base .footer__credit
+    justify-self: end
+    margin-left: 0
+
+@media (max-width: 700px)
+  .footer__base
+    grid-template-columns: 1fr
+    justify-items: start
+
+  .footer__base .footer__credit
+    margin-left: 0
+    justify-self: start
+
+.footer__logo--main
+  width: 76px
+
+@media (max-width: 1023px)
+  .footer__logo--main
+    width: 70px
+
+// footer: top line runs from the logo's left edge to the end of the Legal information column
+.footer .wrap
+  border-top: 0
+
+.footer__main
+  border-top: 1px solid var(--line)
+
+// Footer: no line along the top
+.footer,
+.footer .wrap,
+.footer__main
+  border-top: 0 !important

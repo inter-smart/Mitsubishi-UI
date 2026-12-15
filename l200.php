@@ -7,7 +7,7 @@ $bodyClass = 'vd xf pg-l200';
 $preload = 'assets/img/l200-intro.webp';
 $preloadSrcset = 'assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w';
 include "main.php"; ?>
-<div id="pageWrapper" class="l200Page">
+<div id="pageWrapper" class="l200Page modelPage">
 <section class="xh xh--c" style="--ac:#e8902a" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/l200-intro.webp" srcset="assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w" sizes="100vw" alt="" width="2000" height="1412" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">

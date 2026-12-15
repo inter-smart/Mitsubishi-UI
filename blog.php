@@ -5,7 +5,7 @@ $active = 'media';
 $cssBundle = 'media';
 $hdr = 'solid';
 include "main.php"; ?>
-<div id="pageWrapper" class="blogPage">
+<div id="pageWrapper" class="blogPage mediaPage">
 <section class="ph ph--editorial ph--blog"><div class="wrap ph__in"><p class="eyebrow" data-a>Blog</p><h1 class="big ph__title" data-split>Latest <span class="accent">Articles</span></h1><p class="lede" data-a>Guides, ideas and stories for Mitsubishi drivers in Libya.</p></div></section>
 <section class="news sec sec--paper"><div class="wrap">
   <article class="featn"><a href="article.php?id=suv-lineup-2026&amp;k=blog"><figure class="clip featn__img" data-clip><img src="assets/img/web/news1.jpg" alt="Mitsubishi Expands Its SUV Lineup for 2026" width="1200" height="800" loading="lazy" decoding="async"></figure><div><p class="ncard__m" data-a><span>Featured</span><time>July 2, 2026</time></p><h2 class="h2" data-split>Mitsubishi Expands Its SUV Lineup for 2026</h2><p class="lede" data-a>The latest from Mitsubishi on the expanding SUV lineup for 2026.</p><em class="btn btn--solid" data-a>Read more <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></em></div></a></article>

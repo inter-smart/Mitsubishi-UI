@@ -1,0 +1,152 @@
+// Global layout: container, sections, page chrome
+
+.wrap
+  width: 100%
+  max-width: var(--max)
+  margin-inline: auto
+  padding-inline: var(--pad)
+
+// Section head
+.sec-head
+  display: flex
+  justify-content: space-between
+  align-items: flex-end
+  gap: 32px
+  margin-bottom: clamp(36px, 4vw, 64px)
+
+@media (max-width: 767px)
+  .sec-head
+    flex-direction: column
+    align-items: flex-start
+
+.inner
+  background: var(--ink)
+
+.sec
+  padding-block: var(--sec2)
+  position: relative
+
+.sec--paper
+  background: var(--paper)
+  color: var(--ink)
+  --muted: #4a4a50
+  --line: rgba(11, 11, 12, .2)
+
+.sec--paper .eyebrow
+  color: #4a4a50
+
+.sec--ink
+  background: var(--ink)
+
+.sec--graphite
+  background: var(--graphite)
+
+// page transition
+.pt
+  position: fixed
+  inset: 0
+  z-index: 300
+  pointer-events: none
+  background: var(--ink)
+  transform: translateY(-101%)
+
+.pt i
+  position: absolute
+  left: 0
+  right: 0
+  bottom: 0
+  height: 4px
+  background: var(--red)
+
+.pt.is-cover
+  transform: none
+  pointer-events: auto
+
+// header on inner pages
+.inner .header.is-solid,
+.inner[data-header="solid"] .header
+  background: rgba(11, 11, 12, .94)
+  border-color: var(--line)
+  backdrop-filter: blur(10px)
+  -webkit-backdrop-filter: blur(10px)
+
+.inner .nav a[aria-disabled]
+  pointer-events: auto
+  cursor: pointer
+
+.inner .mega__grid .mcard
+  opacity: 0
+  transform: translateY(16px)
+  transition: opacity .5s var(--ease), transform .6s var(--ease)
+
+.inner .header.mega-open .mega__grid .mcard
+  opacity: 1
+  transform: none
+
+.inner .header.mega-open .mcard:nth-child(2)
+  transition-delay: .06s
+
+.inner .header.mega-open .mcard:nth-child(3)
+  transition-delay: .12s
+
+.inner .header.mega-open .mcard:nth-child(4)
+  transition-delay: .18s
+
+.back
+  display: inline-flex
+  gap: 10px
+  align-items: center
+  margin-bottom: 36px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .18em
+  text-transform: uppercase
+  color: var(--muted)
+
+.back:hover
+  color: #fff
+
+body.inner:has(.art)
+  background: var(--ink)
+
+// cursor
+.cur
+  position: fixed
+  z-index: 250
+  left: 0
+  top: 0
+  width: 84px
+  height: 84px
+  margin: -42px 0 0 -42px
+  border-radius: 50%
+  background: var(--red)
+  color: #fff
+  display: grid
+  place-items: center
+  font: 600 11px/1 var(--body)
+  letter-spacing: .18em
+  text-transform: uppercase
+  pointer-events: none
+  transform: scale(0)
+  will-change: transform
+
+@media (prefers-reduced-motion: reduce)
+  .pt
+    display: none
+
+// Art-direction layer: statement bands, drive-by band, stacked cards, progress line, line-draw dividers
+.prog
+  position: fixed
+  left: 0
+  top: 0
+  height: 3px
+  width: 100%
+  z-index: 120
+  background: var(--red)
+  transform: scaleX(0)
+  transform-origin: left
+  pointer-events: none
+
+// mobile fixes
+@media (max-width: 899px)
+  .back
+    min-height: 32px

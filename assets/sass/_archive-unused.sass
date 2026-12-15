@@ -1,0 +1,1111 @@
+// ARCHIVE, not imported by any bundle. Rules from the old stylesheets that matched no element on any page or script at migration time.
+// Kept for reference only; delete when confirmed unnecessary.
+
+// partner logo sits after the Mitsubishi logo, separated by a hairline; shown as a clean white mark for contrast on dark
+.brand-partner
+  display: block
+  width: 80px
+  flex: none
+  padding-left: 18px
+  border-left: 1px solid rgba(255, 255, 255, .25)
+  box-sizing: content-box
+
+.brand-partner img
+  width: 100%
+  height: auto
+  display: block
+  filter: brightness(0) invert(1)
+  opacity: .92
+
+// Trust
+.trust
+  background: var(--graphite)
+  border-bottom: 1px solid var(--line)
+
+.milestones
+  margin: 44px 0 40px
+  border-top: 1px solid var(--line)
+
+.milestones li
+  display: grid
+  grid-template-columns: 110px 1fr
+  gap: 20px
+  padding: 22px 0
+  border-bottom: 1px solid var(--line)
+  align-items: baseline
+
+.milestones b
+  font: 600 clamp(32px, 3vw, 46px)/1 var(--display)
+  color: var(--red)
+
+.milestones span
+  color: #c9c9cc
+  max-width: 52ch
+
+.milestones em
+  font-style: normal
+  color: #fff
+  font-weight: 600
+
+.why__no
+  font: 600 14px/1 var(--body)
+  letter-spacing: .2em
+  color: var(--red-deep)
+
+// pinned image stack: text rows scroll on the left, each image wipes up over the previous one on the right
+.frows
+  display: grid
+  grid-template-columns: 1fr 1fr
+  border-top: 1px solid var(--line)
+
+.frows__stick
+  position: sticky
+  top: 0
+  height: 100svh
+  overflow: hidden
+  background: var(--graphite)
+
+.frows__stick .frow__img:first-child img
+  object-position: 62% 50%
+
+.fleet__progress
+  position: fixed
+  left: 16px
+  right: 16px
+  bottom: 16px
+  height: 2px
+  background: rgba(255, 255, 255, .18)
+  z-index: 60
+  opacity: 0
+  transition: opacity .4s var(--ease)
+  pointer-events: none
+
+.fleet__progress.is-on
+  opacity: 1
+
+.fleet__progress i
+  display: block
+  height: 100%
+  background: #fff
+  transform-origin: 0 50%
+  transform: scaleX(0)
+
+.parts__head
+  display: grid
+  grid-template-columns: 1.05fr 1fr
+  gap: clamp(32px, 7vw, 120px)
+  align-items: start
+  padding-bottom: clamp(36px, 5vw, 72px)
+
+.parts__intro
+  display: grid
+  gap: 18px
+
+.parts__intro>p:not(.lede)
+  color: #d0d0d3
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .6)
+  max-width: 56ch
+
+.pcards
+  display: grid
+  grid-template-columns: repeat(5, 1fr)
+  gap: 16px
+
+.pcard
+  display: flex
+  flex-direction: column
+  gap: 18px
+  padding: 14px 14px 22px
+  background: rgba(16, 16, 18, .82)
+  backdrop-filter: blur(6px)
+  -webkit-backdrop-filter: blur(6px)
+  border: 1px solid rgba(255, 255, 255, .16)
+  transition: border-color .4s var(--ease), transform .5s var(--ease)
+
+.pcard:hover
+  border-color: rgba(255, 255, 255, .35)
+  transform: translateY(-4px)
+
+.pcard figure
+  aspect-ratio: 1
+  overflow: hidden
+  background: #fff
+
+.pcard img
+  width: 100%
+  height: 100%
+  object-fit: cover
+  display: block
+  transition: transform .8s var(--ease)
+
+.pcard:hover img
+  transform: scale(1.06)
+
+.pcard h3
+  font: 600 clamp(17px, 1.35vw, 21px)/1.15 var(--display)
+  text-transform: uppercase
+  letter-spacing: .01em
+  flex: 1
+
+@media (max-width: 1180px)
+  .pcards
+    grid-template-columns: repeat(3, 1fr)
+
+@media (max-width: 900px)
+  .parts__head
+    grid-template-columns: 1fr
+    align-items: start
+
+@media (max-width: 600px)
+  .pcards
+    grid-template-columns: 1fr 1fr
+    gap: 12px
+
+  .pcard
+    padding: 10px 10px 16px
+
+.parts__contact
+  margin: 40px 0 32px
+  padding: 22px 0
+  border-block: 1px solid var(--line)
+  display: flex
+  justify-content: space-between
+  align-items: center
+  gap: 20px
+  flex-wrap: wrap
+
+.parts__contact span
+  font: 600 12px/1 var(--body)
+  letter-spacing: .2em
+  text-transform: uppercase
+  color: var(--muted)
+
+.big-link
+  font: 600 clamp(32px, 3.4vw, 52px)/1 var(--display)
+  letter-spacing: .02em
+  transition: color .3s
+
+.big-link:hover
+  color: var(--red)
+
+.contact__cols
+  margin-top: 44px
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 40px
+
+@media (max-width: 1023px)
+  .brand-partner
+    width: 62px
+    padding-left: 12px
+
+@media (max-width: 767px)
+  .milestones li
+    grid-template-columns: 78px 1fr
+    gap: 14px
+
+  .contact__cols
+    grid-template-columns: 1fr
+    gap: 32px
+
+@media (max-width: 800px)
+  .frows
+    grid-template-columns: 1fr
+
+  .frows__media
+    order: -1
+    position: sticky
+    top: var(--header-h)
+    z-index: 2
+
+  .frows__stick
+    height: 40svh
+
+html.snap .fleet__intro-sec
+  min-height: 100svh
+  display: flex
+  flex-direction: column
+  justify-content: center
+  padding-top: calc(var(--header-h) + var(--sgap))
+  padding-bottom: calc(var(--header-h) + var(--sgap))
+
+// trust: big, centred figures
+html.snap .trust
+  border-bottom: 0
+
+// parts
+html.snap .parts__head
+  padding-bottom: clamp(14px, 3svh, 32px)
+  gap: clamp(24px, 5vw, 80px)
+
+html.snap .parts__intro
+  gap: 8px
+
+html.snap .parts__intro>p:not(.lede)
+  font-size: clamp(13px, 1.9svh, 16px)
+
+html.snap .parts__contact
+  margin: 8px 0 0
+  padding: 10px 0
+
+html.snap .big-link
+  font-size: clamp(26px, 4.4svh, 44px)
+
+html.snap .pcards
+  gap: 12px
+
+html.snap .pcard
+  gap: 10px
+  padding: 10px 10px 14px
+
+html.snap .pcard figure
+  aspect-ratio: auto
+  height: clamp(90px, 20svh, 220px)
+
+html.snap .pcard h3
+  font-size: clamp(14px, 2.2svh, 19px)
+
+// spare parts: show each photo whole, never cropped
+.pcard figure
+  display: grid
+  place-items: center
+
+.pcard img
+  object-fit: contain
+
+html.snap .pcard figure
+  height: clamp(120px, 24svh, 240px)
+
+.parts__cta
+  margin-top: 4px
+
+html.snap .parts__head
+  padding-bottom: clamp(12px, 2.4svh, 28px)
+
+html.snap .parts__intro
+  gap: 6px
+
+.why__no
+  color: #c20000
+
+// home: Fleet solutions ends cleanly after slide 3 (no lingering progress bar)
+.fleet__progress
+  display: none !important
+
+.chips--sm
+  margin: 12px 0 0
+
+.chips--sm li
+  padding: 6px 10px
+  font-size: 11px
+  border-color: var(--line)
+
+.vh__shade
+  position: absolute
+  inset: 0
+
+.vh__shade
+  background: linear-gradient(0deg, rgba(11, 11, 12, .92) 0, rgba(11, 11, 12, .15) 52%, rgba(11, 11, 12, .55) 100%)
+
+.vh__ghost
+  position: absolute
+  right: -2vw
+  top: 14%
+  font: 600 clamp(140px, 28vw, 460px)/.8 var(--display)
+  text-transform: uppercase
+  color: transparent
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .18)
+  white-space: nowrap
+  pointer-events: none
+
+.vh__in
+  position: relative
+  z-index: 2
+
+.vh__name
+  font-size: clamp(72px, 15vw, 270px)
+  margin-bottom: 20px
+
+.vh__tag
+  font-size: clamp(18px, 1.8vw, 26px)
+  max-width: 34ch
+  margin-bottom: 30px
+
+.vh__cta
+  display: flex
+  flex-wrap: wrap
+  gap: 14px
+
+// overview
+.ov__grid
+  display: grid
+  gap: 48px
+  align-items: center
+
+.ov__lede
+  max-width: 50ch
+  margin-bottom: 34px
+
+.ov__stat
+  display: flex
+  align-items: baseline
+  gap: 10px
+  flex-wrap: wrap
+  padding: 24px 0
+  margin-bottom: 30px
+  border-block: 1px solid var(--line-dark)
+
+.ov__stat b
+  font: 600 clamp(64px, 8vw, 120px)/.9 var(--display)
+  color: var(--red-deep)
+
+.ov__stat em
+  font: 600 28px/1 var(--display)
+  font-style: normal
+
+.ov__stat span
+  flex-basis: 100%
+  font: 600 13px/1.3 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: #4a4a50
+
+.ov__img
+  aspect-ratio: 4 / 5
+
+.ov__cut
+  overflow: hidden
+  aspect-ratio: 4 / 3
+  display: grid
+  place-items: center
+  background: linear-gradient(135deg, #fff, #d9d8d3)
+
+.ov__cut img
+  width: 86%
+  height: auto
+  object-fit: contain
+  filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .35))
+
+@media (min-width: 900px)
+  .ov__grid
+    grid-template-columns: 1fr 1.05fr
+    gap: 7vw
+
+// floating labels
+.vfloat
+  overflow: hidden
+  background: radial-gradient(90% 70% at 50% 85%, #1e1e22, var(--ink) 70%)
+
+.vfloat__stage
+  position: relative
+  width: min(1100px, 92vw)
+  margin: clamp(40px, 6vw, 90px) auto 0
+  aspect-ratio: 16 / 8
+  display: grid
+  place-items: center
+
+.vfloat__ring
+  position: absolute
+  inset: 6% 10%
+  border-radius: 50%
+  border: 1px solid var(--line)
+
+.vfloat__ring::after
+  content: ""
+  position: absolute
+  inset: 14%
+  border-radius: 50%
+  border: 1px dashed rgba(255, 255, 255, .14)
+
+.vfloat__car
+  position: relative
+  z-index: 2
+  margin: 0
+  width: 78%
+
+.vfloat__car img
+  width: 100%
+  filter: drop-shadow(0 34px 34px rgba(0, 0, 0, .65))
+
+.tagf
+  position: absolute
+  z-index: 3
+  display: flex
+  align-items: center
+  gap: 10px
+  padding: 10px 16px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .14em
+  text-transform: uppercase
+  background: rgba(20, 20, 22, .72)
+  border: 1px solid var(--line)
+  backdrop-filter: blur(8px)
+  white-space: nowrap
+
+.tagf i
+  width: 8px
+  height: 8px
+  border-radius: 50%
+  background: var(--ac)
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ac) 26%, transparent)
+
+.tagf--1
+  left: 0
+  top: 6%
+
+.tagf--2
+  right: 0
+  top: 14%
+
+.tagf--3
+  left: 4%
+  bottom: 8%
+
+.tagf--4
+  right: 2%
+  bottom: 4%
+
+@media (max-width: 700px)
+  .tagf
+    font-size: 10px
+    padding: 8px 10px
+
+  .vfloat__car
+    width: 90%
+
+// variants rail
+.var__rail,
+.gal__rail
+  overflow-x: auto
+  scrollbar-width: none
+  padding-inline: var(--pad)
+  cursor: grab
+  scroll-snap-type: x proximity
+
+.var__rail::-webkit-scrollbar,
+.gal__rail::-webkit-scrollbar
+  display: none
+
+.var__rail.is-drag,
+.gal__rail.is-drag
+  cursor: grabbing
+  scroll-snap-type: none
+
+.var__list
+  display: flex
+  gap: 20px
+  width: max-content
+
+.vcard
+  width: min(78vw, 400px)
+  scroll-snap-align: start
+  border: 1px solid var(--line)
+  padding: 14px 14px 22px
+  background: var(--ink)
+  transition: border-color .4s, transform .6s var(--ease)
+
+.vcard:hover
+  border-color: var(--ac, var(--red))
+
+.vcard__img
+  aspect-ratio: 3 / 2
+  display: grid
+  place-items: center
+  margin: 0 0 18px
+  background: radial-gradient(80% 80% at 50% 70%, #2a2a2e, #141416)
+  overflow: hidden
+
+.vcard__img img
+  width: 88%
+  height: auto
+  max-height: 100%
+  object-fit: contain
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5))
+  pointer-events: none
+
+.vcard__img.is-photo img
+  width: 100%
+  height: 100%
+  object-fit: contain
+  filter: none
+
+.vcard h3
+  font: 600 22px/1.15 var(--display)
+  text-transform: uppercase
+
+.vcard__a
+  display: inline-flex
+  align-items: center
+  gap: 8px
+  margin-top: 18px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: var(--red-lit)
+
+// horizontal storytelling
+.hs
+  background: var(--ink)
+  position: relative
+
+.hs__p
+  position: relative
+  width: min(84vw, 560px)
+  flex: none
+
+.hs__n
+  font: 600 clamp(56px, 7vw, 110px)/.8 var(--display)
+  color: transparent
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .35)
+  margin-bottom: 14px
+
+.hs__vis
+  height: clamp(200px, 34svh, 340px)
+  overflow: hidden
+  margin-bottom: 20px
+  border: 1px solid var(--line)
+  background: radial-gradient(90% 90% at 50% 80%, #2a2a2e, #141416)
+  display: grid
+  place-items: center
+
+.hs__vis img
+  width: 100%
+  height: 100%
+  object-fit: contain
+  object-position: center
+
+.hs__vis--cut img
+  width: 92%
+  max-width: 100%
+  height: 92%
+  object-fit: contain
+  transform: none
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, .55))
+
+.hs__p h3
+  font: 600 clamp(28px, 3vw, 44px)/1 var(--display)
+  text-transform: uppercase
+  margin-bottom: 12px
+
+.hs__p p:last-child
+  color: #c9c9cd
+  max-width: 46ch
+
+@media (max-width: 1023px)
+  .hs__p
+    scroll-snap-align: start
+
+// gallery
+.gal__rail
+  display: flex
+  gap: 16px
+  margin-top: clamp(32px, 4vw, 56px)
+
+// compare
+.seg
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-bottom: 28px
+
+.seg button
+  padding: 14px 20px
+  border: 1px solid var(--line-dark)
+  font: 600 13px/1 var(--body)
+  letter-spacing: .14em
+  text-transform: uppercase
+  transition: background-color .3s, color .3s, border-color .3s
+  text-align: left
+
+.seg button:disabled
+  opacity: .35
+  cursor: not-allowed
+
+// contact
+.cn__grid
+  display: grid
+  gap: 56px
+
+@media (min-width: 1000px)
+  .cn__grid
+    grid-template-columns: .85fr 1.15fr
+    gap: 7vw
+
+// footer
+.ft
+  background: var(--ink)
+  border-top: 1px solid var(--line)
+  padding-top: clamp(56px, 7vw, 110px)
+
+.ft__top
+  display: flex
+  flex-wrap: wrap
+  gap: 28px
+  justify-content: space-between
+  align-items: flex-end
+  padding-bottom: clamp(40px, 5vw, 72px)
+  border-bottom: 1px solid var(--line)
+
+.ft__big
+  font: 600 clamp(44px, 8vw, 132px)/.9 var(--display)
+  text-transform: uppercase
+
+.ft__big span
+  color: var(--red)
+
+.ft__grid
+  display: grid
+  gap: 40px
+  padding-block: clamp(40px, 5vw, 72px)
+
+.ft__brand img
+  width: 84px
+  margin-bottom: 18px
+
+.ft__brand p
+  color: var(--muted)
+  max-width: 30ch
+  margin-bottom: 20px
+
+.ft__col h3
+  font: 600 12px/1 var(--body)
+  letter-spacing: .22em
+  text-transform: uppercase
+  color: var(--muted)
+  margin-bottom: 20px
+
+.ft__col ul
+  display: grid
+  gap: 10px
+
+.ft__col a
+  transition: color .3s
+
+.ft__col a:hover
+  color: var(--red-lit)
+
+.ft__col address
+  color: #c9c9cd
+  margin-bottom: 14px
+
+@media (min-width: 900px)
+  .ft__grid
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr
+    gap: 5vw
+
+.ft__base
+  display: flex
+  flex-wrap: wrap
+  gap: 14px 32px
+  justify-content: space-between
+  padding-block: 26px 34px
+  border-top: 1px solid var(--line)
+  font-size: 14px
+  color: var(--muted)
+
+.ft__base ul
+  display: flex
+  gap: 24px
+  flex-wrap: wrap
+
+.ft__base a:hover
+  color: #fff
+
+.ft__credit
+  display: flex
+  align-items: center
+  gap: 6px
+
+.ft__credit b
+  color: #fff
+  font-weight: 600
+  letter-spacing: .06em
+
+.drive__word
+  position: absolute
+  left: 0
+  top: 50%
+  transform: translateY(-58%)
+  font: 600 clamp(180px, 34vw, 560px)/.8 var(--display)
+  text-transform: uppercase
+  white-space: nowrap
+  color: transparent
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--ac) 55%, transparent)
+  will-change: transform
+
+.drive__car
+  position: absolute
+  left: 0
+  bottom: 14%
+  width: clamp(260px, 36vw, 560px)
+  margin: 0
+  z-index: 2
+  will-change: transform
+
+.drive__car img
+  width: 100%
+  filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .7))
+
+.drive__road
+  position: absolute
+  left: 0
+  right: 0
+  bottom: calc(14% - 6px)
+  height: 2px
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 36px, transparent 36px 72px)
+  z-index: 1
+
+.vcard
+  transition: transform .6s var(--ease), border-color .4s
+
+.vcard:hover
+  transform: translateY(-6px)
+
+.vh__name .w
+  cursor: default
+
+.spec.is-none b
+  color: #7d7d83
+  font-weight: 500
+
+.cmp__models
+  margin-bottom: 28px
+
+.drive__car img
+  display: block
+
+.grp__sectors
+  counter-reset: sec
+  display: grid
+  grid-template-columns: 1fr
+  border-top: 1px solid var(--line)
+
+.grp__sectors li
+  counter-increment: sec
+  display: flex
+  align-items: baseline
+  gap: 18px
+  padding: clamp(14px, 1.6vw, 22px) 0
+  border-bottom: 1px solid var(--line)
+  font: 600 clamp(22px, 2.2vw, 34px)/1.1 var(--display)
+  text-transform: uppercase
+  letter-spacing: .01em
+  transition: color .3s, padding-left .5s var(--ease)
+
+.grp__sectors li::before
+  content: counter(sec, decimal-leading-zero)
+  font: 600 12px/1 var(--body)
+  letter-spacing: .2em
+  color: var(--red-lit)
+  min-width: 22px
+
+.grp__sectors li:hover
+  color: var(--red-lit)
+  padding-left: 10px
+
+.xnav
+  position: sticky
+  top: var(--header-h)
+  z-index: 40
+  background: var(--ink)
+  border-bottom: 1px solid var(--line)
+
+.xnav__in
+  display: flex
+  overflow-x: auto
+  scrollbar-width: none
+
+.xnav__in::-webkit-scrollbar
+  display: none
+
+.xnav a
+  flex: none
+  padding: 20px 26px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: rgba(255, 255, 255, .7)
+  border-bottom: 2px solid transparent
+  transition: color .3s, border-color .3s
+
+.xnav a:first-child
+  padding-left: 0
+
+.xnav a:hover
+  color: #fff
+  border-color: var(--red)
+
+// Explore pills (under the drive banner)
+.xpills
+  background: var(--ink)
+  border-bottom: 1px solid var(--line)
+
+.xpills__in
+  display: flex
+  flex-wrap: wrap
+  justify-content: center
+  gap: 12px
+  padding-block: 28px
+
+.xpill
+  padding: 15px 28px
+  border: 1px solid rgba(255, 255, 255, .35)
+  border-radius: 999px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: #fff
+  transition: background .3s, border-color .3s
+
+.xpill:hover
+  background: var(--red)
+  border-color: var(--red)
+
+.vd .sec--paper
+  background: #fff
+
+.vd .lede
+  color: #686d71
+
+// sticky sub-navigation
+.vsub
+  position: sticky
+  top: var(--header-h, 72px)
+  z-index: 40
+  background: #fff
+  border-bottom: 1px solid #e3e5e6
+  box-shadow: 0 5px 15px -8px rgba(0, 0, 0, .12)
+
+.vsub__in
+  display: flex
+  align-items: center
+  gap: 28px
+  min-height: 64px
+
+.vsub__name
+  font: 700 16px/1 var(--body)
+  letter-spacing: .12em
+  text-transform: uppercase
+  color: #000
+  padding-right: 28px
+  border-right: 1px solid #e3e5e6
+
+.vsub__links
+  display: flex
+  gap: 26px
+  overflow-x: auto
+  scrollbar-width: none
+  flex: 1
+
+.vsub__links::-webkit-scrollbar
+  display: none
+
+.vsub__links a
+  white-space: nowrap
+  font: 600 12px/64px var(--body)
+  letter-spacing: .18em
+  text-transform: uppercase
+  color: #686d71
+  border-bottom: 3px solid transparent
+  transition: color .3s, border-color .3s
+
+.vsub__links a:hover
+  color: #000
+  border-bottom-color: var(--red)
+
+.vsub__cta
+  margin-left: auto
+  white-space: nowrap
+  padding: 13px 22px
+  background: var(--red)
+  color: #fff
+  font: 700 12px/1 var(--body)
+  letter-spacing: .18em
+  text-transform: uppercase
+  transition: background .3s
+
+.vsub__cta:hover
+  background: #000
+
+@media (max-width: 760px)
+  .vsub__name,
+  .vsub__cta
+    display: none
+
+// Model page section tabs (Kuwait template)
+.xtabs
+  position: sticky
+  top: 0
+  z-index: 20
+  background: rgba(255, 255, 255, .55)
+  -webkit-backdrop-filter: blur(18px) saturate(180%)
+  backdrop-filter: blur(18px) saturate(180%)
+  border-bottom: 1px solid rgba(255, 255, 255, .5)
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .7)
+
+.xtabs a
+  padding: 18px 0
+  white-space: nowrap
+  font: 600 12px/1 var(--body)
+  letter-spacing: .14em
+  text-transform: uppercase
+  color: #111
+  border-bottom: 2px solid transparent
+
+.xtabs a
+  transition: color .2s, border-color .2s
+
+.xtabs a:hover,
+.xtabs a:focus-visible
+  color: #e60012
+  border-color: #e60012
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))
+  .xtabs
+    background: rgba(255, 255, 255, .95)
+
+// Outlander row: light background, so the outline brochure button is black
+#v-outlander .btn--line
+  border-color: #000
+  color: #000
+
+#v-outlander .btn--line:hover
+  background: #000
+  border-color: #000
+  color: #fff
+
+.xin__grid
+  display: grid
+  gap: clamp(12px, 1.6vw, 24px)
+  margin-top: clamp(20px, 3vw, 36px)
+
+.xin__i
+  margin: 0
+  aspect-ratio: 4 / 3
+  overflow: hidden
+  background: #111
+
+.xin__i img
+  width: 100%
+  height: 100%
+  object-fit: cover
+
+@media (min-width: 700px)
+  .xin__grid
+    grid-template-columns: 1fr 1fr
+
+.spec3
+  border-bottom: 1px solid #cfd2d4
+
+.spec3 summary
+  list-style: none
+  cursor: pointer
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 20px 4px
+
+.spec3 summary::-webkit-details-marker
+  display: none
+
+.spec3 summary::after
+  content: ""
+  width: 10px
+  height: 10px
+  border-right: 2px solid #000
+  border-bottom: 2px solid #000
+  transform: rotate(45deg)
+  margin: -4px 6px 0 0
+  transition: transform .25s
+
+.spec3 summary:hover h4
+  color: var(--red-deep)
+
+.spec3 dl
+  padding: 0 4px 14px
+
+.spec3 h4
+  font: 600 clamp(16px, 1.4vw, 19px)/1.2 var(--body)
+  letter-spacing: 0
+  text-transform: none
+  color: #000
+  margin: 0
+  transition: color .2s
+
+.spec3 dl div
+  display: flex
+  justify-content: space-between
+  align-items: baseline
+  gap: 16px
+  padding: 11px 0
+  border-bottom: 1px solid #e3e5e6
+
+.spec3 dt
+  color: #686d71
+  font-size: 15px
+
+.spec3 dd
+  margin: 0
+  color: #000
+  font-weight: 600
+  font-size: 15px
+  text-align: right
+
+.xin__i
+  position: relative
+
+.xin__cap
+  position: absolute
+  inset: auto 0 0 0
+  z-index: 2
+  padding: clamp(60px, 9vw, 140px) max(var(--pad), calc((100% * 2 - var(--max)) / 2 + var(--pad))) clamp(22px, 3.4vw, 48px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)))
+  background: linear-gradient(0deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0))
+  color: #fff
+
+@media (max-width: 699px)
+  .xin__cap
+    padding-inline: var(--pad)
+
+// "Show more details": extra rows and groups stay hidden until asked for
+.spec3s:not(.is-open) .is-more
+  display: none
+
+.spec3 dd.is-more,
+.spec3 .is-more dd
+  color: #686d71
+  font-weight: 500
+
+// a photo shown whole (not cropped), centred, over a soft blurred copy of itself
+.xg__i--fit
+  position: relative
+  display: grid
+  place-items: center
+
+.xg__i--fit img:not(.xg__bgimg)
+  position: relative
+  z-index: 1
+  width: 100%
+  height: auto
+  max-height: 100%
+  object-fit: contain
+  object-position: 50% 50%
+
+.xg__soon
+  margin: 0
+  padding: clamp(60px, 9vw, 120px) 20px
+  text-align: center
+  font: 500 clamp(16px, 1.4vw, 20px)/1.4 var(--body)
+  color: #5d5d63
+  background: #f2f3f4
+  border: 1px dashed #cfd2d4
+
+.svc__img
+  margin: 0
+  aspect-ratio: 16 / 10
+  overflow: hidden
+  background: #e8e6e1
+
+.svc__img img
+  width: 100%
+  height: 100%
+  object-fit: cover

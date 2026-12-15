@@ -1,0 +1,203 @@
+// Form fields and validation states
+
+.form
+  border: 1px solid var(--line)
+  padding: clamp(24px, 3vw, 48px)
+  background: var(--graphite)
+
+.field
+  margin-bottom: 20px
+  position: relative
+
+.field label
+  display: block
+  font: 600 12px/1 var(--body)
+  letter-spacing: .18em
+  text-transform: uppercase
+  color: var(--muted)
+  margin-bottom: 10px
+
+.field label i
+  color: var(--red)
+  font-style: normal
+
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea
+  width: 100%
+  background: transparent
+  border: 0
+  border-bottom: 1px solid var(--line)
+  border-radius: 0
+  color: #fff
+  font: 400 18px/1.4 var(--body)
+  padding: 8px 0 12px
+  transition: border-color .4s
+  appearance: none
+  -webkit-appearance: none
+
+.field select
+  background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%)
+  background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%
+  background-size: 5px 5px
+  background-repeat: no-repeat
+  padding-right: 28px
+
+.field select option
+  background: var(--graphite)
+  color: #fff
+
+.field textarea
+  resize: vertical
+  min-height: 84px
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus
+  outline: none
+  border-color: var(--red)
+
+.field.is-invalid input,
+.field.is-invalid select
+  border-color: var(--red)
+
+// Browser autofill paints its own pale-blue background and dark text over the field. The UA rule is !important, so the
+// background is held at transparent by a transition that never finishes, and the field's own white text is kept.
+// (:-webkit-autofill and :autofill are separate rules: one unknown selector would drop the whole list.)
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active,
+.field textarea:-webkit-autofill,
+.field select:-webkit-autofill
+  -webkit-text-fill-color: #fff
+  caret-color: #fff
+  transition: background-color 600000s 0s, color 600000s 0s
+
+.field input:autofill,
+.field textarea:autofill,
+.field select:autofill
+  -webkit-text-fill-color: #fff
+  caret-color: #fff
+  transition: background-color 600000s 0s, color 600000s 0s
+
+.err
+  display: block
+  min-height: 0
+  font-size: 13px
+  color: #ff6b6b
+  margin-top: 8px
+
+.err:empty
+  display: none
+
+.field--check
+  display: grid
+  grid-template-columns: 22px 1fr
+  gap: 12px
+  align-items: start
+
+.field--check input
+  width: 20px
+  height: 20px
+  margin: 2px 0 0
+  accent-color: var(--red)
+
+.field--check label
+  margin: 0
+  font: 400 14px/1.5 var(--body)
+  letter-spacing: 0
+  text-transform: none
+  color: #b9b9bd
+
+.field--check label a
+  color: #fff
+  text-decoration: underline
+  text-underline-offset: 3px
+
+.field--check .err
+  grid-column: 2
+  margin-top: 0
+
+.form__status
+  margin-top: 16px
+  font-size: 15px
+  min-height: 24px
+
+.form__status.is-ok
+  color: #7fe3a4
+
+.form__status.is-err
+  color: #ff8a8a
+
+.form button[disabled]
+  opacity: .6
+  pointer-events: none
+
+.form
+  display: grid
+  grid-template-columns: 1fr 1fr
+  column-gap: 24px
+  padding: clamp(20px, 2.4vw, 36px)
+
+.form .field
+  margin-bottom: 18px
+
+.form .field--wide,
+.form__submit
+  grid-column: 1 / -1
+
+.form .field label
+  margin-bottom: 6px
+
+.form .field textarea
+  min-height: 56px
+
+.form .btn--block
+  min-height: 48px
+
+.form__status
+  margin-top: 10px
+  min-height: 0
+
+.form__status:empty
+  display: none
+
+@media (max-width: 700px)
+  .form
+    grid-template-columns: 1fr
+
+.pform__grid
+  display: grid
+  gap: 40px
+  align-items: start
+
+.pform .h2
+  margin-bottom: 20px
+
+.pform .lede
+  max-width: 38ch
+  margin-bottom: 28px
+
+.form--inner
+  display: grid
+  gap: 0 28px
+  background: var(--ink)
+
+.form--inner .field--wide,
+.form--inner .hp
+  grid-column: 1 / -1
+
+@media (min-width: 700px)
+  .form--inner
+    grid-template-columns: 1fr 1fr
+
+@media (min-width: 1000px)
+  .pform__grid
+    grid-template-columns: .8fr 1.2fr
+    gap: 7vw
+
+.form--inner
+  --muted: #9a9a9f
+  --line: rgba(255, 255, 255, .14)
+  color: var(--text)

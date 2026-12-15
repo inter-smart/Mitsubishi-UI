@@ -5,7 +5,7 @@ $active = '';
 $cssBundle = 'legal';
 $hdr = 'solid';
 include "main.php"; ?>
-<div id="pageWrapper" class="dataProtectionPage">
+<div id="pageWrapper" class="dataProtectionPage legalPage">
 <section class="ph ph--editorial"><div class="wrap ph__in"><p class="eyebrow" data-a>Legal information</p><h1 class="big ph__title" data-split>Data Protection</h1><p class="lede" data-a>How we look after the information you share with us.</p></div></section>
 <section class="legal sec sec--paper"><div class="wrap">
   <div class="legal__body">

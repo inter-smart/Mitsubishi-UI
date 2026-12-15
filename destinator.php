@@ -7,7 +7,7 @@ $bodyClass = 'vd xf pg-destinator';
 $preload = 'assets/img/story-destinator.webp';
 $preloadSrcset = 'assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w';
 include "main.php"; ?>
-<div id="pageWrapper" class="destinatorPage">
+<div id="pageWrapper" class="destinatorPage modelPage">
 <section class="xh xh--c" style="--ac:#8fb4d9" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-destinator.webp" srcset="assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w" sizes="100vw" alt="" width="2400" height="1322" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">

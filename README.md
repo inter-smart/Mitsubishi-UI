@@ -19,10 +19,11 @@ main.php                document shell: head, noindex meta, opens body, loads in
 includes/               header.php (header, mobile menu, opens main), footer.php (footer, dock, scripts, closes html), sprite.php
 *.php pages             variables, include main.php, one #pageWrapper, include footer.php
 index.php               home page content (13 sections, in order)
-css/styles.css          design system + all section styles + responsive rules
-js/config.js            EDIT ME: phone, WhatsApp, service centres, hours, address, socials, enquiry destination
-js/data.js              the 9 showcase vehicles: specs, image, wheel geometry
-js/main.js              showcase, GSAP motion system, nav, fleet selector, form, teardown
+assets/sass/           SASS source (handbook ch. 08): app.sass, pages.sass, layers 0-abstracts ... 5-pages
+assets/css/            compiled CSS: app.min.css + page-<family>.min.css (generated, committed)
+assets/js/config.js    EDIT ME: phone, WhatsApp, service centres, hours, address, socials, enquiry destination
+assets/js/data.js      the 9 showcase vehicles: specs, image, wheel geometry
+assets/js/main.js      showcase, GSAP motion system, nav, fleet selector, form, teardown
 assets/cars/*.webp      transparent vehicle cutouts (+ wheel geometry in data.js)
 assets/img, assets/video, assets/fonts, assets/icons
 vendor/                 gsap.min.js, ScrollTrigger.min.js
@@ -69,13 +70,13 @@ lists no usable figure, the site shows fewer specs rather than guessing. Please 
 
 * **Price conflicts on the source site.** The homepage selector lists Outlander "From KWD 7,999" but the Outlander page's
   lowest trim is KWD 9,000; it lists Eclipse Cross "From KWD 7,349" but the model page shows a Base Line from KWD 5,999. The build uses
-  the homepage selector prices. Edit `price` in `js/data.js` once confirmed.
+  the homepage selector prices. Edit `price` in `assets/js/data.js` once confirmed.
 * **No public enquiry e-mail** and **no dated news items** exist on the source. The Media section therefore links the real
   items that do exist (Sales Offers, Press Releases, Brand/Philosophy, Heritage, mobile app) and invents no articles.
 * "100+ years" and the 1982 / 2009 / 2013 milestones come from the source Philosophy page. "Al Mulla service garages" and the
   manufacturer's warranty on genuine parts come from the source Parts page.
 
-## Enquiry form and integrations (`js/config.js`)
+## Enquiry form and integrations (`assets/js/config.js`)
 
 Fields: name, phone, email, vehicle, message, consent. Validation is inline (`aria-invalid`, `role=alert`) with a polite
 live status region. Destination, in priority order:
@@ -100,7 +101,7 @@ Phone numbers, WhatsApp number, service-centre lines, hours, address, and social
 * **Vehicle images and details (Choose your Mitsubishi).** The whole showcase now uses the supplied `New folder (2)` set: Destinator M Line and P Line, L200 2WD GL, L200 4WD GL, L200 GL Single Cabin, L200 GLS Petrol, L200 GLX Diesel, Outlander Sport H Line and M Line. Images were cut out with transparency (white-background files flood-filled) and resized to WebP. The only details shown are those readable from the file names (model, trim, drivetrain, fuel, body); no prices or technical specs were supplied, so every card says Price upon enquiry. Notes: (1) three supplied files, `L200 4WD GL Diesel Double Cabin`, `L200 4WD GL Petrol Double Cabin` and `L200 Sportero Diesel Double Cabin`, are byte-identical, so only one slide (`L200 4WD GL`, fuel not stated) is used; (2) by the file names `Destinator P Line` looks like an Xpander and `Outlander Sport M Line` looks like an XForce, and they are labelled as named; (3) the 4WD GL (800px) and GLS (811px) sources are low resolution and were upscaled. The old Kuwait model images and specs were removed.
 * **Fonts.** *Avant Garde Gothic Condensed Demi* is a licensed commercial font and was not available. Headings use Barlow
   Condensed 600 (open licence) as the closest free match. To switch, add the licensed webfont and an `@font-face` (the
-  commented hook is in `css/styles.css`); it is already first in the `--display` stack.
+  `@font-face` rules are in `assets/sass/1-base/_fonts.sass`); it is already first in the `--display` stack.
 * **Stock photography** was not needed; every image is from the source site.
 * **Not included:** Arabic/RTL, an online parts shop (per brief), the configure/finance/compare tools (link to the official site).
 
@@ -115,12 +116,35 @@ Phone numbers, WhatsApp number, service-centre lines, hours, address, and social
   `MMK_destroy()` (also run on `pagehide`) leaves 0 tweens and 0 triggers.
 * Not tested: real devices, Safari/Firefox, screen readers (NVDA/VoiceOver).
 
-## Minified assets and per-page CSS
+## Styling (SASS) and minified assets
 
-Each page loads one stylesheet, `css/bundle-<family>.min.css` (home, vehicles, model, compare, about, parts, fleet, contact, media, article, brochures, legal, notfound), chosen by `$cssBundle` at the top of the page file. `scripts/split-css.js` builds the bundles from `css/styles.css` + `css/inner.css`: it keeps only the rules a page family can use (the classes in its HTML, plus any class named by the scripts it loads), in the original order, so the cascade is unchanged. After editing either source file, or adding a page, class or script, run `npm run build` and commit the regenerated files; register a new page in `FAMILIES` in the script. A page without `$cssBundle` falls back to the full `styles.min.css` + `inner.min.css`.
+The styles follow the handbook's SASS architecture (chapter 08): indented `.sass`, ITCSS layers, imports only through directory index files.
 
-Pages load `css/*.min.css` and `js/*.min.js` (not the readable sources). After editing `css/styles.css`, `css/inner.css` or `js/{main,inner,data,megacar,enquire,trail}.js`, run `npm run build` and commit the regenerated `.min` files. `js/config.js` is intentionally not minified (it is the file clients edit).
+```
+assets/sass/
+  app.sass            shared bundle: @use of the five layer index files, in order
+  pages.sass          page bundle: @use "5-pages/pages-dir"
+  0-abstracts/        variables, functions, mixins, helpers (no CSS output)
+  1-base/             fonts, global (design tokens as :root custom properties), reset, typography
+  2-plugins/          none: GSAP ships no CSS
+  3-modules/          buttons, forms, popup, hero, cta, motion, components (shared by 2+ pages)
+  4-layouts/          layout, header, navigation (+ cars mega menu), footer (+ dock)
+  5-pages/            one partial per page family: _homePage, _modelPage, _comparePage, ...
+  _archive-unused.sass  NOT imported: rules from the old stylesheets that matched no page or script
+```
+
+* Page partials scope their rules with `:where(#pageWrapper.<name>Page)`, which adds no specificity, so a page can never
+  out-rank a shared module by accident. Each wrapper carries a unique class (`l200Page`) and, for grouped pages, a family
+  class (`modelPage`, `legalPage`, `mediaPage`). Rules that style `html`, `body`, the header or other elements outside the wrapper stay unscoped.
+* Each page loads `assets/css/app.min.css` (shared, cached across pages) and one `assets/css/page-<family>.min.css`, chosen by
+  `$cssBundle` at the top of the page file. `pages.min.css` (all page partials in one file, the handbook's `pages.css`) is built too but not linked.
+* `npm run build` compiles the SASS (Dart Sass through `npx`, no project dependency) and minifies the scripts with esbuild. Run it after
+  editing anything in `assets/sass` or `assets/js/{main,inner,data,megacar,enquire,trail}.js`, and commit the regenerated `.min` files
+  (`npm run build:css` / `npm run build:js` do one half). A new page needs a partial in `5-pages`, an entry in `5-pages/_pages-dir.sass`
+  and in `PAGES` in `scripts/build-css.js`.
+* `assets/js/config.js` is intentionally not minified (it is the file clients edit).
+* There is no `lang.sass` (single-language site, no RTL).
 
 ## Inner pages
 
-The inner pages are hand-maintained .php files. Styles: `css/inner.css`; behaviour: `js/inner.js`. Page copy lives in each page file; the shared header and footer live in `includes/`. Brochure PDF links go in `js/config.js` (`brochures`). Anything unconfirmed is shown as "On request".
+The inner pages are hand-maintained .php files. Styles: `assets/sass/5-pages/`; behaviour: `assets/js/inner.js`. Page copy lives in each page file; the shared header and footer live in `includes/`. Brochure PDF links go in `assets/js/config.js` (`brochures`). Anything unconfirmed is shown as "On request".

@@ -4,7 +4,7 @@ $desc = 'Compare Mitsubishi variants in Libya side by side: engine, transmission
 $active = 'compare';
 $cssBundle = 'compare';
 $hdr = 'solid';
-$pageScripts = ['js/trail.min.js'];
+$pageScripts = ['assets/js/trail.min.js'];
 include "main.php"; ?>
 <div id="pageWrapper" class="comparePage">
 <section class="ph ph--forge" id="cmpHero">

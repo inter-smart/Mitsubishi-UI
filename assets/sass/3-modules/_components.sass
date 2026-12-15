@@ -1,0 +1,412 @@
+// Shared components used on more than one page
+
+.car
+  position: absolute
+  left: 50%
+  bottom: 0
+  width: 100%
+  will-change: transform
+
+.car__inner
+  position: relative
+  width: 100%
+
+.car__img
+  width: 100%
+  height: auto
+  display: block
+
+.wheel
+  position: absolute
+  border-radius: 50%
+  aspect-ratio: 1
+  background-repeat: no-repeat
+  will-change: transform
+
+.thumb[aria-selected="true"] img
+  opacity: 1
+
+.thumb[aria-selected="true"]::after
+  transform: scaleX(1)
+
+.spec-table div
+  display: grid
+  grid-template-columns: minmax(110px, 36%) 1fr
+  gap: 24px
+  padding: 24px 0
+  border-top: 1px solid var(--line)
+
+.spec-table div:last-child
+  border-bottom: 1px solid var(--line)
+
+.spec-table dt
+  font: 600 12px/1.5 var(--body)
+  letter-spacing: .2em
+  text-transform: uppercase
+  color: var(--muted)
+  padding-top: 5px
+
+.spec-table dd
+  font: 600 clamp(22px, 2vw, 30px)/1.15 var(--display)
+  text-transform: uppercase
+  letter-spacing: .01em
+
+// About
+.about
+  background: var(--ink)
+  padding-block: var(--sec)
+  overflow: clip
+
+.about__body>.lede
+  margin-top: 32px
+  color: var(--text)
+
+.about__col>.btn
+  align-self: flex-start
+
+// Fleet
+.fleet
+  background: var(--ink)
+  padding-top: var(--sec)
+  overflow: clip
+
+// Parts
+.parts
+  padding-block: var(--sec)
+  border-top: 1px solid var(--line)
+  background: linear-gradient(180deg, rgba(11, 11, 12, .86) 0%, rgba(11, 11, 12, .72) 45%, rgba(11, 11, 12, .9) 100%), url(../img/parts-bg.jpg) center 40% / cover no-repeat, var(--ink)
+
+.parts__head .h2--xl
+  margin-top: 0
+  font-size: clamp(38px, 5vw, 80px)
+
+.parts__intro .lede
+  color: #f1f1f2
+  text-shadow: 0 1px 16px rgba(0, 0, 0, .6)
+
+.pcard .btn
+  align-self: flex-start
+
+// Contact
+.contact
+  background: var(--ink)
+  padding-block: var(--sec)
+
+.contact__cols .eyebrow
+  margin-bottom: 14px
+
+.hours div
+  display: flex
+  justify-content: space-between
+  gap: 16px
+  padding: 12px 0
+  border-top: 1px solid var(--line)
+  font-size: 15px
+
+.hours div:last-child
+  border-bottom: 1px solid var(--line)
+
+.hours dt
+  color: var(--muted)
+
+.hours dd
+  font-weight: 600
+  font-variant-numeric: tabular-nums
+
+body.menu-open .dock
+  opacity: 0 !important
+  pointer-events: none !important
+
+@media (max-width: 767px)
+  .spec-table div
+    grid-template-columns: 1fr
+    gap: 6px
+    padding: 18px 0
+
+@media (max-width: 600px)
+  .story__cta .btn
+    width: 100%
+    justify-content: space-between
+
+// Contact + footer read as one compact, continuous screen
+.contact
+  background: var(--ink)
+  padding-block: var(--sec)
+
+.contact .h2
+  font-size: clamp(36px, 4vw, 60px)
+
+.contact .eyebrow
+  margin-bottom: 14px
+
+.office h3
+  margin: 0 0 8px
+  font: 600 12px/1 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: var(--red-lit)
+
+.office address
+  color: var(--muted)
+  font-size: 15px
+  line-height: 1.55
+
+.office p
+  margin-top: 8px
+  display: grid
+  gap: 4px
+  font-variant-numeric: tabular-nums
+
+.office p a
+  color: #fff
+  font-weight: 500
+  width: fit-content
+  transition: color .3s
+
+.office p a:hover
+  color: var(--red-lit)
+
+html.snap .about,
+html.snap .parts
+  min-height: 100svh
+  display: flex
+  flex-direction: column
+  justify-content: center
+  padding-top: calc(var(--header-h) + var(--sgap))
+  padding-bottom: calc(var(--header-h) + var(--sgap))
+
+html.snap .about>.wrap,
+html.snap .parts>.wrap
+  margin-block: auto
+
+// why: normal flowing content, not part of the full-screen snap
+// fleet: intro is its own screen; each text row is already one screen
+html.snap .fleet
+  padding-top: 0
+
+html.snap .parts__head .h2--xl
+  font-size: clamp(30px, min(4.4vw, 7.6svh), 72px)
+
+html.snap .parts__intro .lede
+  font-size: clamp(14px, 2.2svh, 19px)
+
+html.snap .pcard .btn
+  min-height: 40px
+  padding: 0 16px
+  font-size: 12px
+
+// contact + footer: one screen together (--footer-h is measured by main.js)
+html.snap .contact
+  min-height: calc(100svh - var(--footer-h, 270px))
+  display: flex
+  flex-direction: column
+  justify-content: center
+  padding-top: calc(var(--header-h) + var(--sgap))
+  padding-bottom: calc(var(--header-h) + var(--sgap))
+
+html.snap .contact .h2
+  font-size: clamp(30px, 6svh, 52px)
+
+html.snap .office address
+  font-size: 14px
+  line-height: 1.45
+
+html.snap .form
+  padding: clamp(14px, 2.6svh, 28px) clamp(18px, 2vw, 32px)
+
+html.snap .form .field
+  margin-bottom: 18px
+
+html.snap .form .field input:not([type="checkbox"]),
+html.snap .form .field select,
+html.snap .form .field textarea
+  padding-block: 4px 8px
+  font-size: 16px
+
+html.snap .form .field textarea
+  min-height: 40px
+
+html.snap .form .field label
+  margin-bottom: 3px
+
+html.snap .field--check label
+  font-size: 13px
+  line-height: 1.4
+
+html.snap .footer__main
+  padding-block: clamp(18px, 3.4svh, 32px)
+
+html.snap .fleet
+  padding-top: 0
+
+.thumb[aria-selected="true"] img
+  opacity: 1
+
+// Footer spacing is the same on the home page as on every inner page
+html.snap .footer__main
+  padding-block: clamp(22px, 2.6vw, 32px)
+
+// Home page footer keeps its separation line along the top
+html.snap .footer__main
+  border-top: 1px solid var(--line) !important
+
+.ov__copy .h2
+  margin-bottom: 26px
+  max-width: 14ch
+
+.spec__tabs button[aria-selected="true"]
+  color: var(--ink)
+
+.spec__tabs button[aria-selected="true"]::after
+  content: ""
+  position: absolute
+  left: 0
+  right: 0
+  bottom: -1px
+  height: 2px
+  background: var(--red)
+
+// brochure
+.bro__grid
+  display: grid
+  gap: 48px
+  align-items: center
+
+.bro .lede
+  margin-block: 18px 28px
+  max-width: 40ch
+
+@media (min-width: 900px)
+  .bro__grid
+    grid-template-columns: .8fr 1.2fr
+    gap: 8vw
+
+.seg button[aria-selected="true"],
+.seg button[aria-pressed="true"]
+  background: var(--ink)
+  color: #fff
+  border-color: var(--ink)
+
+// statement band: large type that lights up word by word as you scroll
+.stmt
+  background: var(--ink)
+  padding-block: var(--sec)
+  position: relative
+  overflow: hidden
+
+.stmt::before
+  content: ""
+  position: absolute
+  right: -12vw
+  top: 50%
+  width: 46vw
+  height: 46vw
+  transform: translateY(-50%)
+  border: 1px solid var(--line)
+  border-radius: 50%
+  pointer-events: none
+
+.stmt__t
+  font: 600 clamp(30px, 4.6vw, 78px)/1.05 var(--display)
+  text-transform: uppercase
+  max-width: 30ch
+  position: relative
+
+.stmt__t .sw
+  display: inline
+
+// drive-by: the car crosses the screen as you scroll, behind it the model name in outline type
+.drive
+  position: relative
+  height: clamp(300px, 46vw, 560px)
+  overflow: hidden
+  background: linear-gradient(180deg, #0b0b0c 0, #17171a 70%, #0b0b0c)
+  border-block: 1px solid var(--line)
+
+.spec
+  display: grid
+  gap: 6px
+  align-content: center
+  padding: 16px 0
+  border-top: 1px solid var(--line-dark)
+
+.spec small
+  font: 600 11px/1.2 var(--body)
+  letter-spacing: .16em
+  text-transform: uppercase
+  color: #5d5d63
+
+.spec b
+  font: 600 clamp(16px, 1.4vw, 21px)/1.15 var(--display)
+  text-transform: uppercase
+
+.ccar--add .plus
+  font: 200 64px/1 var(--display)
+  color: var(--ink)
+
+.drive__car .wheel
+  position: absolute
+  aspect-ratio: 1
+  border-radius: 50%
+  background-repeat: no-repeat
+  will-change: transform
+  pointer-events: none
+
+.dealer
+  position: relative
+  overflow: hidden
+  color: #fff
+  background: var(--ink)
+  padding-block: var(--sec)
+  isolation: isolate
+
+.spec__more .ic
+  width: 14px
+  height: 14px
+
+@media (min-width: 900px)
+  .spec__x .spec__panel:not([hidden])
+    display: grid
+    grid-template-columns: 1fr 1fr
+    column-gap: 6vw
+
+.xtabs .wrap
+  display: flex
+  gap: 28px
+  overflow-x: auto
+  scrollbar-width: none
+
+// About: Authorized distributor block aligns to the site container, with even top/bottom padding
+.dealer
+  padding-block: var(--sec)
+
+// About: Authorized distributor as a full-width banner (image spans the whole width, text overlaid inside the container)
+.dealer
+  min-height: clamp(520px, 46vw, 760px)
+  display: flex
+  align-items: center
+  width: 100%
+
+.dealer>.wrap
+  width: 100%
+
+.trim__arr .ic
+  width: 18px
+  height: 18px
+
+.spec3[open] summary::after
+  transform: rotate(-135deg)
+  margin-top: 4px
+
+// mobile: variant comparison shows 2 cars across the screen; extra cars scroll sideways
+@media (max-width: 899px)
+  .spec small
+    font-size: 10px
+    letter-spacing: .08em
+
+  .spec b
+    font-size: 14px
+    overflow-wrap: anywhere
+
+.xv__tab[aria-expanded="true"]::after
+  content: "\2212"

@@ -5,7 +5,7 @@ $active = '';
 $cssBundle = 'notfound';
 $hdr = 'solid';
 include "main.php"; ?>
-<div id="pageWrapper" class="404Page">
+<div id="pageWrapper" class="notFoundPage">
 <section class="nf">
   <div class="drift" aria-hidden="true"><i></i><i></i></div>
   <p class="nf__no" aria-hidden="true"><span>4</span><span class="nf__o"><i></i></span><span>4</span></p>

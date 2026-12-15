@@ -8,7 +8,7 @@ $active = $active ?? '';
 $hdr = $hdr ?? 'dark';
 $bodyClass = $bodyClass ?? '';
 $preload = $preload ?? '';
-$cssBundle = $cssBundle ?? ''; // per-page stylesheet built by scripts/split-css.js; empty falls back to the full styles.min.css + inner.min.css
+$cssBundle = $cssBundle ?? ''; // page stylesheet family: assets/css/page-<family>.min.css (compiled from assets/sass/5-pages)
 $preloadSrcset = $preloadSrcset ?? ''; // optional srcset so phones preload the small hero, not the 2000px one
 $pageScripts = $pageScripts ?? [];
 
@@ -57,13 +57,9 @@ function asset(string $path): string
 <?php if ($preload !== '') : ?>
   <link rel="preload" href="<?= htmlspecialchars($preload, ENT_COMPAT) ?>" as="image"<?= $preloadSrcset !== '' ? ' imagesrcset="' . htmlspecialchars($preloadSrcset, ENT_COMPAT) . '" imagesizes="100vw"' : '' ?>>
 <?php endif; ?>
+  <link rel="stylesheet" href="<?= asset('assets/css/app.min.css') ?>">
 <?php if ($cssBundle !== '') : ?>
-  <link rel="stylesheet" href="<?= asset('css/bundle-' . $cssBundle . '.min.css') ?>">
-<?php else : ?>
-  <link rel="stylesheet" href="<?= asset('css/styles.min.css') ?>">
-<?php if (!$home) : ?>
-  <link rel="stylesheet" href="<?= asset('css/inner.min.css') ?>">
-<?php endif; ?>
+  <link rel="stylesheet" href="<?= asset('assets/css/page-' . $cssBundle . '.min.css') ?>">
 <?php endif; ?>
 </head>
 <body<?= $home ? '' : ' class="inner' . ($bodyClass !== '' ? ' ' . htmlspecialchars($bodyClass, ENT_COMPAT) : '') . '" data-header="' . htmlspecialchars($hdr, ENT_COMPAT) . '"' ?>>

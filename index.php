@@ -6,7 +6,7 @@ $active = 'home';
 $cssBundle = 'home';
 $preload = 'assets/cars/destinator-m-line.webp';
 include "main.php"; ?>
-<div id="pageWrapper" class="indexPage">
+<div id="pageWrapper" class="homePage">
     <!-- 2. HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
