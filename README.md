@@ -115,6 +115,10 @@ Phone numbers, WhatsApp number, service-centre lines, hours, address, and social
   `MMK_destroy()` (also run on `pagehide`) leaves 0 tweens and 0 triggers.
 * Not tested: real devices, Safari/Firefox, screen readers (NVDA/VoiceOver).
 
+## Minified assets
+
+Pages load `css/*.min.css` and `js/*.min.js` (not the readable sources). After editing `css/styles.css`, `css/inner.css` or `js/{main,inner,data,megacar,enquire,trail}.js`, run `npm run build` and commit the regenerated `.min` files. `js/config.js` is intentionally not minified (it is the file clients edit).
+
 ## Inner pages
 
 The inner pages are hand-maintained .php files. Styles: `css/inner.css`; behaviour: `js/inner.js`. Page copy lives in each page file; the shared header and footer live in `includes/`. Brochure PDF links go in `js/config.js` (`brochures`). Anything unconfirmed is shown as "On request".

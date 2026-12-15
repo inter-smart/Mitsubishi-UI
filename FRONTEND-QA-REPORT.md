@@ -9,10 +9,10 @@ Date: 2026-12-15. Branch: `dev-vishal` (QA fixes below are **uncommitted**). Sco
 | Verdict | **PASS WITH WARNINGS** for the tested scope. **Not go-live ready** until the production items in section 9 are done. |
 | Project type | PHP page assembly (`main.php` + `includes/` + 21 page files), vanilla JS, GSAP, no build step |
 | Routes identified / tested | 21 / 21 (static + responsive overflow), 8 with Lighthouse, 3 with interaction tests |
-| Issues found | 25 |
-| Fixed and verified | 23 |
+| Issues found | 27 |
+| Fixed and verified | 24 |
 | Fixed, not fully verified | 1 (QA-03 response headers: modules disabled locally) |
-| Open / accepted | 1 accepted limitation (QA-19 Chrome informational notice) |
+| Open / accepted | 1 accepted limitation (QA-19); 1 partly fixed (QA-27 mobile performance) |
 | Environment-blocked checks | W3C Nu validator, Firefox/Safari/Edge, throttled/field performance, response-header verification |
 
 Highest outstanding items: contrast on the animated About text (flagged, design decision); the unverified response headers (QA-03); production items in section 9. No code defect above P3 remains open.
@@ -91,6 +91,8 @@ Trace (home, desktop, cache disabled, no throttling, localhost): LCP 295 ms (TTF
 | QA-23 | P3 | Forms | compare | Four `<select>` elements created by `js/inner.js` had no `name` or `id` (Chrome DevTools issue). | Fixed and verified: names added; console issue gone; adding a variant still works. |
 | QA-24 | P3 | Code | compare | Compare-card images used a guessed 900x600 size that did not match the files (layout-shift risk). | Fixed and verified: see QA-19. |
 | QA-25 | P1 | Functional | home | After opening an inner page and pressing Back, the home page came back with sections hidden (31 elements at opacity 0, including the About block at the restored scroll position). Cause: `js/main.js` ran `destroy()` on every `pagehide`, including when the page enters the back/forward cache; the restored page kept no animations and `boot()` never re-ran. | Fixed and verified: `destroy()` now runs only when the page is not cached (`!e.persisted`) and a restored page refreshes ScrollTrigger. Re-tested home to about, vehicles and back at scroll 3200 and 4000: no revealed element is hidden after Back, scrolling the whole page reveals everything, no console errors; inner page about to home to back also clean. Not tested: Firefox/Safari back-forward behaviour. |
+| QA-26 | P2 | Functional | home showcase | Mouse wheel over a showcase thumbnail made the page push back: the smooth-scroll code skipped wheel events over `.thumbs`, so the browser scrolled natively while a glide started elsewhere was still running, and the glide's next frame reset the page to its own stale position. | Fixed and verified in Chromium with real wheel input: `js/main.js` no longer excludes `.thumbs` (the strip only scrolls sideways) and cancels any running glide whenever a wheel event is left to the browser. Wheel over a thumbnail and over the background now end at the same position (1700 for 8 notches) with no backward steps, and the reverse-direction fling matches. Thumbnail click still switches vehicle. Not tested: a physical Windows wheel with OS smooth scrolling, other browsers. |
+| QA-27 | P2 | Performance | all | Lighthouse Performance (lab, simulated mobile / desktop preset, Lighthouse 12.8.2, local server, 1 run each) before fixes: home 85/97, vehicles 78/99, L200 69/95, contact 87/97 (mobile/desktop). Causes: unminified CSS/JS (CSS+JS about 160 KB over), 2000px hero images sent to phones, 6.7 MB hero video competing with first paint, no text compression/caching on the dev server. | Partly fixed and verified: `css/*.min.css` and `js/*.min.js` built with esbuild (`npm run build`) and linked; 960px hero variants with `srcset` and matching preload on the 5 model pages; hero video now starts after the load event; behaviour re-checked on home, L200, compare, about, article (no console errors). Scores after minify + images: home 89/99, vehicles 83/98, L200 72/97, contact 90/96. Scores through a local gzip + long-cache proxy that imitates a production server: home 91/100, vehicles 92/99, L200 **70**/98, contact 98/98. **Open:** L200 mobile stays at 70 in Lighthouse (LCP 5.3 s simulated, TBT 393 ms: style/layout and GSAP work before first paint); with real 4x CPU + Fast 4G throttling its LCP is 2.4 s. The handbook target (100) is not met on any mobile page; real-server compression and caching are unverified (modules off locally). |
 
 ## 6. Security findings
 

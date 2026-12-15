@@ -638,9 +638,12 @@
       jump(cur);
       raf = requestAnimationFrame(frame);
     }
+    // a glide must never run while the browser scrolls natively (it would yank the page back to its own stale position)
+    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
     on(window, 'wheel', e => {
-      if (!mq.matches || reduceMQ.matches || e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (e.target.closest && e.target.closest('textarea, select, .menu, .thumbs')) return;
+      if (!mq.matches || reduceMQ.matches || e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { stop(); return; }
+      // the thumbnail strip only scrolls sideways, so a vertical wheel over it must glide like the rest of the page
+      if (e.target.closest && e.target.closest('textarea, select, .menu')) { stop(); return; }
       e.preventDefault();
       if (!raf) { target = cur = scrollY; }
       const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
@@ -648,7 +651,6 @@
       if (!raf) raf = requestAnimationFrame(frame);
     }, { passive: false });
     // any other scroll source (keys, scrollbar, anchors) takes over: drop the glide
-    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
     on(window, 'keydown', stop); on(window, 'mousedown', stop); on(window, 'touchstart', stop, { passive: true });
     on(window, 'scroll', () => { if (!raf) target = cur = scrollY; }, { passive: true });
   }
@@ -711,8 +713,10 @@
     const v = $('#heroVideo');
     if (v && !reduceMQ.matches) {
       v.muted = true; v.loop = true; v.defaultMuted = true;
-      v.src = v.dataset.src;
-      const go = () => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
+      // the ~6 MB video must not compete with the first paint: it starts downloading once the page has loaded ('canplay' then starts playback)
+      const load = () => { v.src = v.dataset.src; };
+      document.readyState === 'complete' ? load() : on(window, 'load', load);
+      const go =() => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
       on(v, 'error', () => { v.style.display = 'none'; });
       on(v, 'ended', () => { v.currentTime = 0; go(); });
       on(v, 'pause', () => setTimeout(go, 60));

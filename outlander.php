@@ -4,10 +4,11 @@ $desc = 'Mitsubishi Outlander in Libya: An agile compact SUV for the city and th
 $active = 'cars';
 $bodyClass = 'vd xf pg-outlander';
 $preload = 'assets/img/story-outlander.webp';
+$preloadSrcset = 'assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w';
 include "main.php"; ?>
 <div id="pageWrapper" class="outlanderPage">
 <section class="xh xh--c" style="--ac:#c7ccd4" aria-labelledby="xh-t">
-  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-outlander.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-outlander.webp" srcset="assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
     <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Outlander</b></nav>
     <p class="xk" data-a>SUV &middot; Mitsubishi Motors Libya</p>

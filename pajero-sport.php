@@ -4,10 +4,11 @@ $desc = 'Mitsubishi Pajero Sport in Libya: A refined, powerful mid-size SUV buil
 $active = 'cars';
 $bodyClass = 'vd xf pg-pajero-sport';
 $preload = 'assets/img/pajero-banner.webp';
+$preloadSrcset = 'assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w';
 include "main.php"; ?>
 <div id="pageWrapper" class="pajeroSportPage">
 <section class="xh xh--c" style="--ac:#3a7bd5" aria-labelledby="xh-t">
-  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/pajero-banner.webp" alt="" width="2000" height="1422" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/pajero-banner.webp" srcset="assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w" sizes="100vw" alt="" width="2000" height="1422" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
     <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Pajero Sport</b></nav>
     <p class="xk" data-a>SUV &middot; Mitsubishi Motors Libya</p>

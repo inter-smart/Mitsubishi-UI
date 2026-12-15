@@ -62,15 +62,15 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="<?= asset('js/config.js') ?>"></script>
 <?php if ($home) : ?>
-<script src="<?= asset('js/data.js') ?>"></script>
-<script src="<?= asset('js/main.js') ?>"></script>
+<script src="<?= asset('js/data.min.js') ?>"></script>
+<script src="<?= asset('js/main.min.js') ?>"></script>
 <?php else : ?>
 <?php foreach ($pageScripts as $src) : ?>
 <script src="<?= asset($src) ?>"></script>
 <?php endforeach; ?>
-<script src="<?= asset('js/inner.js') ?>"></script>
+<script src="<?= asset('js/inner.min.js') ?>"></script>
 <?php endif; ?>
-<script src="<?= asset('js/megacar.js') ?>"></script>
-<script src="<?= asset('js/enquire.js') ?>"></script>
+<script src="<?= asset('js/megacar.min.js') ?>"></script>
+<script src="<?= asset('js/enquire.min.js') ?>"></script>
 </body>
 </html>

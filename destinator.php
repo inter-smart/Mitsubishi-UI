@@ -4,10 +4,11 @@ $desc = 'Mitsubishi Destinator in Libya: A bold, modern SUV built for the family
 $active = 'cars';
 $bodyClass = 'vd xf pg-destinator';
 $preload = 'assets/img/story-destinator.webp';
+$preloadSrcset = 'assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w';
 include "main.php"; ?>
 <div id="pageWrapper" class="destinatorPage">
 <section class="xh xh--c" style="--ac:#8fb4d9" aria-labelledby="xh-t">
-  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-destinator.webp" alt="" width="2400" height="1322" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-destinator.webp" srcset="assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w" sizes="100vw" alt="" width="2400" height="1322" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
     <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Destinator</b></nav>
     <p class="xk" data-a>SUV &middot; Mitsubishi Motors Libya</p>

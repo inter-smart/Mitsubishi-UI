@@ -4,10 +4,11 @@ $desc = 'Mitsubishi Xpander in Libya: A spacious family MPV with room for everyo
 $active = 'cars';
 $bodyClass = 'vd xf pg-xpander';
 $preload = 'assets/img/story-xpander.webp';
+$preloadSrcset = 'assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w';
 include "main.php"; ?>
 <div id="pageWrapper" class="xpanderPage">
 <section class="xh xh--c" style="--ac:#ff4545" aria-labelledby="xh-t">
-  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
     <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Xpander</b></nav>
     <p class="xk" data-a>Family MPV &middot; Mitsubishi Motors Libya</p>

@@ -8,6 +8,7 @@ $active = $active ?? '';
 $hdr = $hdr ?? 'dark';
 $bodyClass = $bodyClass ?? '';
 $preload = $preload ?? '';
+$preloadSrcset = $preloadSrcset ?? ''; // optional srcset so phones preload the small hero, not the 2000px one
 $pageScripts = $pageScripts ?? [];
 
 require_once __DIR__ . '/includes/form-guard.php';
@@ -53,11 +54,11 @@ function asset(string $path): string
 <?php endif; ?>
   <link rel="preload" href="assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <?php if ($preload !== '') : ?>
-  <link rel="preload" href="<?= htmlspecialchars($preload, ENT_COMPAT) ?>" as="image">
+  <link rel="preload" href="<?= htmlspecialchars($preload, ENT_COMPAT) ?>" as="image"<?= $preloadSrcset !== '' ? ' imagesrcset="' . htmlspecialchars($preloadSrcset, ENT_COMPAT) . '" imagesizes="100vw"' : '' ?>>
 <?php endif; ?>
-  <link rel="stylesheet" href="<?= asset('css/styles.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/styles.min.css') ?>">
 <?php if (!$home) : ?>
-  <link rel="stylesheet" href="<?= asset('css/inner.css') ?>">
+  <link rel="stylesheet" href="<?= asset('css/inner.min.css') ?>">
 <?php endif; ?>
 </head>
 <body<?= $home ? '' : ' class="inner' . ($bodyClass !== '' ? ' ' . htmlspecialchars($bodyClass, ENT_COMPAT) : '') . '" data-header="' . htmlspecialchars($hdr, ENT_COMPAT) . '"' ?>>

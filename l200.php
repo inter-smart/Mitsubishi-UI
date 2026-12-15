@@ -4,10 +4,11 @@ $desc = 'Mitsubishi L200 in Libya: A rugged pickup built for work and adventure.
 $active = 'cars';
 $bodyClass = 'vd xf pg-l200';
 $preload = 'assets/img/l200-intro.webp';
+$preloadSrcset = 'assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w';
 include "main.php"; ?>
 <div id="pageWrapper" class="l200Page">
 <section class="xh xh--c" style="--ac:#e8902a" aria-labelledby="xh-t">
-  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/l200-intro.webp" alt="" width="2000" height="1412" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/l200-intro.webp" srcset="assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w" sizes="100vw" alt="" width="2000" height="1412" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
     <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>L200</b></nav>
     <p class="xk" data-a>Pickup &middot; Mitsubishi Motors Libya</p>

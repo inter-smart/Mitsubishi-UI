@@ -3,7 +3,7 @@ $title = 'Compare Variants | Mitsubishi Motors Libya';
 $desc = 'Compare Mitsubishi variants in Libya side by side: engine, transmission, drivetrain and body.';
 $active = 'compare';
 $hdr = 'solid';
-$pageScripts = ['js/trail.js'];
+$pageScripts = ['js/trail.min.js'];
 include "main.php"; ?>
 <div id="pageWrapper" class="comparePage">
 <section class="ph ph--forge" id="cmpHero">
