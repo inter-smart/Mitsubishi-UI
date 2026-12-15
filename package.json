@@ -6,7 +6,8 @@
   "scripts": {
     "start": "php -S localhost:8080",
     "vendor": "node scripts/vendor.js",
-    "build": "npx -y esbuild@0.24.2 css/styles.css --minify --outfile=css/styles.min.css --log-level=warning && npx -y esbuild@0.24.2 css/inner.css --minify --outfile=css/inner.min.css --log-level=warning && npx -y esbuild@0.24.2 js/main.js --minify --outfile=js/main.min.js --log-level=warning && npx -y esbuild@0.24.2 js/inner.js --minify --outfile=js/inner.min.js --log-level=warning && npx -y esbuild@0.24.2 js/data.js --minify --outfile=js/data.min.js --log-level=warning && npx -y esbuild@0.24.2 js/megacar.js --minify --outfile=js/megacar.min.js --log-level=warning && npx -y esbuild@0.24.2 js/enquire.js --minify --outfile=js/enquire.min.js --log-level=warning && npx -y esbuild@0.24.2 js/trail.js --minify --outfile=js/trail.min.js --log-level=warning"
+    "build": "npx -y esbuild@0.24.2 css/styles.css --minify --outfile=css/styles.min.css --log-level=warning && npx -y esbuild@0.24.2 css/inner.css --minify --outfile=css/inner.min.css --log-level=warning && npx -y esbuild@0.24.2 js/main.js --minify --outfile=js/main.min.js --log-level=warning && npx -y esbuild@0.24.2 js/inner.js --minify --outfile=js/inner.min.js --log-level=warning && npx -y esbuild@0.24.2 js/data.js --minify --outfile=js/data.min.js --log-level=warning && npx -y esbuild@0.24.2 js/megacar.js --minify --outfile=js/megacar.min.js --log-level=warning && npx -y esbuild@0.24.2 js/enquire.js --minify --outfile=js/enquire.min.js --log-level=warning && npx -y esbuild@0.24.2 js/trail.js --minify --outfile=js/trail.min.js --log-level=warning && npm run build:css",
+    "build:css": "node scripts/split-css.js"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.0.0",

@@ -2,6 +2,7 @@
 $title = 'Page not found | Mitsubishi Motors Libya';
 $desc = 'The page you are looking for could not be found.';
 $active = '';
+$cssBundle = 'notfound';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="404Page">

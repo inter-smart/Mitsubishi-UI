@@ -2,6 +2,7 @@
 $title = 'Genuine Mitsubishi Parts | Mitsubishi Motors Libya';
 $desc = '100% genuine Mitsubishi parts and accessories for all vehicles supplied by Middle East Group in Libya.';
 $active = 'parts';
+$cssBundle = 'parts';
 $bodyClass = 'pg-parts';
 include "main.php"; ?>
 <div id="pageWrapper" class="partsPage">

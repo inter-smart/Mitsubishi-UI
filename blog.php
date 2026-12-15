@@ -2,6 +2,7 @@
 $title = 'Blog | Mitsubishi Motors Libya';
 $desc = 'Articles from Mitsubishi Motors Libya.';
 $active = 'media';
+$cssBundle = 'media';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="blogPage">

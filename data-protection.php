@@ -2,6 +2,7 @@
 $title = 'Data Protection | Mitsubishi Motors Libya';
 $desc = 'How Mitsubishi Motors Libya looks after the personal data you share with us.';
 $active = '';
+$cssBundle = 'legal';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="dataProtectionPage">

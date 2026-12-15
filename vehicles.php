@@ -2,6 +2,7 @@
 $title = 'Discover Our Vehicles | Mitsubishi Motors Libya';
 $desc = 'See the full lineup of Mitsubishi vehicles in Libya and find the one that best fits you: Destinator, L200, Outlander and Xpander.';
 $active = 'cars';
+$cssBundle = 'vehicles';
 include "main.php"; ?>
 <div id="pageWrapper" class="vehiclesPage">
 <section class="ph ph--vehicles">

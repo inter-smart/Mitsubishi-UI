@@ -2,6 +2,7 @@
 $title = 'Legal Disclaimer | Mitsubishi Motors Libya';
 $desc = 'Important information about the content of the Mitsubishi Motors Libya website.';
 $active = '';
+$cssBundle = 'legal';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="legalDisclaimerPage">

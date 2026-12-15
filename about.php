@@ -2,6 +2,7 @@
 $title = 'About Us | Mitsubishi Motors Libya';
 $desc = 'Middle East Group is one of Libya\'s leading automobile distributors, associated with Mitsubishi Motors Corporation for more than 25 years.';
 $active = 'about';
+$cssBundle = 'about';
 include "main.php"; ?>
 <div id="pageWrapper" class="aboutPage">
 <section class="ph ph--about">

@@ -2,6 +2,7 @@
 $title = 'Pajero Sport | Mitsubishi Motors Libya';
 $desc = 'Mitsubishi Pajero Sport in Libya: A refined, powerful mid-size SUV built for the journey.';
 $active = 'cars';
+$cssBundle = 'model';
 $bodyClass = 'vd xf pg-pajero-sport';
 $preload = 'assets/img/pajero-banner.webp';
 $preloadSrcset = 'assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w';

@@ -2,6 +2,7 @@
 $title = 'Terms and Conditions | Mitsubishi Motors Libya';
 $desc = 'The terms that apply when you use the Mitsubishi Motors Libya website.';
 $active = '';
+$cssBundle = 'legal';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="termsAndConditionsPage">

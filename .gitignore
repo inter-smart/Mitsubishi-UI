@@ -7,3 +7,6 @@ push.ps1
 .env
 php-vendor/
 .playwright-mcp/
+
+css/.dropped.json
+css/.bundle-src/

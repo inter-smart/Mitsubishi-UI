@@ -2,6 +2,7 @@
 $title = 'Xpander | Mitsubishi Motors Libya';
 $desc = 'Mitsubishi Xpander in Libya: A spacious family MPV with room for everyone.';
 $active = 'cars';
+$cssBundle = 'model';
 $bodyClass = 'vd xf pg-xpander';
 $preload = 'assets/img/story-xpander.webp';
 $preloadSrcset = 'assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w';

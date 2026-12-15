@@ -3,6 +3,7 @@ $home = true;
 $title = 'Mitsubishi Motors Libya | Drive your Ambition';
 $desc = 'Explore the full Mitsubishi range in Libya: Outlander, Destinator, XForce, Montero Sport, L200 and more. Genuine parts, service centres and fleet solutions.';
 $active = 'home';
+$cssBundle = 'home';
 $preload = 'assets/cars/destinator-m-line.webp';
 include "main.php"; ?>
 <div id="pageWrapper" class="indexPage">

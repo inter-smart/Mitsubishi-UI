@@ -2,6 +2,7 @@
 $title = 'L200 | Mitsubishi Motors Libya';
 $desc = 'Mitsubishi L200 in Libya: A rugged pickup built for work and adventure.';
 $active = 'cars';
+$cssBundle = 'model';
 $bodyClass = 'vd xf pg-l200';
 $preload = 'assets/img/l200-intro.webp';
 $preloadSrcset = 'assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w';

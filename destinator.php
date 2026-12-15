@@ -2,6 +2,7 @@
 $title = 'Destinator | Mitsubishi Motors Libya';
 $desc = 'Mitsubishi Destinator in Libya: A bold, modern SUV built for the family.';
 $active = 'cars';
+$cssBundle = 'model';
 $bodyClass = 'vd xf pg-destinator';
 $preload = 'assets/img/story-destinator.webp';
 $preloadSrcset = 'assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w';

@@ -115,7 +115,9 @@ Phone numbers, WhatsApp number, service-centre lines, hours, address, and social
   `MMK_destroy()` (also run on `pagehide`) leaves 0 tweens and 0 triggers.
 * Not tested: real devices, Safari/Firefox, screen readers (NVDA/VoiceOver).
 
-## Minified assets
+## Minified assets and per-page CSS
+
+Each page loads one stylesheet, `css/bundle-<family>.min.css` (home, vehicles, model, compare, about, parts, fleet, contact, media, article, brochures, legal, notfound), chosen by `$cssBundle` at the top of the page file. `scripts/split-css.js` builds the bundles from `css/styles.css` + `css/inner.css`: it keeps only the rules a page family can use (the classes in its HTML, plus any class named by the scripts it loads), in the original order, so the cascade is unchanged. After editing either source file, or adding a page, class or script, run `npm run build` and commit the regenerated files; register a new page in `FAMILIES` in the script. A page without `$cssBundle` falls back to the full `styles.min.css` + `inner.min.css`.
 
 Pages load `css/*.min.css` and `js/*.min.js` (not the readable sources). After editing `css/styles.css`, `css/inner.css` or `js/{main,inner,data,megacar,enquire,trail}.js`, run `npm run build` and commit the regenerated `.min` files. `js/config.js` is intentionally not minified (it is the file clients edit).
 

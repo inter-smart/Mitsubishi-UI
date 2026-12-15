@@ -2,6 +2,7 @@
 $title = 'Explore Our Brochures | Mitsubishi Motors Libya';
 $desc = 'Download Mitsubishi brochures for the Destinator, L200, Outlander and Xpander.';
 $active = 'cars';
+$cssBundle = 'brochures';
 include "main.php"; ?>
 <div id="pageWrapper" class="brochuresPage">
 <section class="ph ph--bro"><div class="drift" aria-hidden="true"><i></i><i></i></div><div class="wrap ph__in"><p class="eyebrow" data-a>Brochures</p><h1 class="big ph__title" data-split>Explore Our <span class="accent">Brochures</span></h1><p class="lede" data-a>Everything you need to know about each vehicle, in one place.</p></div></section>

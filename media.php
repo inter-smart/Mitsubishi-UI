@@ -2,6 +2,7 @@
 $title = 'In the spotlight | Mitsubishi Motors Libya';
 $desc = 'News and events from Mitsubishi Motors Libya.';
 $active = 'media';
+$cssBundle = 'media';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="mediaPage">

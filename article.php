@@ -2,6 +2,7 @@
 $title = 'Article | Mitsubishi Motors Libya';
 $desc = 'News and articles from Mitsubishi Motors Libya.';
 $active = 'media';
+$cssBundle = 'article';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="articlePage">

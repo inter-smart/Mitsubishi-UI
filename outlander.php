@@ -2,6 +2,7 @@
 $title = 'Outlander | Mitsubishi Motors Libya';
 $desc = 'Mitsubishi Outlander in Libya: An agile compact SUV for the city and the weekend.';
 $active = 'cars';
+$cssBundle = 'model';
 $bodyClass = 'vd xf pg-outlander';
 $preload = 'assets/img/story-outlander.webp';
 $preloadSrcset = 'assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w';

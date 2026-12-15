@@ -2,6 +2,7 @@
 $title = 'Fleet Solutions | Mitsubishi Motors Libya';
 $desc = 'Fleet solutions from Mitsubishi Motors Libya: tailored business plans, the right vehicle for your business and help financing your fleet.';
 $active = 'fleet';
+$cssBundle = 'fleet';
 $bodyClass = 'pg-fleet';
 include "main.php"; ?>
 <div id="pageWrapper" class="fleetPage">

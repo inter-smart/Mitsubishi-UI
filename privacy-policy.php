@@ -2,6 +2,7 @@
 $title = 'Privacy Policy | Mitsubishi Motors Libya';
 $desc = 'How Mitsubishi Motors Libya collects, uses and protects your information.';
 $active = '';
+$cssBundle = 'legal';
 $hdr = 'solid';
 include "main.php"; ?>
 <div id="pageWrapper" class="privacyPolicyPage">
