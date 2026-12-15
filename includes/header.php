@@ -1,5 +1,5 @@
 <?php $top = $home ? '#top' : 'index.php'; ?>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="<?= $baseHref !== '' ? htmlspecialchars($_SERVER['REQUEST_URI'] ?? '', ENT_COMPAT) : '' ?>#main">Skip to content</a>
 <?php include __DIR__ . '/sprite.php'; ?>
 <?php if (!$home) : ?>
 <div class="pt" id="pt" aria-hidden="true"><i></i></div>

@@ -9,6 +9,7 @@ $hdr = $hdr ?? 'dark';
 $bodyClass = $bodyClass ?? '';
 $preload = $preload ?? '';
 $cssBundle = $cssBundle ?? ''; // page stylesheet family: assets/css/page-<family>.min.css (compiled from assets/sass/5-pages)
+$baseHref = $baseHref ?? ''; // set only by 404.php on the live site: root-relative URLs so styles load at any missing-URL depth
 $preloadSrcset = $preloadSrcset ?? ''; // optional srcset so phones preload the small hero, not the 2000px one
 $pageScripts = $pageScripts ?? [];
 
@@ -34,6 +35,9 @@ function asset(string $path): string
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<?php if ($baseHref !== '') : ?>
+  <base href="<?= htmlspecialchars($baseHref, ENT_COMPAT) ?>">
+<?php endif; ?>
   <title><?= htmlspecialchars($title, ENT_COMPAT | ENT_SUBSTITUTE) ?></title>
   <meta name="description" content="<?= htmlspecialchars($desc, ENT_COMPAT | ENT_SUBSTITUTE) ?>">
   <meta name="robots" content="noindex, nofollow">

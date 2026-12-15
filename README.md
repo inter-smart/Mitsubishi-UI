@@ -145,6 +145,10 @@ assets/sass/
 * `assets/js/config.js` is intentionally not minified (it is the file clients edit).
 * There is no `lang.sass` (single-language site, no RTL).
 
+## Production build (live/)
+
+`npm run build && npm run build:live` writes `live/`: the folder to upload to the web root (indexing on, errors hidden, dev files removed). The manual server steps are in `LIVE-DEPLOY.md`.
+
 ## Inner pages
 
 The inner pages are hand-maintained .php files. Styles: `assets/sass/5-pages/`; behaviour: `assets/js/inner.js`. Page copy lives in each page file; the shared header and footer live in `includes/`. Brochure PDF links go in `assets/js/config.js` (`brochures`). Anything unconfirmed is shown as "On request".

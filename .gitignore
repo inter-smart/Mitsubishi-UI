@@ -8,3 +8,8 @@ push.ps1
 php-vendor/
 .playwright-mcp/
 
+
+live/
+
+*.zip
+/live/
