@@ -31,7 +31,7 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
   - `MAIL_USERNAME` / `MAIL_PASSWORD`: a **new** Brevo SMTP key for production. **Rotate the development key**: it was pasted into a chat during development.
   - `MAIL_FROM_ADDRESS`: a sender validated in Brevo.
   - `MAIL_TO`: the **client's** enquiry mailbox (development points at a developer mailbox).
-  - `SITE_URL`: `https://www.your-domain.com` (no trailing slash). This switches on canonical and Open Graph tags, `/sitemap.xml` and the `Sitemap:` line.
+  - `SITE_URL`: `https://mitsubishi-libya.middleeastgrp.com` (no trailing slash). This switches on canonical and Open Graph tags, `/sitemap.xml` and the `Sitemap:` line.
 - [ ] If the host cannot place files above the web root: put the file in the web root as `.env` (Apache then blocks it with 403; verify that) or set the `MMK_ENV_FILE` environment variable to its path.
 
 ### 4. HTTPS and DNS

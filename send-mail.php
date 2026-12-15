@@ -8,6 +8,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 require __DIR__ . '/php-vendor/autoload.php';
 require __DIR__ . '/includes/form-guard.php';
+require __DIR__ . '/includes/mail-template.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -69,11 +70,7 @@ $message = mb_substr(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', trim((string
 $rows = ['Form' => $type, 'Name' => $name, 'Phone' => $phone, 'Email' => $email, 'Vehicle' => $vehicle,
     'Part' => clean($in['part'] ?? '', 120), 'Company' => clean($in['company'] ?? '', 120), 'Fleet size' => clean($in['size'] ?? '', 60),
     'Page' => clean($in['source'] ?? '', 300)];
-$body = '';
-foreach (array_filter($rows, 'strlen') as $label => $value) {
-    $body .= $label . ': ' . $value . "\n";
-}
-$body .= $message !== '' ? "\nMessage:\n" . $message . "\n" : '';
+$rows = array_filter($rows, 'strlen');
 
 $to = array_filter(array_map('trim', explode(',', $e['MAIL_TO'] ?? '')), fn ($a) => filter_var($a, FILTER_VALIDATE_EMAIL));
 if (!$to || empty($e['MAIL_HOST']) || empty($e['MAIL_USERNAME']) || empty($e['MAIL_PASSWORD']) || empty($e['MAIL_FROM_ADDRESS'])) {
@@ -104,7 +101,10 @@ try {
     }
     $mail->addReplyTo($email, $name); // visitor is Reply-To, never From
     $mail->Subject = 'Website enquiry (' . $type . ')' . ($vehicle !== '' ? ': ' . $vehicle : '') . ' - ' . $name;
-    $mail->Body = $body;
+    $site = rtrim($e['SITE_URL'] ?? '', '/'); // the logo needs an absolute URL; without SITE_URL the mail shows a text wordmark
+    $mail->isHTML(true);
+    $mail->Body = mmk_mail_html($rows, $message, $type, $name, $email, $site !== '' ? $site . '/assets/img/logo-main.png' : '');
+    $mail->AltBody = mmk_mail_text($rows, $message);
     $mail->send();
 } catch (Exception $ex) {
     error_log('send-mail: ' . $mail->ErrorInfo); // SMTP response only, no credentials
