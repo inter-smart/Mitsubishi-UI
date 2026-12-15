@@ -59,3 +59,28 @@ function mmk_rate_limited(string $key, ?string $dir = null, ?int $now = null): b
     file_put_contents($f, json_encode($hits), LOCK_EX);
     return false;
 }
+
+/* The visitor's address for the rate limit. REMOTE_ADDR is used as is, unless the request came from a proxy we trust (a private/loopback address,
+   or any address listed in TRUSTED_PROXIES in .env, comma separated). Only then are the proxy's headers believed, so a visitor cannot fake their IP.
+   ponytail: TRUSTED_PROXIES takes single addresses, not CIDR ranges; list Cloudflare's edge IPs there only if the site sits behind it. */
+function mmk_client_ip(array $env, ?array $server = null): string
+{
+    $server ??= $_SERVER;
+    $remote = (string) ($server['REMOTE_ADDR'] ?? 'unknown');
+    $listed = array_map('trim', explode(',', $env['TRUSTED_PROXIES'] ?? ''));
+    $trusted = fn (string $ip): bool => in_array($ip, $listed, true) || (filter_var($ip, FILTER_VALIDATE_IP) && !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE));
+    if (!$trusted($remote)) {
+        return $remote;
+    }
+    $cf = (string) ($server['HTTP_CF_CONNECTING_IP'] ?? '');
+    if (filter_var($cf, FILTER_VALIDATE_IP)) {
+        return $cf;
+    }
+    $chain = array_reverse(array_map('trim', explode(',', (string) ($server['HTTP_X_FORWARDED_FOR'] ?? ''))));
+    foreach ($chain as $ip) { // nearest hop first: the first address that is not one of our own proxies is the visitor
+        if (filter_var($ip, FILTER_VALIDATE_IP) && !$trusted($ip)) {
+            return $ip;
+        }
+    }
+    return $remote;
+}

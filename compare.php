@@ -43,6 +43,6 @@ foreach ($cmp as &$model) {
 }
 unset($model, $v);
 ?>
-<script>window.MMK_COMPARE=<?= json_encode($cmp, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script nonce="<?= $mmkNonce ?>">window.MMK_COMPARE=<?= json_encode($cmp, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 </div>
 <?php include "./includes/footer.php"; ?>

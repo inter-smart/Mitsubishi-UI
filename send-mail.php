@@ -67,9 +67,12 @@ if (mb_strlen($name) < 2 || !preg_match('/^\+?[\d\s\-()]+$/', $phone) || $digits
 
 /* optional extras (parts / fleet forms); the message keeps its line breaks */
 $message = mb_substr(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', trim((string) ($in['message'] ?? ''))), 0, 2000); // keeps line breaks (\n), drops \r and control characters
+/* the page the visitor was on: kept only when it is on this site (a bot could otherwise slip a phishing link into the e-mail) */
+$src = clean($in['source'] ?? '', 300);
+$source = parse_url($src, PHP_URL_HOST) === parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST) && preg_match('#^https?://#i', $src) ? $src : '';
 $rows = ['Form' => $type, 'Name' => $name, 'Phone' => $phone, 'Email' => $email, 'Vehicle' => $vehicle,
     'Part' => clean($in['part'] ?? '', 120), 'Company' => clean($in['company'] ?? '', 120), 'Fleet size' => clean($in['size'] ?? '', 60),
-    'Page' => clean($in['source'] ?? '', 300)];
+    'Page' => $source];
 $rows = array_filter($rows, 'strlen');
 
 $to = array_filter(array_map('trim', explode(',', $e['MAIL_TO'] ?? '')), fn ($a) => filter_var($a, FILTER_VALIDATE_EMAIL));
@@ -77,8 +80,8 @@ if (!$to || empty($e['MAIL_HOST']) || empty($e['MAIL_USERNAME']) || empty($e['MA
     error_log('send-mail: mail settings missing in .env');
     reply(500, 'Sorry, we could not send your enquiry right now.');
 }
-/* behind a proxy REMOTE_ADDR is the proxy; set it up to pass the real client address if that applies */
-if (mmk_rate_limited($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
+/* mmk_client_ip() reads the real visitor address when a trusted proxy sits in front (see TRUSTED_PROXIES in .env.example) */
+if (mmk_rate_limited(mmk_client_ip($e))) {
     header('Retry-After: 600');
     reply(429, 'Too many enquiries from this connection. Please try again in a few minutes or call us.');
 }

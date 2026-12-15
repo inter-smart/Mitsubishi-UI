@@ -41,6 +41,7 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
 ### 5. Email deliverability (Brevo)
 - [ ] Authenticate the sender domain in Brevo; add the SPF include (keep a single SPF record), DKIM and a DMARC record.
 - [ ] Submit every form once on the live site (home, contact, parts, fleet, the Enquire popup). Check inbox **and spam**, the `Reply-To` (visitor) and the subject. Watch the Brevo daily quota.
+- [ ] **Rate limit behind a proxy:** ask the host whether `REMOTE_ADDR` is the real visitor IP. If a proxy/CDN is in front, set `TRUSTED_PROXIES` (its IPs) in `.env.mitsubishi`. A Content-Security-Policy is sent from `main.php` (allows only the site and the Google Map; if you add a new third-party script, font or embed, add its host there).
 - [ ] Optional hardening: add a CAPTCHA if spam appears (the form already has a signed token, honeypot and a per-IP rate limit of 5 per 10 minutes).
 
 ### 6. Verify on the live domain

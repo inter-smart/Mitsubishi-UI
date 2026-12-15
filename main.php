@@ -2,6 +2,9 @@
 /* Application shell (handbook ch. 05): doctype, <head>, opening <body>, shared header.
    A page sets $title, $desc, $active (and optionally $hdr, $bodyClass, $preload, $pageScripts, $home) before including this file. */
 $home = !empty($home);
+/* Content-Security-Policy: only this site's own files, inline scripts only with this request's nonce, Google Maps as the one framed site. Sent from PHP so it applies on Apache and Nginx alike. */
+$mmkNonce = base64_encode(random_bytes(16));
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$mmkNonce'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
 $title = $title ?? 'Mitsubishi Motors Libya';
 $desc = $desc ?? '';
 $active = $active ?? '';
@@ -53,9 +56,9 @@ function asset(string $path): string
   <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <?php if ($home) : ?>
-  <script>document.documentElement.classList.add('js');if(matchMedia('(min-width: 1024px) and (min-height: 600px)').matches)document.documentElement.classList.add('snap');</script>
+  <script nonce="<?= $mmkNonce ?>">document.documentElement.classList.add('js');if(matchMedia('(min-width: 1024px) and (min-height: 600px)').matches)document.documentElement.classList.add('snap');</script>
 <?php else : ?>
-  <script>document.documentElement.classList.add('js','ip');</script>
+  <script nonce="<?= $mmkNonce ?>">document.documentElement.classList.add('js','ip');</script>
 <?php endif; ?>
   <link rel="preload" href="assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <?php if ($preload !== '') : ?>
