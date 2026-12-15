@@ -3,3 +3,6 @@ node_modules/
 assets/video/1102.mp4
 *-original.*
 push.ps1
+
+.env
+php-vendor/

@@ -23,7 +23,7 @@ window.MMK_CONFIG = {
    *  - email:    no public enquiry e-mail address was found on the source site; add one to enable the mailto fallback.
    *  - If neither is set, the form falls back to a pre-filled WhatsApp message to the number above.
    */
-  enquiry: { endpoint: '', email: '', fleetEmail: '' },
+  enquiry: { endpoint: 'send-mail.php', email: '', fleetEmail: '' },
 
   social: {
     facebook:  'https://www.facebook.com/Mitsubishimotorskuwait/',

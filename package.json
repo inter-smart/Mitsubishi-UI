@@ -2,9 +2,9 @@
   "name": "mitsubishi-motors-kuwait-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Mitsubishi Motors Kuwait - premium website redesign (static, no build step)",
+  "description": "Mitsubishi Motors Kuwait - premium website redesign (PHP page assembly, no build step)",
   "scripts": {
-    "start": "node server.js",
+    "start": "php -S localhost:8080",
     "vendor": "node scripts/vendor.js"
   },
   "dependencies": {

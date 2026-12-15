@@ -62,7 +62,7 @@
   /* cars mega menu: four vehicles, photographs, names and Explore Model links */
   (function mega() {
     const nav = window.MMK_NAV || [], grid = $('#megaGrid'), li = $('#navCars'); if (!grid || !li) return;
-    grid.innerHTML = nav.map(m => '<a class="mcard" href="' + m.slug + '.html"><span class="mcard__img"><img src="' + m.img + '" alt="" width="520" height="' + Math.round(520 * m.ar) + '" loading="lazy"></span><b>' + m.name + '</b><span class="mcard__kind">' + m.kind + '</span><span class="mcard__cta">Explore Model <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>').join('');
+    grid.innerHTML = nav.map(m => '<a class="mcard" href="' + m.slug + '.php"><span class="mcard__img"><img src="' + m.img + '" alt="" width="520" height="' + Math.round(520 * m.ar) + '" loading="lazy"></span><b>' + m.name + '</b><span class="mcard__kind">' + m.kind + '</span><span class="mcard__cta">Explore Model <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>').join('');
     const link = $('a', li), mg = $('#mega'); let t;
     const open = () => { if (!desk.matches) return; clearTimeout(t); header.classList.add('mega-open'); link.setAttribute('aria-expanded', 'true'); };
     const close = (d = 0) => { clearTimeout(t); t = setTimeout(() => { header.classList.remove('mega-open'); link.setAttribute('aria-expanded', 'false'); }, d); };
@@ -83,7 +83,7 @@
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
       const u = new URL(a.href, location.href);
-      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash) || !/\.html$|\/$/.test(u.pathname)) return;
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash) || !/\.php$|\/$/.test(u.pathname)) return;
       e.preventDefault(); pt.classList.add('is-cover');
       gsap.fromTo(pt, { yPercent: 101 }, { yPercent: 0, duration: .42, ease: 'power3.in', onComplete: () => { location.href = a.href; } });
       setTimeout(() => { location.href = a.href; }, 900); // safety net
@@ -377,7 +377,7 @@
           ? '<select data-model aria-label="Vehicle">' + opts(data.map(m => [m.slug, m.name]), cur.slug) + '</select>'
           : '<select disabled aria-label="Vehicle (set by the first column)">' + opts([[cur.slug, cur.name]], cur.slug) + '</select>')
           + '<select data-v="' + i + '" aria-label="Variant ' + (i + 1) + '">' + opts(cur.variants.filter(x => x === v || !chosen.includes(x)).map(x => [x.id, x.trim]), v.id) + '</select></div>';
-        h += '<figure class="ccar__img' + (v.photo ? ' is-photo' : '') + '"><img src="' + v.img + '" alt="' + esc(cur.name + ' ' + v.trim) + '" loading="lazy"></figure><div class="ccar__name"><h3>' + esc(cur.name) + '</h3><p>' + esc(v.trim) + '</p></div><div class="ccar__act"><a class="btn btn--solid" href="contact.html?vehicle=' + encodeURIComponent(cur.name) + '">Enquire</a>' + (chosen.length > 1 ? '<button type="button" class="ccar__link" data-rm="' + i + '">Remove</button>' : '<a class="ccar__link" href="' + cur.slug + '.html">Discover ' + esc(cur.name) + '</a>') + '</div>';
+        h += '<figure class="ccar__img' + (v.photo ? ' is-photo' : '') + '"><img src="' + v.img + '" alt="' + esc(cur.name + ' ' + v.trim) + '" loading="lazy"></figure><div class="ccar__name"><h3>' + esc(cur.name) + '</h3><p>' + esc(v.trim) + '</p></div><div class="ccar__act"><a class="btn btn--solid" href="contact.php?vehicle=' + encodeURIComponent(cur.name) + '">Enquire</a>' + (chosen.length > 1 ? '<button type="button" class="ccar__link" data-rm="' + i + '">Remove</button>' : '<a class="ccar__link" href="' + cur.slug + '.php">Discover ' + esc(cur.name) + '</a>') + '</div>';
         shown.forEach(r => { const x = r.vals[i]; h += '<div class="spec' + (r.differs ? ' is-diff' : '') + (x === TBC ? ' is-tbc' : '') + '"><small>' + r.label + '</small><b>' + esc(x) + '</b></div>'; });
         return h + '</article>';
       }).join('');
@@ -411,7 +411,7 @@
     const a = (A[kind] || []).find(x => x.id === q.get('id')) || A[kind][0];
     document.title = a.title + ' | Mitsubishi Motors Libya';
     $('#artTitle').textContent = a.title; $('#artMeta').textContent = a.cat + (a.date ? '  ·  ' + a.date : '');
-    $('#artBack').href = kind === 'blog' ? 'blog.html' : 'media.html';
+    $('#artBack').href = kind === 'blog' ? 'blog.php' : 'media.php';
     const blogBtn = $('#artBlogBtn'); if (blogBtn) blogBtn.hidden = kind === 'news';
     $('#artFig').innerHTML = '<img src="' + a.img + '" alt="">';
     if (a.body) { $('#artBody').innerHTML = a.body.map(s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).reduce((o, t) => t.indexOf('## ') === 0 ? o + '<h3>' + t.slice(3) + '</h3>' : t.indexOf('- ') === 0 ? (o.endsWith('</ul>') ? o.slice(0, -5) : o + '<ul>') + '<li>' + t.slice(2) + '</li></ul>' : o + '<p>' + t + '</p>', ''); return; }

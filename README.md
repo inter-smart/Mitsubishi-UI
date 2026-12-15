@@ -7,7 +7,7 @@ wheels roll as the car drives in. Static HTML/CSS/JS (GSAP + ScrollTrigger), no 
 
 ```bash
 npm install        # optional: only needed to refresh vendor files (gsap + fonts are already copied into /vendor and /assets/fonts)
-npm start          # zero-dependency static server -> http://localhost:8080
+npm start          # php -S localhost:8080 (needs PHP on PATH) -> http://localhost:8080/index.php
 ```
 
 Any static host works (the site is plain files). The local server adds HTTP range support so the hero video can seek.
@@ -15,7 +15,10 @@ Any static host works (the site is plain files). The local server adds HTTP rang
 ## Structure
 
 ```
-index.html              page markup (13 homepage sections, in order)
+main.php                document shell: head, noindex meta, opens body, loads includes/header.php
+includes/               header.php (header, mobile menu, opens main), footer.php (footer, dock, scripts, closes html), sprite.php
+*.php pages             variables, include main.php, one #pageWrapper, include footer.php
+index.php               home page content (13 sections, in order)
 css/styles.css          design system + all section styles + responsive rules
 js/config.js            EDIT ME: phone, WhatsApp, service centres, hours, address, socials, enquiry destination
 js/data.js              the 9 showcase vehicles: specs, image, wheel geometry
@@ -24,7 +27,7 @@ assets/cars/*.webp      transparent vehicle cutouts (+ wheel geometry in data.js
 assets/img, assets/video, assets/fonts, assets/icons
 vendor/                 gsap.min.js, ScrollTrigger.min.js
 scripts/vendor.js       copies vendor files out of node_modules
-server.js               tiny static server (npm start)
+robots.txt              blocks crawlers until go-live (remove with the noindex meta in main.php)
 ```
 
 ## Page order
@@ -114,7 +117,4 @@ Phone numbers, WhatsApp number, service-centre lines, hours, address, and social
 
 ## Inner pages
 
-`node scripts/build-pages.js` regenerates the inner pages (vehicles, destinator/l200/outlander/xpander, compare, parts, fleet, about,
-media, blog, article, contact, brochures, 404) from `scripts/content.js`. Styles: `css/inner.css`; behaviour: `js/inner.js`.
-Edit copy and specs in `scripts/content.js`, then rebuild. Brochure PDF links go in `js/config.js` (`brochures`); until set, the
-buttons open an enquiry. Anything unconfirmed is shown as "On request".
+The inner pages are hand-maintained .php files. Styles: `css/inner.css`; behaviour: `js/inner.js`. Page copy lives in each page file; the shared header and footer live in `includes/`. Brochure PDF links go in `js/config.js` (`brochures`). Anything unconfirmed is shown as "On request".

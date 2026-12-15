@@ -1,105 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mitsubishi Motors Libya | Drive your Ambition</title>
-  <meta name="description" content="Explore the full Mitsubishi range in Libya: Outlander, Destinator, XForce, Montero Sport, L200 and more. Genuine parts, service centres and fleet solutions.">
-  <meta name="theme-color" content="#0b0b0c">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');if(matchMedia('(min-width: 1024px) and (min-height: 600px)').matches)document.documentElement.classList.add('snap');</script>
-  <link rel="preload" href="assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/cars/destinator-m-line.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=n10b21">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Icon sprite (Lucide-style, 24px grid, stroke icons) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16"/><rect x="6" y="4" width="4" height="16"/></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
-      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-      <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
-            <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
-      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
-      <symbol id="i-x-social" viewBox="0 0 24 24"><path d="M4 4h4.5l11.5 16h-4.5z"/><path d="M20 4 13.4 10.6"/><path d="m4 20 6.6-6.6"/></symbol>
-    </defs>
-  </svg>
-
-  <!-- 1. HEADER -->
-  <header class="header" id="header">
-    <div class="header__inner">
-      <div class="header__brand">
-        <a class="header__logo header__logo--main" href="#top" aria-label="Mitsubishi Motors Libya, home">
-          <img src="assets/img/logo-main.png" alt="Mitsubishi Motors, Drive your Ambition" width="201" height="186">
-        </a>
-        
-      </div>
-      <nav class="nav" aria-label="Primary">
-        <ul>
-          <li><a href="#top" data-nav="top" class="is-active" aria-current="page">Home</a></li>
-          <li><a href="about.html" data-nav="about">About Us</a></li>
-          <li class="nav__mega" id="navCars"><a href="vehicles.html" data-nav="cars" aria-haspopup="true" aria-expanded="false" aria-controls="mega">Cars<svg class="ic nav__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></a></li>
-          <li><a href="parts.html" data-nav="parts">Parts</a></li>
-          <li><a href="fleet.html" data-nav="fleet">Fleet</a></li>
-          <li><a href="compare.html" data-nav="compare">Compare</a></li>
-          <li><a href="media.html" data-nav="media">Media</a></li>
-          <li><a href="contact.html" data-nav="contact">Contact Us</a></li>
-        </ul>
-      </nav>
-      <div class="header__right">
-        <a class="header__call" href="#" data-tel aria-label="Call +218 918 804 961"><svg class="ic"><use href="#i-phone"/></svg><span data-tel-text></span></a>
-        <span class="header__sep" aria-hidden="true"></span>
-        <a class="btn btn--solid header__enquire" href="#contact">Enquire now</a>
-      </div>
-      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-        <svg class="ic ic--open"><use href="#i-menu"/></svg><svg class="ic ic--close"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <div class="mega" id="mega" aria-label="Mitsubishi vehicles">
-      <div class="mega__inner">
-        <div class="mega__grid" id="megaGrid"></div>
-        <p class="mega__foot"><a href="vehicles.html" data-mega-close>View the full range <svg class="ic"><use href="#i-arrow-right"/></svg></a></p>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile menu -->
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="Mobile">
-      <ul>
-        <li><a href="#top">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="vehicles.html">Cars</a><ul class="menu__sub" id="menuCars"></ul></li>
-        <li><a href="parts.html">Parts</a></li>
-        <li><a href="fleet.html">Fleet</a></li>
-        <li><a href="compare.html">Compare</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </nav>
-    <div class="menu__foot">
-      <a href="#" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-tel-text></span></a>
-      <a href="#" data-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-    </div>
-  </div>
-
-  <main id="main">
+<?php
+$home = true;
+$title = 'Mitsubishi Motors Libya | Drive your Ambition';
+$desc = 'Explore the full Mitsubishi range in Libya: Outlander, Destinator, XForce, Montero Sport, L200 and more. Genuine parts, service centres and fleet solutions.';
+$active = 'home';
+$preload = 'assets/cars/destinator-m-line.webp';
+include "main.php"; ?>
+<div id="pageWrapper" class="indexPage">
     <!-- 2. HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
@@ -113,7 +19,7 @@
         <div class="hero__row" data-hero>
           <p class="hero__lead">Explore the full Mitsubishi range in Libya, from compact city cars to rugged pickups.</p>
           <div class="hero__cta">
-            <a class="btn btn--solid" href="vehicles.html">Explore the range <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--solid" href="vehicles.php">Explore the range <svg class="ic"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn--line" href="#contact">Make an enquiry</a>
           </div>
         </div>
@@ -246,7 +152,7 @@
         <div class="fleet__introrow">
           <p class="lede" data-rv>Every business has unique transportation needs. From one vehicle to a complete fleet, our dedicated<br class="br-lg">team helps you find the right vehicles to support your daily operations and long-term growth.</p>
           <div class="fleet__cta" data-rv>
-            <a class="btn btn--solid" href="fleet.html">Explore fleet solutions <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--solid" href="fleet.php">Explore fleet solutions <svg class="ic"><use href="#i-arrow-right"/></svg></a>
           </div>
         </div>
       </div>
@@ -258,7 +164,7 @@
         <div class="media__lead">
           <p class="eyebrow" data-rv>Media, news &amp; offers</p>
           <h2 class="h2" id="media-title" data-rv>What&rsquo;s new at Mitsubishi.</h2>
-          <div class="media__cta" data-rv><a class="btn btn--solid" href="media.html">Discover more <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <div class="media__cta" data-rv><a class="btn btn--solid" href="media.php">Discover more <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
           <figure class="media__preview mask" id="mediaPreview" aria-hidden="true">
             <img src="assets/img/web/sportero-blog.jpg" alt="" width="1200" height="990" loading="lazy">
             <img src="assets/img/web/p_190725_m_1206_img_01.png" alt="" width="1200" height="800" loading="lazy">
@@ -266,9 +172,9 @@
           </figure>
         </div>
         <ul class="media__list" id="mediaList">
-          <li data-rv><a href="article.html?id=l200-sportero&amp;k=news" data-preview="0"><span class="tag">News</span><h3>Now Available: The New Mitsubishi L200 Sportero</h3><p>The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li data-rv><a href="article.html?id=aria-week&amp;k=news" data-preview="1"><span class="tag">Event</span><h3>Hot Off The Press! ARIA Week 2019 presented by Mitsubishi</h3><p>The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li data-rv><a href="article.html?id=pajero-sport&amp;k=news" data-preview="2"><span class="tag">News</span><h3>Mitsubishi Motors Globally Debuts New Pajero Sport</h3><p>Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article.php?id=l200-sportero&amp;k=news" data-preview="0"><span class="tag">News</span><h3>Now Available: The New Mitsubishi L200 Sportero</h3><p>The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article.php?id=aria-week&amp;k=news" data-preview="1"><span class="tag">Event</span><h3>Hot Off The Press! ARIA Week 2019 presented by Mitsubishi</h3><p>The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article.php?id=pajero-sport&amp;k=news" data-preview="2"><span class="tag">News</span><h3>Mitsubishi Motors Globally Debuts New Pajero Sport</h3><p>Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </div>
     </section>
@@ -314,7 +220,7 @@
           </div>
           <div class="field field--check field--wide">
             <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
-            <label for="f-consent">I agree to the use of my personal data for this enquiry and have read the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+            <label for="f-consent">I agree to the use of my personal data for this enquiry and have read the <a href="privacy-policy.php" target="_blank" rel="noopener">Privacy Policy</a>.</label>
             <span class="err" id="e-consent" role="alert"></span>
           </div>
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
@@ -325,70 +231,5 @@
         </form>
       </div>
     </section>
-  </main>
-
-  <!-- 12. FOOTER -->
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__main">
-        <div class="footer__id">
-          <div class="footer__brand"><a class="footer__logo footer__logo--main" href="#top" aria-label="Mitsubishi Motors Libya"><img src="assets/img/logo-main.png" alt="Mitsubishi Motors, Drive your Ambition" width="201" height="186" loading="lazy"></a></div>
-          <ul class="footer__social" aria-label="Social media">
-            <li><a href="https://www.facebook.com/Middle-East-Group-101187085923646" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a></li>
-            <li><a href="https://www.instagram.com/official.middleeastgrp/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a></li>
-            <li><a href="https://www.linkedin.com/company/middle-east-grp/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></li>
-          </ul>
-        </div>
-        <nav class="footer__grid" aria-label="Footer">
-          <div class="footer__col">
-            <h3>Explore</h3>
-            <ul>
-              <li><a href="vehicles.html">Cars</a></li>
-              <li><a href="parts.html">Parts</a></li>
-              <li><a href="fleet.html">Fleet</a></li>
-              <li><a href="media.html">Media</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h3>Company</h3>
-            <ul>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="compare.html">Compare</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h3>Legal information</h3>
-            <ul>
-              <li><a href="privacy-policy.html">Privacy Policy</a></li>
-              <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
-              <li><a href="data-protection.html">Data Protection</a></li>
-              <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-      <div class="footer__base">
-        <p>&copy; Mitsubishi Motors Corporation 2026. All rights reserved.</p>
-        
-        <p class="footer__credit">Designed by: <img src="assets/img/inter.png" alt="" width="10" height="13" loading="lazy"><b>iNTERSMART</b></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 13. FLOATING CONTROLS -->
-  <nav class="dock" id="dock" aria-label="Quick contact">
-    <a href="#" data-wa target="_blank" rel="noopener" class="dock__wa"><svg class="ic"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
-    <a href="#" data-tel class="dock__call"><svg class="ic"><use href="#i-phone"/></svg><span>Call us</span></a>
-    <a href="#contact" class="dock__enq" data-enquiry><svg class="ic"><use href="#i-mail"/></svg><span>Enquire</span></a>
-  </nav>
-
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="js/config.js?v=n10b2"></script>
-  <script src="js/data.js?v=n10b2"></script>
-  <script src="js/main.js?v=n10b2"></script>
-  <script src="js/megacar.js?v=n10b2"></script>
-  <script src="js/enquire.js?v=20261110a"></script>
-</body>
-</html>
+</div>
+<?php include "./includes/footer.php"; ?>

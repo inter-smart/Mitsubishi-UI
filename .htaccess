@@ -1,0 +1,5 @@
+# Never serve secrets or dependency manifests
+<FilesMatch "^(\.env.*|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(.*/)?php-vendor/

@@ -1,0 +1,75 @@
+<?php
+$title = 'Xpander | Mitsubishi Motors Libya';
+$desc = 'Mitsubishi Xpander in Libya: A spacious family MPV with room for everyone.';
+$active = 'cars';
+$bodyClass = 'vd xf pg-xpander';
+$preload = 'assets/img/story-xpander.webp';
+include "main.php"; ?>
+<div id="pageWrapper" class="xpanderPage">
+<section class="xh xh--c" style="--ac:#ff4545" aria-labelledby="xh-t">
+  <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__in">
+    <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Xpander</b></nav>
+    <p class="xk" data-a>Family MPV &middot; Mitsubishi Motors Libya</p>
+    <h1 class="xh1" id="xh-t" data-a>Xpander</h1>
+    <p class="xp" data-a>A spacious family MPV with room for everyone.</p>
+    <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v8h6a2 2 0 0 1 2 2v3H8"/><path d="M8 17v3M16 17v3"/></svg><span>Seven seats</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M12 8v9M9.5 10.5 12 8l2.5 2.5"/></svg><span>Tall roofline</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg><span>Wide cabin</span></li></ul>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Xpander">Enquire now</a><a class="btn" href="contact.php?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure">Download brochure</a></div>
+  </div>
+</section>
+
+<section class="xh xh--r" id="drive" aria-labelledby="xd-t">
+  <div class="xh__bg"><img src="assets/img/xpander-drive.webp" alt="" width="1920" height="1281" loading="lazy" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__in xh__in--r"><div class="xh__box">
+    <p class="xk" data-a>Drive</p><h2 class="xh2" id="xd-t" data-a>Room for seven</h2><p class="xp" data-a>A practical, space-focused body with a tall roofline and wide cabin.</p></div></div>
+</section>
+
+<section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/xpander-family.webp" alt="" width="1610" height="781" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+  <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Family</p><h2 class="xh2" id="xb-1" data-a>Built around everyone</h2><p class="xp" data-a>Seven seats make the Xpander the family vehicle of the range.</p></div></div></section>
+
+
+
+
+
+<section class="xg" id="gallery" aria-labelledby="xg-t">
+  <div class="wrap">
+    <h2 class="xh2 xh2--dk" id="xg-t" data-a>Explore the Xpander</h2>
+    <div data-tabs>
+      <div class="xg__tabs" role="tablist" aria-label="Xpander views"><button type="button" role="tab" id="xgt-0" aria-controls="xgp-0" aria-selected="true">Interior</button><button type="button" role="tab" id="xgt-1" aria-controls="xgp-1" aria-selected="false" tabindex="-1">Exterior</button></div>
+      <div class="xg__panel" role="tabpanel" id="xgp-0" aria-labelledby="xgt-0"><div class="xg__slider" data-xg role="region" aria-roledescription="carousel" aria-label="Xpander interior"><div class="xg__track"><figure class="xg__i"><img src="assets/img/interior/xpander-1.webp" alt="Xpander interior 1" width="1534" height="1080" loading="lazy" decoding="async"></figure><figure class="xg__i"><img src="assets/img/interior/xpander-2.webp" alt="Xpander interior 2" width="1024" height="683" loading="lazy" decoding="async"></figure></div><button type="button" class="xg__btn xg__btn--p" data-xg-prev aria-label="Previous image"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><button type="button" class="xg__btn xg__btn--n" data-xg-next aria-label="Next image"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div></div><div class="xg__panel" role="tabpanel" id="xgp-1" aria-labelledby="xgt-1" hidden><div class="xg__slider" data-xg role="region" aria-roledescription="carousel" aria-label="Xpander exterior"><div class="xg__track"><figure class="xg__i"><img src="assets/img/xpander-drive.webp" alt="Xpander exterior 1" width="1920" height="1281" loading="lazy" decoding="async"></figure><figure class="xg__i"><img src="assets/img/xpander-family.webp" alt="Xpander exterior 2" width="1610" height="781" loading="lazy" decoding="async"></figure><figure class="xg__i"><img src="assets/img/story-xpander.webp" alt="Xpander exterior 3" width="2400" height="1128" loading="lazy" decoding="async"></figure></div><button type="button" class="xg__btn xg__btn--p" data-xg-prev aria-label="Previous image"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><button type="button" class="xg__btn xg__btn--n" data-xg-next aria-label="Next image"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="xs" id="variants" aria-labelledby="var-t">
+  <div class="wrap">
+    <h2 class="xh2 xh2--dk" id="var-t" data-a>The Xpander</h2>
+    <p class="xs__lede" data-a>Key specifications at a glance.</p>
+    <div class="trim" data-tabs>
+      <div class="trim__tabs" role="tablist" aria-label="Xpander variants"><button type="button" role="tab" id="tt-xpander" aria-controls="tp-xpander" aria-selected="true">Xpander</button></div>
+      <div class="trim__panel xv" role="tabpanel" id="tp-xpander" aria-labelledby="tt-xpander">
+        <div class="xv__top"><div class="xv__txt"><h3>Xpander</h3><p>1.5L &middot; Automatic &middot; 2WD</p><a class="btn btn--solid" href="compare.php?m=xpander&v=xpander">Compare this variant</a><button type="button" class="xv__more" data-xv-more aria-expanded="false"><span>Show more</span></button></div>
+        <div class="trim__img xv__img"><span class="tcar" data-tcar><img src="assets/cars/xpander.png" alt="Xpander Xpander" width="679" height="238" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:17.8%;top:62.3214%;width:10.5%;background-image:url(assets/cars/xpander.png);background-size:952.381% auto;background-position:19.8883% 88.9762%"></i><i class="wheel" aria-hidden="true" style="left:71.7%;top:60.8214%;width:10.5%;background-image:url(assets/cars/xpander.png);background-size:952.381% auto;background-position:80.1117% 86.8346%"></i></span></div></div>
+        <div class="xv__specs"><div class="xv__grid"><section class="xv__g"><h5>Specification</h5><dl><div><dt>Engine</dt><dd>4-cylinder, 1.5L</dd></div><div><dt>Power</dt><dd>103 HP at 6,000 rpm</dd></div><div><dt>Torque</dt><dd>141 Nm at 4,000 rpm</dd></div><div><dt>Transmission</dt><dd>4-speed automatic</dd></div><div><dt>Drive</dt><dd>2WD</dd></div><div><dt>Fuel consumption</dt><dd>15.7 km/L</dd></div><div><dt>Fuel tank</dt><dd>45 L</dd></div><div><dt>Seats</dt><dd>7</dd></div></dl></section><section class="xv__g xv__g--l"><h5>Safety</h5><ul><li>Seat-mounted side airbags for the driver and front passenger + side curtain airbags</li><li>Electronic Brake-force Distribution (EBD) and Brake Assist (BA)</li><li>Active Stability Control (ASC)</li><li>Anti-lock braking system (ABS)</li><li>Emergency Stop Signal (ESS)</li><li>Hill Start Assist (HSA)</li><li>Active Yaw Control (AYC)</li><li>Engine immobilizer + anti-theft alarm system</li><li>Tire Pressure Monitoring System (TPMS)</li><li>2 lower anchors and a top tether for ISOFIX child seats (second row)</li><li>Child safety locks (rear doors)</li></ul></section><section class="xv__g xv__g--l"><h5>Utility</h5><ul><li>Cruise control</li><li>Rearview camera</li></ul></section><section class="xv__g xv__g--l"><h5>Interior</h5><ul><li>Fabric seats (Hi-grade, Beige)</li><li>Second-row seats with slide, recline, and 60:40 split-folding</li><li>Armrest and cup holder for the second-row seat</li><li>Third-row seats with recline and 50:50 split-folding</li><li>Power windows with one-touch open and close for the driver</li><li>Push-button start</li><li>Telescopic steering wheel with controls for audio, phone, and voice commands</li><li>7-inch SDA smart display</li><li>Manual air conditioning with rear-row air vents</li><li>Front USB port for audio</li><li>Front and rear 12V power outlets</li><li>4-speaker audio system</li><li>Cup holder</li><li>Ashtray</li></ul></section><section class="xv__g xv__g--l"><h5>Exterior</h5><ul><li>Alloy wheels 17'' (two tone), tire size 205/55R17</li><li>LED headlights + daytime running lights (DRL)</li><li>Front and rear fog lights</li><li>Power (electric folding) door mirrors + side turn signals</li><li>Keyless Operation System (KOS)</li><li>Rear spoiler</li><li>LED high-mount stop light</li></ul></section></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="xl" aria-label="Legal"><div class="wrap"><p class="note note--dark">Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details.</p></div></section>
+
+<section class="xka" id="brochure" aria-labelledby="xka-t">
+  <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
+    <ul class="xka__list">
+      <li data-a><a href="contact.php?vehicle=Xpander"><b>Enquire now</b><span>Ask our team about the Xpander.</span></a></li>
+      <li data-a><a href="contact.php?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure"><b>Download brochure</b><span>Request the Xpander brochure.</span></a></li>
+      <li data-a><a href="compare.php?m=xpander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
+      <li data-a><a href="contact.php"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
+    </ul>
+    <p class="note note--dark" data-brochure-note>The downloadable brochure is being prepared. Request it from our team in the meantime.</p>
+  </div>
+</section>
+
+<a class="nextm" href="pajero-sport.php" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</div>
+<?php include "./includes/footer.php"; ?>

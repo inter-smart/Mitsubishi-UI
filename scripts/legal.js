@@ -4,7 +4,7 @@
 const PHONE = '+218 918 804 961';
 
 const privacy = {
-  file: 'privacy-policy.html', slug: 'privacy-policy', title: 'Privacy Policy',
+  file: 'privacy-policy.php', slug: 'privacy-policy', title: 'Privacy Policy',
   desc: 'How Mitsubishi Motors Libya collects, uses and protects your information.',
   intro: 'We value your privacy.',
   sections: [
@@ -44,7 +44,7 @@ const privacy = {
 };
 
 const terms = {
-  file: 'terms-and-conditions.html', slug: 'terms-and-conditions', title: 'Terms and Conditions',
+  file: 'terms-and-conditions.php', slug: 'terms-and-conditions', title: 'Terms and Conditions',
   desc: 'The terms that apply when you use the Mitsubishi Motors Libya website.',
   intro: 'Please read these terms before using this website.',
   sections: [
@@ -72,7 +72,7 @@ const terms = {
 };
 
 const dataProtection = {
-  file: 'data-protection.html', slug: 'data-protection', title: 'Data Protection',
+  file: 'data-protection.php', slug: 'data-protection', title: 'Data Protection',
   desc: 'How Mitsubishi Motors Libya looks after the personal data you share with us.',
   intro: 'How we look after the information you share with us.',
   sections: [
@@ -95,7 +95,7 @@ const dataProtection = {
 };
 
 const disclaimer = {
-  file: 'legal-disclaimer.html', slug: 'legal-disclaimer', title: 'Legal Disclaimer',
+  file: 'legal-disclaimer.php', slug: 'legal-disclaimer', title: 'Legal Disclaimer',
   desc: 'Important information about the content of the Mitsubishi Motors Libya website.',
   intro: 'Important information about the content of this website.',
   sections: [
