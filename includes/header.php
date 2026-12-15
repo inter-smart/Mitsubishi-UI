@@ -28,7 +28,7 @@
     </div>
     <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="ic ic--open"><use href="#i-menu"/></svg><svg class="ic ic--close"><use href="#i-x"/></svg></button>
   </div>
-  <div class="mega" id="mega" aria-label="Mitsubishi vehicles"><div class="mega__inner"><div class="mega__grid" id="megaGrid"></div><p class="mega__foot"><a href="vehicles.php"<?= $home ? ' data-mega-close' : '' ?>>View the full range <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></div></div>
+  <div class="mega" id="mega" role="group" aria-label="Mitsubishi vehicles"><div class="mega__inner"><div class="mega__grid" id="megaGrid"></div><p class="mega__foot"><a href="vehicles.php"<?= $home ? ' data-mega-close' : '' ?>>View the full range <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></div></div>
 </header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile"><ul>

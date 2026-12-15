@@ -21,8 +21,16 @@ function reply(int $code, string $message): never
 
 function env(): array
 {
+    /* production: keep the file OUTSIDE the web root (../.env.mitsubishi) so no server config can ever expose it; local dev falls back to ./.env */
+    $file = null;
+    foreach ([getenv('MMK_ENV_FILE') ?: '', dirname(__DIR__) . '/.env.mitsubishi', __DIR__ . '/.env'] as $c) {
+        if ($c !== '' && is_file($c)) {
+            $file = $c;
+            break;
+        }
+    }
     $out = [];
-    foreach (@file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+    foreach ($file ? (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [] as $line) {
         if ($line[0] === '#' || !str_contains($line, '=')) {
             continue;
         }

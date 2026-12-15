@@ -609,6 +609,8 @@ button {
   right: var(--pad);
   bottom: 28px;
   display: none;
+  padding: 7px; /* 24px tap target (WCAG 2.2 2.5.8); the negative margin keeps the cue where it was */
+  margin: -7px;
 }
 
 .scrollcue span {
@@ -3224,7 +3226,7 @@ body.menu-open .dock {
   gap: 24px 32px;
 }
 
-.office h4 {
+.office h3 {
   margin: 0 0 8px;
   font: 600 12px/1 var(--body);
   letter-spacing: .16em;
@@ -4375,7 +4377,7 @@ html.snap .fleet__intro {
   align-items: start;
 }
 
-.contact__info .office h4 {
+.contact__info .office h3 {
   grid-column: 1 / -1;
 }
 

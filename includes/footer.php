@@ -4,7 +4,7 @@
     <div class="footer__main">
       <div class="footer__id">
         <div class="footer__brand"><a class="footer__logo footer__logo--main" href="<?= $top ?>" aria-label="Mitsubishi Motors Libya"><img src="assets/img/logo-main.png" alt="Mitsubishi Motors, Drive your Ambition" width="201" height="186" loading="lazy"></a></div>
-        <ul class="footer__social" aria-label="Social media">
+        <ul class="footer__social">
           <li><a href="https://www.facebook.com/Middle-East-Group-101187085923646" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a></li>
           <li><a href="https://www.instagram.com/official.middleeastgrp/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a></li>
           <li><a href="https://www.linkedin.com/company/middle-east-grp/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></li>

@@ -565,7 +565,7 @@ document.addEventListener('click', e => {
   document.querySelectorAll('.xv__specs').forEach(specs => {
     const groups = specs.querySelectorAll('.xv__g'); if (!groups.length) return;
     groups.forEach((g, i) => {
-      const h = g.querySelector('h5'); if (!h) return;
+      const h = g.querySelector('h4'); if (!h) return;
       const id = 'xvg-' + (++n), label = h.textContent.trim(), body = document.createElement('div'), inner = document.createElement('div'), btn = document.createElement('button');
       while (h.nextSibling) inner.appendChild(h.nextSibling);
       body.className = 'xv__body'; body.id = id; body.setAttribute('role', 'region'); body.setAttribute('aria-label', label); inner.className = 'xv__inner'; body.appendChild(inner);

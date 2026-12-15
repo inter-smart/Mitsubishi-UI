@@ -28,7 +28,7 @@
   // footer social icons are intentionally inert (no outbound redirects)
   const offEl = $('[data-footer-offices]');
   if (offEl) offEl.innerHTML = C.footerOffices.map(o =>
-    '<div class="office"><h4>' + o.name + '</h4><a class="office__addr" href="' + o.mapsUrl + '" target="_blank" rel="noopener"><address>' + o.address.join('<br>') + '</address></a>' +
+    '<div class="office"><h3>' + o.name + '</h3><a class="office__addr" href="' + o.mapsUrl + '" target="_blank" rel="noopener"><address>' + o.address.join('<br>') + '</address></a>' +
     '<p>' + o.phones.map(p => '<a href="tel:' + p.tel + '">' + p.display + '</a>').join('') + '</p></div>').join('');
   const hoursEl = $('[data-hours]');
   const coEl = $('[data-contact-offices]');
@@ -225,7 +225,7 @@
       return '<article class="story__item" data-s="' + (i ? 'next' : 'now') + '"' + (i ? ' inert' : '') + '>' +
         '<p class="story__kind">' + esc(s.kind) + '</p>' +
         '<h3 class="story__name" aria-label="' + esc(s.name) + '">' + words + '</h3>' +
-        '<p class="story__spec" aria-label="' + sp.value + ' ' + esc(sp.unit) + '. ' + esc(sp.label) + '"><span class="story__num" data-to="' + sp.value + '" aria-hidden="true">' + sp.value + '</span><span class="story__unit" aria-hidden="true">' + esc(sp.unit) + '</span></p>' +
+        '<p class="story__spec" role="img" aria-label="' + sp.value + ' ' + esc(sp.unit) + '. ' + esc(sp.label) + '"><span class="story__num" data-to="' + sp.value + '" aria-hidden="true">' + sp.value + '</span><span class="story__unit" aria-hidden="true">' + esc(sp.unit) + '</span></p>' +
         '<p class="story__speclabel" aria-hidden="true">' + esc(sp.label) + '</p>' +
         '<div class="story__cta">' + (last
           ? '<a class="btn btn--solid" href="#cars">Explore all vehicles <svg class="ic"><use href="#i-arrow-right"/></svg></a>'

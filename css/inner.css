@@ -5954,7 +5954,7 @@ html {
   margin-bottom: 28px;
 }
 
-.xv__g h5 {
+.xv__g h4 {
   font: 700 18px/1.2 var(--body);
   color: #000;
   margin: 0 0 14px;
@@ -6976,7 +6976,7 @@ html {
   border-top: 1px solid #000;
 }
 
-.xv__g.is-acc h5 {
+.xv__g.is-acc h4 {
   margin: 0;
 }
 

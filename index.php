@@ -9,7 +9,7 @@ include "main.php"; ?>
     <!-- 2. HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <video class="hero__video" id="heroVideo" muted loop playsinline autoplay preload="auto" data-src="assets/video/hero.mp4" tabindex="-1">
+        <video class="hero__video" id="heroVideo" muted loop playsinline preload="auto" data-src="assets/video/hero.mp4" tabindex="-1">
         </video>
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
@@ -30,10 +30,10 @@ include "main.php"; ?>
     <!-- 4. CAR SHOWCASE -->
     <section class="showcase" id="cars" aria-label="Mitsubishi models">
       <div class="wrap">
-        <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Mitsubishi models" tabindex="0">
+        <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Mitsubishi models carousel" tabindex="0">
           <div class="stage__info">
             <p class="stage__no" id="scNo" aria-hidden="true">01</p>
-            <h3 class="stage__name" id="scName">Destinator</h3>
+            <h2 class="stage__name" id="scName">Destinator</h2>
             <p class="stage__intro" id="scIntro"></p>
             <p class="stage__price" id="scPrice"></p>
             <div class="stage__cta">
@@ -138,7 +138,7 @@ include "main.php"; ?>
           </li>
           <li data-rv>
             <h3>Customer support</h3>
-            <p>Call customer service on <a href="#" data-tel data-tel-text></a>, between 8am and 8pm, or reach us on WhatsApp. Road assistance is available too.</p>
+            <p>Call customer service on <a href="#" data-tel data-tel-text>+218 918 804 961</a>, between 8am and 8pm, or reach us on WhatsApp. Road assistance is available too.</p>
           </li>
         </ul>
       </div>
