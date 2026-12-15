@@ -7,7 +7,7 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
 
 | Area | Development | Live |
 | --- | --- | --- |
-| Search engines | `noindex, nofollow` meta, `X-Robots-Tag`, `Disallow: /` | all three removed; robots allows crawling; `/robots.txt` and `/sitemap.xml` are generated from `SITE_URL` |
+| Search engines | `noindex, nofollow` meta, `X-Robots-Tag`, `Disallow: /` | all three removed; robots allows crawling; `robots.txt` and `sitemap.xml` are plain files with the Sitemap line (built for the live domain; they need no server rewrite) |
 | PHP errors | shown | never shown (`display_errors` off in `main.php` and `send-mail.php`; they go to the server error log) |
 | 404 page | relative URLs | root-relative (`<base href="/">`) so it is styled at any URL depth; `.htaccess` sends 404s to it |
 | `.htaccess` | dev rules | security headers, gzip, 1-year caching, secrets/`includes`/`php-vendor` blocked, HTTPS redirect ready (commented) |
@@ -22,7 +22,7 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
 - [ ] **Content sign-off** (`assets/js/config.js` and the pages): the WhatsApp number is still an assumption in the code comment, phone numbers, office addresses, social links, brochure PDFs (only L200 and Outlander exist), values shown as "On request", and the four legal pages (client/legal review). The Google Map on the contact page sets third-party cookies, so the Privacy Policy should say so.
 
 ### 2. Hosting requirements
-- [ ] Apache with `AllowOverride All` and modules `mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_expires`. **On Nginx the `.htaccess` is ignored**: you must add the equivalents (deny `/.env*`, `composer.*`, `/php-vendor`, `/includes`; map `/robots.txt` to `robots.php` and `/sitemap.xml` to `sitemap.php`; `error_page 404 /404.php`; the security headers; gzip; long cache for css/js/images/fonts/video).
+- [ ] Apache with `AllowOverride All` and modules `mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_expires`. **On Nginx the `.htaccess` is ignored**: you must add the equivalents (deny `/.env*`, `composer.*`, `/php-vendor`, `/includes`; `error_page 404 /404.php`; the security headers; gzip; long cache for css/js/images/fonts/video).
 - [ ] PHP 8.0 or newer with `openssl`, `mbstring`, `json`. Outbound port **587** must be open (SMTP to Brevo). PHP must be able to write to the system temp folder (the form rate limiter uses it).
 - [ ] Upload `live/` contents. Typical permissions: folders 755, files 644.
 
@@ -31,7 +31,7 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
   - `MAIL_USERNAME` / `MAIL_PASSWORD`: a **new** Brevo SMTP key for production. **Rotate the development key**: it was pasted into a chat during development.
   - `MAIL_FROM_ADDRESS`: a sender validated in Brevo.
   - `MAIL_TO`: the **client's** enquiry mailbox (development points at a developer mailbox).
-  - `SITE_URL`: `https://mitsubishi-libya.middleeastgrp.com` (no trailing slash). This switches on canonical and Open Graph tags, `/sitemap.xml` and the `Sitemap:` line.
+  - `SITE_URL`: `https://mitsubishi-libya.middleeastgrp.com` (no trailing slash). This switches on canonical and Open Graph tags (the live `robots.txt` and `sitemap.xml` are already static files for the domain; rebuild with `SITE_URL=... npm run build:live` if the domain changes).
 - [ ] If the host cannot place files above the web root: put the file in the web root as `.env` (Apache then blocks it with 403; verify that) or set the `MMK_ENV_FILE` environment variable to its path.
 
 ### 4. HTTPS and DNS
