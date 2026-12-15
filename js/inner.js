@@ -337,7 +337,7 @@
       try {
         if (enq.endpoint) {
           const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal }); clearTimeout(t);
+          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal }); clearTimeout(t);
           if (!res.ok) throw new Error('HTTP ' + res.status); setS('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
         } else {
           const to = data.type === 'Parts' ? 'parts@middleeastgrp.com' : 'sales@middleeastgrp.com';
@@ -374,16 +374,16 @@
       grid.style.setProperty('--rows', 4 + shown.length);
       let html = chosen.map((v, i) => {
         let h = '<article class="ccar"><div class="ccar__sel">' + (i === 0
-          ? '<select data-model aria-label="Vehicle">' + opts(data.map(m => [m.slug, m.name]), cur.slug) + '</select>'
-          : '<select disabled aria-label="Vehicle (set by the first column)">' + opts([[cur.slug, cur.name]], cur.slug) + '</select>')
-          + '<select data-v="' + i + '" aria-label="Variant ' + (i + 1) + '">' + opts(cur.variants.filter(x => x === v || !chosen.includes(x)).map(x => [x.id, x.trim]), v.id) + '</select></div>';
-        h += '<figure class="ccar__img' + (v.photo ? ' is-photo' : '') + '"><img src="' + v.img + '" alt="' + esc(cur.name + ' ' + v.trim) + '" loading="lazy"></figure><div class="ccar__name"><h3>' + esc(cur.name) + '</h3><p>' + esc(v.trim) + '</p></div><div class="ccar__act"><a class="btn btn--solid" href="contact.php?vehicle=' + encodeURIComponent(cur.name) + '">Enquire</a>' + (chosen.length > 1 ? '<button type="button" class="ccar__link" data-rm="' + i + '">Remove</button>' : '<a class="ccar__link" href="' + cur.slug + '.php">Discover ' + esc(cur.name) + '</a>') + '</div>';
+          ? '<select data-model name="vehicle" aria-label="Vehicle">' + opts(data.map(m => [m.slug, m.name]), cur.slug) + '</select>'
+          : '<select disabled name="vehicle-locked" aria-label="Vehicle (set by the first column)">' + opts([[cur.slug, cur.name]], cur.slug) + '</select>')
+          + '<select data-v="' + i + '" name="variant-' + (i + 1) + '" aria-label="Variant ' + (i + 1) + '">' + opts(cur.variants.filter(x => x === v || !chosen.includes(x)).map(x => [x.id, x.trim]), v.id) + '</select></div>';
+        h += '<figure class="ccar__img' + (v.photo ? ' is-photo' : '') + '"><img src="' + v.img + '" alt="' + esc(cur.name + ' ' + v.trim) + '" width="' + (v.w || 900) + '" height="' + (v.h || 600) + '" loading="lazy" decoding="async"></figure><div class="ccar__name"><h3>' + esc(cur.name) + '</h3><p>' + esc(v.trim) + '</p></div><div class="ccar__act"><a class="btn btn--solid" href="contact.php?vehicle=' + encodeURIComponent(cur.name) + '">Enquire</a>' + (chosen.length > 1 ? '<button type="button" class="ccar__link" data-rm="' + i + '">Remove</button>' : '<a class="ccar__link" href="' + cur.slug + '.php">Discover ' + esc(cur.name) + '</a>') + '</div>';
         shown.forEach(r => { const x = r.vals[i]; h += '<div class="spec' + (r.differs ? ' is-diff' : '') + (x === TBC ? ' is-tbc' : '') + '"><small>' + r.label + '</small><b>' + esc(x) + '</b></div>'; });
         return h + '</article>';
       }).join('');
       if (canAdd) html += '<article class="ccar ccar--add"><div class="ccar__sel"><span class="ccar__ph"></span><span class="ccar__ph"></span></div>'
         + '<div class="ccar__img ccar__img--add"><span class="plus" aria-hidden="true">+</span><span>Add a variant</span>'
-        + '<select data-add aria-label="Add a variant to compare">' + opts(free.map(x => [x.id, x.trim]), '', 'Add a variant') + '</select></div>'
+        + '<select data-add name="add-variant" aria-label="Add a variant to compare">' + opts(free.map(x => [x.id, x.trim]), '', 'Add a variant') + '</select></div>'
         + '<div class="ccar__name"></div><div class="ccar__act"></div>' + blank + '</article>';
       grid.innerHTML = html;
       none.hidden = shown.length > 0;
@@ -413,7 +413,7 @@
     $('#artTitle').textContent = a.title; $('#artMeta').textContent = a.cat + (a.date ? '  ·  ' + a.date : '');
     $('#artBack').href = kind === 'blog' ? 'blog.php' : 'media.php';
     const blogBtn = $('#artBlogBtn'); if (blogBtn) blogBtn.hidden = kind === 'news';
-    $('#artFig').innerHTML = '<img src="' + a.img + '" alt="">';
+    $('#artFig').innerHTML = '<img src="' + a.img + '" alt="" width="1200" height="800" decoding="async">';
     if (a.body) { $('#artBody').innerHTML = a.body.map(s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).reduce((o, t) => t.indexOf('## ') === 0 ? o + '<h3>' + t.slice(3) + '</h3>' : t.indexOf('- ') === 0 ? (o.endsWith('</ul>') ? o.slice(0, -5) : o + '<ul>') + '<li>' + t.slice(2) + '</li></ul>' : o + '<p>' + t + '</p>', ''); return; }
     $('#artBody').innerHTML = '<p>' + a.ex + '</p>' + (a.cta ? '<p>' + a.cta + '</p>' : '') + '<p class="ph-note">The full article text is being prepared and will appear here. For details in the meantime, contact our team on +218 918 804 961.</p>';
   })();

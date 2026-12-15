@@ -6,3 +6,4 @@ push.ps1
 
 .env
 php-vendor/
+.playwright-mcp/

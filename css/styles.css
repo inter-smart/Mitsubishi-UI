@@ -606,7 +606,7 @@ button {
 
 .scrollcue {
   position: absolute;
-  right: var(--pad);
+  right: calc(var(--pad) / 2 - 6px); /* centred in the side gutter so it never touches the hero buttons */
   bottom: 28px;
   display: none;
   padding: 7px; /* 24px tap target (WCAG 2.2 2.5.8); the negative margin keeps the cue where it was */
@@ -2438,11 +2438,13 @@ body.menu-open .dock {
 }
 
 .details__tabs button:hover,
-.details__tabs button[aria-selected="true"] {
+.details__tabs button[aria-selected="true"],
+.details__tabs button.is-on {
   color: var(--ink);
 }
 
-.details__tabs button[aria-selected="true"]::after {
+.details__tabs button[aria-selected="true"]::after,
+.details__tabs button.is-on::after {
   transform: scaleX(1);
 }
 
@@ -4168,7 +4170,8 @@ html.snap .media__list li:last-child a {
 }
 
 .details__tabs button:hover,
-.details__tabs button[aria-selected="true"] {
+.details__tabs button[aria-selected="true"],
+.details__tabs button.is-on {
   color: var(--ink);
 }
 
@@ -5650,7 +5653,7 @@ html.snap .media__preview {
   .scrollcue {
     display: block;
     left: auto;
-    right: var(--pad);
+    right: calc(var(--pad) / 2 - 6px);
     bottom: clamp(18px, 3vh, 32px);
     transform: none;
   }

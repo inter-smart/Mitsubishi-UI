@@ -75,7 +75,7 @@
       try {
         if (enq.endpoint) {
           const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctl.signal }); clearTimeout(t);
+          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(d), signal: ctl.signal }); clearTimeout(t);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           say('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
         } else {

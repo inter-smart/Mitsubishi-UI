@@ -9,13 +9,13 @@ Date: 2026-12-15. Branch: `dev-vishal` (QA fixes below are **uncommitted**). Sco
 | Verdict | **PASS WITH WARNINGS** for the tested scope. **Not go-live ready** until the production items in section 9 are done. |
 | Project type | PHP page assembly (`main.php` + `includes/` + 21 page files), vanilla JS, GSAP, no build step |
 | Routes identified / tested | 21 / 21 (static + responsive overflow), 8 with Lighthouse, 3 with interaction tests |
-| Issues found | 22 |
-| Fixed and verified | 15 |
-| Fixed, not fully verified | 1 (response headers: modules disabled locally) |
-| Open | 4 (1 design decision, 1 JS refactor, 2 minor) |
+| Issues found | 25 |
+| Fixed and verified | 23 |
+| Fixed, not fully verified | 1 (QA-03 response headers: modules disabled locally) |
+| Open / accepted | 1 accepted limitation (QA-19 Chrome informational notice) |
 | Environment-blocked checks | W3C Nu validator, Firefox/Safari/Edge, throttled/field performance, response-header verification |
 
-Highest outstanding items: (1) hero scroll cue overlaps the "Make an enquiry" button on desktop (P2, design call); (2) phone accordion on the home page uses tab roles with a panel inside the tablist (P2, mobile only, axe `aria-required-children`); (3) contrast on animated text on About (flagged, design decision).
+Highest outstanding items: contrast on the animated About text (flagged, design decision); the unverified response headers (QA-03); production items in section 9. No code defect above P3 remains open.
 
 ## 2. Environment and coverage
 
@@ -50,7 +50,7 @@ Lighthouse (lab, Chrome, local `php -S`, no throttling beyond Lighthouse's own m
 | Route | Device | Accessibility | Best Practices | SEO |
 | --- | --- | ---: | ---: | ---: |
 | /index.php | desktop (final) | 100 | 100 | 66* |
-| /index.php | mobile (before fixes 89, after) | 96 | 100 | 66* |
+| /index.php | mobile (before fixes 89, final) | 100 | 100 | 66* |
 | /l200.php | mobile / desktop(final) | 100 / 100 | 100 / 100 | 66* |
 | /compare.php | desktop | 100 | 100 | 66* |
 | /vehicles.php | desktop | 100 | 100 | 66* |
@@ -68,8 +68,8 @@ Trace (home, desktop, cache disabled, no throttling, localhost): LCP 295 ms (TTF
 | --- | --- | --- | --- | --- | --- |
 | QA-01 | **P1** | Security | send-mail / all | `.env` (SMTP password) downloadable (HTTP 200) on servers that ignore `.htaccess` (`php -S`, Nginx). Apache returned 403. | Fixed: `send-mail.php` now reads `../.env.mitsubishi` or `MMK_ENV_FILE` first. Verified on Apache (403). Production must move the file (section 9). |
 | QA-02 | P2 | Security | all | PHPMailer 6.12.0 had 8 advisories (fixed in 7.4.0). | Fixed and verified: upgraded to 7.5.0, `composer audit` clean, real send OK. |
-| QA-03 | P2 | Security | all | No security/cache/compression headers or `X-Robots-Tag`. | Fixed but not verified: rules added to `.htaccess`; `mod_headers/expires/deflate` are disabled in local WAMP, so responses could not be checked. |
-| QA-04 | P2 | Security | forms | Honeypot is checked in the browser only and is not sent to the server; endpoint has no rate limit/CSRF/CAPTCHA. A direct POST can send mail (Brevo quota/spam). | Open: required before public launch. |
+| QA-03 | P2 | Security | all | No security/cache/compression headers or `X-Robots-Tag`. | Fixed but **not verified (blocked by environment)**: rules are in `.htaccess` behind `IfModule`; `mod_headers`, `mod_expires` and `mod_deflate` are disabled in the local WAMP, so no response could be checked. Verify on the target server. |
+| QA-04 | P2 | Security | forms | Honeypot checked in the browser only; endpoint had no rate limit/CSRF/CAPTCHA, so a direct POST could send mail. | Fixed and verified: `send-mail.php` now requires a same-origin `Origin`, a signed time-stamped token (`X-Form-Token`, issued by `main.php`, valid 3 s to 4 h), checks the honeypot server-side, and rate-limits per IP (5 per 10 min, 20 per day, HTTP 429). Verified with curl (403 no/foreign Origin, 403 no/forged token, 422 valid token + bad body, honeypot silent 200), unit checks of token and limiter, and a real UI submit (token header sent, mail accepted). CAPTCHA not added. |
 | QA-05 | P2 | HTML | 404, compare | Duplicate `loading` attribute on 10 `<img>`. | Fixed and verified (validator). |
 | QA-06 | P2 | A11y | home | Two landmarks both named "Mitsubishi models". | Fixed and verified. |
 | QA-07 | P3 | A11y | home | Empty-text link `data-tel-text` before JS runs. | Fixed (static number in markup). |
@@ -82,12 +82,15 @@ Trace (home, desktop, cache disabled, no throttling, localhost): LCP 295 ms (TTF
 | QA-14 | P2 | A11y | 5 model pages | Spec headings jump `h3` to `h5`. | Fixed (`h4`; `css/inner.css`, `js/inner.js` updated); verified by outline check and Lighthouse 100. |
 | QA-15 | P3 | A11y | 404 | Footer `h3` with no `h2` above it. | Fixed (hidden `h2`). Verified by outline check. |
 | QA-16 | P3 | A11y | home | Scroll cue tap target 11px (WCAG 2.2 2.5.8). | Fixed and verified (Lighthouse 100). |
-| QA-17 | **P2** | A11y | home (phones) | Phone accordion keeps `role=tablist/tab`, but `js/main.js` `place()` moves the `tabpanel` inside the tablist (axe `aria-required-children`, mobile 96). | **Open**: needs an accordion semantics refactor (buttons with `aria-expanded`, panel as region). Recommended, not applied: touches `aria-selected` state used by CSS/JS. |
-| QA-18 | P2 | Visual | home, desktop ≥1024 | Vertical "SCROLL" cue overlaps the right edge of the "Make an enquiry" hero button (measured at 1440: both end at x=1365). Existed before the QA changes. | **Open: design decision** (move cue, or hide where it collides). |
-| QA-19 | P3 | Code | home | 11 lazy-loaded images created in JS have no width/height (DevTools issue). | Open. |
-| QA-20 | P3 | SEO | all | No canonical, Open Graph or sitemap. `article.php` has a static "Article" title (JS-driven). | Open: add for production (see 9). |
-| QA-21 | P3 | Repo hygiene | repo | 61 `.playwright-mcp/` screenshots, `ctmp.html`, `scripts/`, `qa/` are in the project; some are web-reachable. | Open: exclude from the production upload. |
-| QA-22 | P3 | Code | home | `js/config.js` still holds Kuwait data (service centres, socials). Rendered only where data hooks exist; none are on the current pages. | Open: confirm and clean. |
+| QA-17 | P2 | A11y | home (phones) | Phone accordion kept `role=tablist/tab` while `place()` moved the `tabpanel` inside the tablist (axe `aria-required-children`). | Fixed and verified: on phones the tab roles are dropped (buttons with `aria-expanded`, panel is a `region`); desktop keeps the full tab set with arrow keys. State now lives in `.is-on`. Verified by DOM checks on both layouts and Lighthouse home mobile 100/100. |
+| QA-18 | P2 | Visual | home, desktop ≥1024 | Vertical "SCROLL" cue overlapped the right edge of the "Make an enquiry" hero button. | Fixed and verified: cue centred in the side gutter (`css/styles.css`); gap to the buttons is 17-31px at 1024-1920 and no overlap at 7 widths (1024 to 2200). |
+| QA-19 | P3 | Code | home, compare | Chrome DevTools notice "Lazy-loaded images should have explicit dimensions". | Partly fixed. Real defects found and fixed: compare cards used guessed `900x600` attributes (real ratios differ by up to 44%; now the page supplies each image's real size via `getimagesize`) and the article image had no size. Every lazy image on home and compare now has width/height within 2% of the real ratio (DOM check), yet Chrome still reports the notice (home 11, compare 7). Root cause not identified: **accepted limitation (informational)**. |
+| QA-20 | P3 | SEO | all | No canonical, Open Graph or sitemap. | Fixed, switched on by config: `main.php` emits canonical + Open Graph tags and `sitemap.php` serves a sitemap once `SITE_URL` is set in `.env` (verified with a temporary value, since removed). The production domain is not known, so they stay off until then. `article.php` keeps its JS-set title. |
+| QA-21 | P3 | Repo hygiene | repo | 61 `.playwright-mcp/` screenshots, `ctmp.html`, `scripts/`, `qa/` were in the project and web-reachable. | Fixed and verified on Apache: `.playwright-mcp/` and `ctmp.html` removed from git (folder ignored); `.htaccess` now answers 404 for `includes/ scripts/ qa/ node_modules/ .git/` and 403 for `README.md`, `package*.json`, `FRONTEND-QA-REPORT.md`. |
+| QA-22 | P3 | Code | home | `js/config.js` still held Kuwait data (service centres, socials, official site, opening hours). | Fixed and verified (syntax, home loads, no console errors): Kuwait service centres, hours, socials and site URL removed; the two still-used keys are empty arrays awaiting Libya data. The WhatsApp number comment still says it is an assumption to confirm. |
+| QA-23 | P3 | Forms | compare | Four `<select>` elements created by `js/inner.js` had no `name` or `id` (Chrome DevTools issue). | Fixed and verified: names added; console issue gone; adding a variant still works. |
+| QA-24 | P3 | Code | compare | Compare-card images used a guessed 900x600 size that did not match the files (layout-shift risk). | Fixed and verified: see QA-19. |
+| QA-25 | P1 | Functional | home | After opening an inner page and pressing Back, the home page came back with sections hidden (31 elements at opacity 0, including the About block at the restored scroll position). Cause: `js/main.js` ran `destroy()` on every `pagehide`, including when the page enters the back/forward cache; the restored page kept no animations and `boot()` never re-ran. | Fixed and verified: `destroy()` now runs only when the page is not cached (`!e.persisted`) and a restored page refreshes ScrollTrigger. Re-tested home to about, vehicles and back at scroll 3200 and 4000: no revealed element is hidden after Back, scrolling the whole page reveals everything, no console errors; inner page about to home to back also clean. Not tested: Firefox/Safari back-forward behaviour. |
 
 ## 6. Security findings
 
@@ -100,7 +103,7 @@ Trace (home, desktop, cache disabled, no throttling, localhost): LCP 295 ms (TTF
 
 ## 7. Responsive and visual findings
 
-No horizontal overflow on any page at any of the 12 tested widths. Mobile menu opens/closes correctly at 390px (aria-expanded toggles, 15 links, no overflow). Open: QA-18.
+No horizontal overflow on any page at any of the 12 tested widths. Mobile menu opens/closes correctly at 390px (aria-expanded toggles, 15 links, no overflow).
 
 #### Contrast findings (flag only, colors unchanged)
 
@@ -110,12 +113,15 @@ No horizontal overflow on any page at any of the 12 tested widths. Mobile menu o
 
 ## 8. Fixes implemented
 
+Second pass (open issues): `send-mail.php`, `includes/form-guard.php` (new), `main.php`, `sitemap.php` (new), `.htaccess`, `js/main.js`, `js/inner.js`, `js/enquire.js`, `js/config.js`, `css/styles.css`, `compare.php`, `.gitignore`; removed `.playwright-mcp/` and `ctmp.html` from git. Re-run: PHP lint of every PHP file, `node --check` of every JS file, `html-validate` (style rules only), no overflow on 21 pages at 320/390/768/1024/1440, heading outline clean on 21 pages, Lighthouse home mobile 100/100 and desktop 100/100, accordion and desktop-tab behaviour, real form submit through the browser.
+
+First pass:
 Files modified: `send-mail.php`, `composer.json`, `composer.lock`, `.htaccess`, `index.php`, `contact.php`, `compare.php`, `404.php`, `destinator.php`, `l200.php`, `outlander.php`, `pajero-sport.php`, `xpander.php`, `includes/header.php`, `includes/footer.php`, `css/styles.css`, `css/inner.css`, `js/main.js`, `js/inner.js`.
 Re-run after the changes: `html-validate` (only style rules remain: tel non-breaking space 149, inline style 106, `div role=region` 12, trailing whitespace 6), rendered heading outline on 21 pages (clean), Lighthouse on home desktop (100/100), l200 desktop (100/100), `composer audit`, real SMTP send (200), validation paths (422), interaction tests. Not re-run: Lighthouse on home mobile after QA-16 and QA-11, and on every other page.
 
 ## 9. Remaining issues, limitations and production requirements
 
-Open: QA-04, 17, 18, 19, 20, 21, 22. Backend delivery (inbox placement, SPF/DKIM/DMARC) is unverified; three test emails were sent to the developer's own mailbox.
+Open: none above P3. Accepted: QA-19 (informational Chrome notice). Blocked by environment: QA-03 verification. Backend delivery (inbox placement, SPF/DKIM/DMARC) is unverified; three test emails were sent to the developer's own mailbox.
 
 **Production changes (go-live checklist):** see the chat summary that accompanies this report; it is the authoritative list (indexing removal, secret relocation and rotation, recipient and sender, server modules/HTTPS, anti-spam, SEO tags, upload hygiene).
 

@@ -1,21 +1,16 @@
 /**
  * Mitsubishi Motors Libya - site configuration.
- * Edit this file to change phone numbers, WhatsApp, enquiry destinations and social links.
- * All values below were taken from https://www.mitsubishi-motors.com.kw/en (contact page / footer / WhatsApp widget).
+ * Edit this file to change phone numbers, WhatsApp, enquiry destinations and offices.
+ * Libya office details: confirm every value with the client before go-live.
  */
 window.MMK_CONFIG = {
   phone:        { display: '+218 918 804 961', tel: '+218918804961' },                    // Libya office (header call, contact section)
   whatsapp:     { number: '218918804961', text: 'Hello Mitsubishi Motors Libya, I would like to make an enquiry.' },   // ASSUMPTION: the Libya mobile number is used for WhatsApp; confirm it is WhatsApp-enabled
   partsPhone:   { display: '+218 925 818 264', tel: '+218925818264' },                            // Parts and Accessories
-  serviceCentres: [
-    { name: 'Al Rai',    tel: '+96522055985', display: '2205 5985' },
-    { name: 'Fahaheel',  tel: '+96523923957', display: '2392 3957' },
-    { name: 'Ahmadi',    tel: '+96523980533', display: '2398 0533' },
-    { name: 'Jahra',     tel: '+96524565603', display: '2456 5603' }
-  ],
+  serviceCentres: [], // Libya service centres: add { name, tel, display } entries when confirmed (shown only where a [data-svc] element exists)
   address: ['P O Box 5166, Swani Road', 'Al Fallah Street, Tripoli, Libya'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Swani+Road+Al+Fallah+Street+Tripoli+Libya',
-  hours: [ ['Sunday – Thursday', '08:30 – 20:30'], ['Friday', '16:00 – 20:00'], ['Saturday', '08:30 – 20:30'] ],
+  hours: [], // Libya opening hours: add [day, time] pairs when confirmed (shown only where a [data-hours] element exists)
 
   /**
    * Enquiry destination.
@@ -24,13 +19,6 @@ window.MMK_CONFIG = {
    *  - If neither is set, the form falls back to a pre-filled WhatsApp message to the number above.
    */
   enquiry: { endpoint: 'send-mail.php', email: '', fleetEmail: '' },
-
-  social: {
-    facebook:  'https://www.facebook.com/Mitsubishimotorskuwait/',
-    instagram: 'https://www.instagram.com/mitsubishimotorskuwait/',
-    x:         'https://twitter.com/MitsubishiKW',
-    youtube:   'https://www.youtube.com/channel/UCmmrqYuWGnRX_Kd3g89V2Qg'
-  },
 
   /**
    * Footer offices: address and phone numbers taken from
@@ -42,5 +30,4 @@ window.MMK_CONFIG = {
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Swani+Road+Al+Fallah+Street+Tripoli+Libya' }
   ],
   brochures: { destinator: '', l200: 'assets/brochures/l200-brochure.pdf', outlander: 'assets/brochures/outlander-brochure.pdf', xpander: '', 'pajero-sport': '' }, // paste each brochure PDF URL here to enable the Download buttons
-  officialSite: 'https://www.mitsubishi-motors.com.kw'
 };

@@ -7,6 +7,7 @@ use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 
 require __DIR__ . '/php-vendor/autoload.php';
+require __DIR__ . '/includes/form-guard.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -17,27 +18,6 @@ function reply(int $code, string $message): never
     http_response_code($code);
     echo json_encode(['ok' => $code === 200, 'message' => $message]);
     exit;
-}
-
-function env(): array
-{
-    /* production: keep the file OUTSIDE the web root (../.env.mitsubishi) so no server config can ever expose it; local dev falls back to ./.env */
-    $file = null;
-    foreach ([getenv('MMK_ENV_FILE') ?: '', dirname(__DIR__) . '/.env.mitsubishi', __DIR__ . '/.env'] as $c) {
-        if ($c !== '' && is_file($c)) {
-            $file = $c;
-            break;
-        }
-    }
-    $out = [];
-    foreach ($file ? (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [] as $line) {
-        if ($line[0] === '#' || !str_contains($line, '=')) {
-            continue;
-        }
-        [$k, $v] = explode('=', $line, 2);
-        $out[trim($k)] = trim(trim($v), "\"'");
-    }
-    return $out;
 }
 
 /* one-line, header-safe text: no CR/LF or control characters, capped length */
@@ -51,14 +31,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     reply(405, 'Method not allowed.');
 }
-/* same-origin only: the browser sends Origin on a cross-site POST */
+/* same-origin only: browsers always send Origin on a fetch POST, so a missing or foreign Origin is refused */
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== ($_SERVER['SERVER_NAME'] ?? '')) {
+if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
     reply(403, 'Forbidden.');
+}
+/* the page embeds a signed, time-stamped token (main.php); a bot that never loaded a page cannot produce one */
+$e = mmk_env();
+if (!mmk_token_ok($_SERVER['HTTP_X_FORM_TOKEN'] ?? '', mmk_secret($e))) {
+    reply(403, 'Please reload the page and try again.');
 }
 $in = json_decode(file_get_contents('php://input', false, null, 0, 20000) ?: '', true);
 if (!is_array($in)) {
     reply(400, 'Invalid request.');
+}
+/* honeypot: real visitors never see this field; answer as if it worked so bots learn nothing */
+if (!empty($in['website'])) {
+    reply(200, 'Sent.');
 }
 
 $name = clean($in['name'] ?? '', 100);
@@ -86,11 +75,15 @@ foreach (array_filter($rows, 'strlen') as $label => $value) {
 }
 $body .= $message !== '' ? "\nMessage:\n" . $message . "\n" : '';
 
-$e = env();
 $to = array_filter(array_map('trim', explode(',', $e['MAIL_TO'] ?? '')), fn ($a) => filter_var($a, FILTER_VALIDATE_EMAIL));
 if (!$to || empty($e['MAIL_HOST']) || empty($e['MAIL_USERNAME']) || empty($e['MAIL_PASSWORD']) || empty($e['MAIL_FROM_ADDRESS'])) {
     error_log('send-mail: mail settings missing in .env');
     reply(500, 'Sorry, we could not send your enquiry right now.');
+}
+/* behind a proxy REMOTE_ADDR is the proxy; set it up to pass the real client address if that applies */
+if (mmk_rate_limited($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
+    header('Retry-After: 600');
+    reply(429, 'Too many enquiries from this connection. Please try again in a few minutes or call us.');
 }
 
 $mail = new PHPMailer(true);

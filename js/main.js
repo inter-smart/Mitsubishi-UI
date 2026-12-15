@@ -1,7 +1,7 @@
 /* Mitsubishi Motors Libya: interactions & animation
  * - One animation language: opacity/transform reveals (power3/power4 out), masked image reveals, controlled horizontal motion.
  * - GSAP + ScrollTrigger live inside a single gsap.context(); every DOM listener uses one AbortController.
- *   destroy() (called on pagehide) reverts the context, aborts listeners and clears timers.
+ *   destroy() (called on pagehide unless the page goes into the back/forward cache) reverts the context, aborts listeners and clears timers.
  */
 (() => {
   'use strict';
@@ -148,29 +148,41 @@
     dtTimer = setTimeout(() => { dtFill(m); dt.box.classList.remove('is-swap'); }, 240);
   }
   function initDetails() {
+    // desktop: WAI-ARIA tabs. phones: a plain accordion (buttons with aria-expanded, panel as a region), so a tabpanel is never
+    // nested inside a tablist. State lives in the .is-on class; aria-selected is only set while the tab roles are active.
+    const accMQ = matchMedia('(max-width: 1023px)'), tabsBox = dt.tabs[0].parentElement, isOn = x => x.classList.contains('is-on');
+    let accOpen = true;
+    dt.tabs.forEach(x => x.classList.toggle('is-on', x.getAttribute('aria-selected') === 'true'));
+    const roles = acc => {
+      if (acc) tabsBox.removeAttribute('role'); else tabsBox.setAttribute('role', 'tablist');
+      dt.panel.setAttribute('role', acc ? 'region' : 'tabpanel');
+      dt.tabs.forEach(x => {
+        if (acc) { x.removeAttribute('role'); x.removeAttribute('aria-selected'); x.tabIndex = 0; }
+        else { x.setAttribute('role', 'tab'); x.setAttribute('aria-selected', String(isOn(x))); x.removeAttribute('aria-expanded'); x.tabIndex = isOn(x) ? 0 : -1; }
+      });
+    };
     const select = t => {
       dtTab = t.dataset.dt;
-      dt.tabs.forEach(x => { const sel = x === t; x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1; });
+      dt.tabs.forEach(x => { const sel = x === t; x.classList.toggle('is-on', sel); if (!accMQ.matches) { x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1; } });
       dt.panel.setAttribute('aria-labelledby', t.id);
       dtShow(M[state.idx]);
     };
     // phones: the four tabs become an accordion; the panel sits right under the open tab, tap again to collapse
-    const accMQ = matchMedia('(max-width: 1023px)'), tabsBox = dt.tabs[0].parentElement;
-    let accOpen = true;
     const place = () => {
-      const acc = accMQ.matches; dt.box.classList.toggle('is-acc', acc);
-      dt.tabs.forEach(x => x.setAttribute('aria-expanded', String(acc && accOpen && x.getAttribute('aria-selected') === 'true')));
+      const acc = accMQ.matches; dt.box.classList.toggle('is-acc', acc); roles(acc);
+      if (acc) dt.tabs.forEach(x => x.setAttribute('aria-expanded', String(accOpen && isOn(x))));
       if (!acc) { tabsBox.after(dt.panel); dt.panel.classList.remove('is-closed'); return; }
-      const cur = dt.tabs.find(x => x.getAttribute('aria-selected') === 'true') || dt.tabs[0];
+      const cur = dt.tabs.find(isOn) || dt.tabs[0];
       if (cur.nextElementSibling !== dt.panel) cur.after(dt.panel);
       dt.panel.classList.toggle('is-closed', !accOpen);
     };
     dt.tabs.forEach(t => on(t, 'click', () => {
-      if (accMQ.matches && t.getAttribute('aria-selected') === 'true') { accOpen = !accOpen; place(); return; }
+      if (accMQ.matches && isOn(t)) { accOpen = !accOpen; place(); return; }
       accOpen = true; select(t); place();
     }));
     on(accMQ, 'change', place); place();
-    on(dt.tabs[0].parentElement, 'keydown', e => {
+    on(tabsBox, 'keydown', e => {
+      if (accMQ.matches) return; // arrow-key tab navigation only applies to the desktop tab set
       const i = dt.tabs.indexOf(document.activeElement); if (i < 0) return;
       const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'Home' ? -i : e.key === 'End' ? dt.tabs.length - 1 - i : 0; if (!k) return;
       e.preventDefault(); const t = dt.tabs[(i + k + dt.tabs.length) % dt.tabs.length]; t.focus(); accOpen = true; select(t); place();
@@ -484,7 +496,7 @@
       try {
         if (C.enquiry.endpoint) {
           const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(C.enquiry.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
+          const res = await fetch(C.enquiry.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal });
           clearTimeout(t); if (!res.ok) throw new Error('HTTP ' + res.status);
           setStatus('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
         } else {
@@ -725,7 +737,10 @@
     if (hasGSAP) { ScrollTrigger.getAll().forEach(t => t.kill()); gsap.globalTimeline.clear(); } // also removes the transition tweens created outside the context
     ac.abort(); carCache.clear(); cleanups.forEach(f => f());
   }
-  window.addEventListener('pagehide', destroy, { once: true });
+  /* pagehide also fires when the page is parked in the back/forward cache. Tearing down then leaves the restored page without its
+     animations (reveal elements stuck hidden), so only a page that is really being discarded is destroyed; a restored one refreshes its triggers. */
+  window.addEventListener('pagehide', e => { if (!e.persisted) destroy(); });
+  window.addEventListener('pageshow', e => { if (e.persisted && hasGSAP && !destroyed) ScrollTrigger.refresh(); });
   window.MMK_destroy = destroy;
   boot();
 })();

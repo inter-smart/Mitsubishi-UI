@@ -14,7 +14,7 @@ include "main.php"; ?>
     <h1 class="xh1" id="xh-t" data-a>Xpander</h1>
     <p class="xp" data-a>A spacious family MPV with room for everyone.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v8h6a2 2 0 0 1 2 2v3H8"/><path d="M8 17v3M16 17v3"/></svg><span>Seven seats</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M12 8v9M9.5 10.5 12 8l2.5 2.5"/></svg><span>Tall roofline</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg><span>Wide cabin</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Xpander">Enquire now</a><a class="btn" href="contact.php?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure">Download brochure</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Xpander">Enquire now</a></div>
   </div>
 </section>
 
@@ -48,7 +48,7 @@ include "main.php"; ?>
     <div class="trim" data-tabs>
       <div class="trim__tabs" role="tablist" aria-label="Xpander variants"><button type="button" role="tab" id="tt-xpander" aria-controls="tp-xpander" aria-selected="true">Xpander</button></div>
       <div class="trim__panel xv" role="tabpanel" id="tp-xpander" aria-labelledby="tt-xpander">
-        <div class="xv__top"><div class="xv__txt"><h3>Xpander</h3><p>1.5L &middot; Automatic &middot; 2WD</p><a class="btn btn--solid" href="compare.php?m=xpander&v=xpander">Compare this variant</a><button type="button" class="xv__more" data-xv-more aria-expanded="false"><span>Show more</span></button></div>
+        <div class="xv__top"><div class="xv__txt"><h3>Xpander</h3><p>1.5L &middot; Automatic &middot; 2WD</p><button type="button" class="xv__more" data-xv-more aria-expanded="false"><span>Show more</span></button></div>
         <div class="trim__img xv__img"><span class="tcar" data-tcar><img src="assets/cars/xpander.png" alt="Xpander Xpander" width="679" height="238" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:17.8%;top:62.3214%;width:10.5%;background-image:url(assets/cars/xpander.png);background-size:952.381% auto;background-position:19.8883% 88.9762%"></i><i class="wheel" aria-hidden="true" style="left:71.7%;top:60.8214%;width:10.5%;background-image:url(assets/cars/xpander.png);background-size:952.381% auto;background-position:80.1117% 86.8346%"></i></span></div></div>
         <div class="xv__specs"><div class="xv__grid"><section class="xv__g"><h4>Specification</h4><dl><div><dt>Engine</dt><dd>4-cylinder, 1.5L</dd></div><div><dt>Power</dt><dd>103 HP at 6,000 rpm</dd></div><div><dt>Torque</dt><dd>141 Nm at 4,000 rpm</dd></div><div><dt>Transmission</dt><dd>4-speed automatic</dd></div><div><dt>Drive</dt><dd>2WD</dd></div><div><dt>Fuel consumption</dt><dd>15.7 km/L</dd></div><div><dt>Fuel tank</dt><dd>45 L</dd></div><div><dt>Seats</dt><dd>7</dd></div></dl></section><section class="xv__g xv__g--l"><h4>Safety</h4><ul><li>Seat-mounted side airbags for the driver and front passenger + side curtain airbags</li><li>Electronic Brake-force Distribution (EBD) and Brake Assist (BA)</li><li>Active Stability Control (ASC)</li><li>Anti-lock braking system (ABS)</li><li>Emergency Stop Signal (ESS)</li><li>Hill Start Assist (HSA)</li><li>Active Yaw Control (AYC)</li><li>Engine immobilizer + anti-theft alarm system</li><li>Tire Pressure Monitoring System (TPMS)</li><li>2 lower anchors and a top tether for ISOFIX child seats (second row)</li><li>Child safety locks (rear doors)</li></ul></section><section class="xv__g xv__g--l"><h4>Utility</h4><ul><li>Cruise control</li><li>Rearview camera</li></ul></section><section class="xv__g xv__g--l"><h4>Interior</h4><ul><li>Fabric seats (Hi-grade, Beige)</li><li>Second-row seats with slide, recline, and 60:40 split-folding</li><li>Armrest and cup holder for the second-row seat</li><li>Third-row seats with recline and 50:50 split-folding</li><li>Power windows with one-touch open and close for the driver</li><li>Push-button start</li><li>Telescopic steering wheel with controls for audio, phone, and voice commands</li><li>7-inch SDA smart display</li><li>Manual air conditioning with rear-row air vents</li><li>Front USB port for audio</li><li>Front and rear 12V power outlets</li><li>4-speaker audio system</li><li>Cup holder</li><li>Ashtray</li></ul></section><section class="xv__g xv__g--l"><h4>Exterior</h4><ul><li>Alloy wheels 17'' (two tone), tire size 205/55R17</li><li>LED headlights + daytime running lights (DRL)</li><li>Front and rear fog lights</li><li>Power (electric folding) door mirrors + side turn signals</li><li>Keyless Operation System (KOS)</li><li>Rear spoiler</li><li>LED high-mount stop light</li></ul></section></div></div></div>
     </div>
@@ -58,15 +58,13 @@ include "main.php"; ?>
 
 <section class="xl" aria-label="Legal"><div class="wrap"><p class="note note--dark">Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details.</p></div></section>
 
-<section class="xka" id="brochure" aria-labelledby="xka-t">
+<section class="xka" id="next-step" aria-labelledby="xka-t">
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
       <li data-a><a href="contact.php?vehicle=Xpander"><b>Enquire now</b><span>Ask our team about the Xpander.</span></a></li>
-      <li data-a><a href="contact.php?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure"><b>Download brochure</b><span>Request the Xpander brochure.</span></a></li>
       <li data-a><a href="compare.php?m=xpander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
       <li data-a><a href="contact.php"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>
-    <p class="note note--dark" data-brochure-note>The downloadable brochure is being prepared. Request it from our team in the meantime.</p>
   </div>
 </section>
 

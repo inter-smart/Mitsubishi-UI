@@ -33,3 +33,9 @@ RedirectMatch 404 ^/(.*/)?php-vendor/
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 year"
 </IfModule>
+
+# --- Keep project/dev files out of the web: only the site itself is served ---
+<FilesMatch "^(package(-lock)?\.json|README\.md|FRONTEND-QA-REPORT\.md|\.gitignore|\.gitattributes)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(.*/)?(scripts|qa|includes|node_modules|\.git|\.playwright-mcp)(/|$)

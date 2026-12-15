@@ -14,7 +14,7 @@ include "main.php"; ?>
     <h1 class="xh1" id="xh-t" data-a>Outlander</h1>
     <p class="xp" data-a>An agile compact SUV for the city and the weekend.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-4h9l4 4h3v3"/><path d="M8 9v4h10"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><span>Compact SUV profile</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v5.8M12 14.2V20M4 12h5.8M14.2 12H20"/></svg><span>Alloy wheels</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h9M2 8h7M2 16h7"/><path d="M13 7l7 5-7 5"/></svg><span>Sporty stance</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Outlander">Enquire now</a><a class="btn" href="contact.php?vehicle=Outlander" data-brochure="outlander" data-label="Download brochure">Download brochure</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Outlander">Enquire now</a></div>
   </div>
 </section>
 
@@ -65,15 +65,13 @@ include "main.php"; ?>
 
 <section class="xl" aria-label="Legal"><div class="wrap"><p class="note note--dark">Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details.</p></div></section>
 
-<section class="xka" id="brochure" aria-labelledby="xka-t">
+<section class="xka" id="next-step" aria-labelledby="xka-t">
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
       <li data-a><a href="contact.php?vehicle=Outlander"><b>Enquire now</b><span>Ask our team about the Outlander.</span></a></li>
-      <li data-a><a href="contact.php?vehicle=Outlander" data-brochure="outlander" data-label="Download brochure"><b>Download brochure</b><span>Request the Outlander brochure.</span></a></li>
       <li data-a><a href="compare.php?m=outlander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
       <li data-a><a href="contact.php"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>
-    <p class="note note--dark" data-brochure-note>The downloadable brochure is being prepared. Request it from our team in the meantime.</p>
   </div>
 </section>
 

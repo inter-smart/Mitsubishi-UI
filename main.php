@@ -10,6 +10,16 @@ $bodyClass = $bodyClass ?? '';
 $preload = $preload ?? '';
 $pageScripts = $pageScripts ?? [];
 
+require_once __DIR__ . '/includes/form-guard.php';
+$env = mmk_env();
+/* SITE_URL (in .env, e.g. https://www.example.com) switches on canonical and Open Graph tags; left empty while the domain is undecided */
+$siteUrl = rtrim($env['SITE_URL'] ?? '', '/');
+$canonical = '';
+if ($siteUrl !== '') {
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $canonical = $siteUrl . ($home ? '/' : '/' . basename($path)) . (basename($path) === 'article.php' ? '?' . http_build_query(array_intersect_key($_GET, ['id' => 1, 'k' => 1])) : '');
+}
+
 /* local css/js get the file's modified time as a version so browsers never keep a stale copy */
 function asset(string $path): string
 {
@@ -25,6 +35,15 @@ function asset(string $path): string
   <title><?= htmlspecialchars($title, ENT_COMPAT | ENT_SUBSTITUTE) ?></title>
   <meta name="description" content="<?= htmlspecialchars($desc, ENT_COMPAT | ENT_SUBSTITUTE) ?>">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="mmk-form-token" content="<?= htmlspecialchars(mmk_token(mmk_secret($env)), ENT_COMPAT) ?>">
+<?php if ($canonical !== '') : ?>
+  <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_COMPAT) ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mitsubishi Motors Libya">
+  <meta property="og:title" content="<?= htmlspecialchars($title, ENT_COMPAT | ENT_SUBSTITUTE) ?>">
+  <meta property="og:description" content="<?= htmlspecialchars($desc, ENT_COMPAT | ENT_SUBSTITUTE) ?>">
+  <meta property="og:url" content="<?= htmlspecialchars($canonical, ENT_COMPAT) ?>">
+<?php endif; ?>
   <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <?php if ($home) : ?>
