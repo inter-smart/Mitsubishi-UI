@@ -22,6 +22,12 @@ Upload the **contents** of `live/` to the domain's web root. Nothing else from t
 - [ ] **Content sign-off** (`assets/js/config.js` and the pages): the WhatsApp number is still an assumption in the code comment, phone numbers, office addresses, social links, brochure PDFs (only L200 and Outlander exist), values shown as "On request", and the four legal pages (client/legal review). The Google Map on the contact page sets third-party cookies, so the Privacy Policy should say so.
 
 ### 2. Hosting requirements
+- [ ] **Clean URLs (no `.php`).** Apache does this through `.htaccess`. **On Nginx add this to the `server` block** (301 from the old `.php` URL, then serve the extensionless one; `send-mail.php` and `404.php` stay as they are):
+  ```nginx
+  location ~ ^/(?!index\.php$|send-mail\.php$|404\.php$)(.+)\.php$ { if ($request_method = GET) { return 301 /$1$is_args$args; } include fastcgi_params; fastcgi_pass <php-fpm>; fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; }
+  location / { try_files $uri $uri/ $uri.php$is_args$args; }
+  ```
+  (Keep your existing `fastcgi_pass` line/socket; this only adds the redirect and the `try_files` fallback.) After deploying, re-submit `sitemap.xml` in Search Console: it now lists the extensionless URLs.
 - [ ] Apache with `AllowOverride All` and modules `mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_expires`. **On Nginx the `.htaccess` is ignored**: you must add the equivalents (deny `/.env*`, `composer.*`, `/php-vendor`, `/includes`; `error_page 404 /404.php`; the security headers; gzip; long cache for css/js/images/fonts/video).
 - [ ] PHP 8.0 or newer with `openssl`, `mbstring`, `json`. Outbound port **587** must be open (SMTP to Brevo). PHP must be able to write to the system temp folder (the form rate limiter uses it).
 - [ ] Upload `live/` contents. Typical permissions: folders 755, files 644.

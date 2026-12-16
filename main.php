@@ -23,7 +23,8 @@ $siteUrl = rtrim($env['SITE_URL'] ?? '', '/');
 $canonical = '';
 if ($siteUrl !== '') {
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-    $canonical = $siteUrl . ($home ? '/' : '/' . basename($path)) . (basename($path) === 'article.php' ? '?' . http_build_query(array_intersect_key($_GET, ['id' => 1, 'k' => 1])) : '');
+    $page = basename($path, '.php'); // clean URLs: /about, but the old /about.php still resolves
+    $canonical = $siteUrl . ($home ? '/' : '/' . $page) . ($page === 'article' ? '?' . http_build_query(array_intersect_key($_GET, ['id' => 1, 'k' => 1])) : '');
 }
 
 /* local css/js get the file's modified time as a version so browsers never keep a stale copy */

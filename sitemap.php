@@ -14,7 +14,7 @@ $pages = ['index', 'about', 'vehicles', 'destinator', 'l200', 'outlander', 'xpan
 header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($pages as $p) {
-    $loc = $base . ($p === 'index' ? '/' : '/' . $p . '.php');
+    $loc = $base . ($p === 'index' ? '/' : '/' . $p);
     echo '  <url><loc>' . htmlspecialchars($loc, ENT_XML1) . '</loc><lastmod>' . date('Y-m-d', (int) filemtime(__DIR__ . '/' . $p . '.php')) . "</lastmod></url>\n";
 }
 echo '</urlset>' . "\n";

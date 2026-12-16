@@ -16,7 +16,7 @@
   };
   const vehicleFrom = a => {
     try { const v = new URL(a.getAttribute('href') || '', location.href).searchParams.get('vehicle'); if (v) return v; } catch (e) { /* ignore */ }
-    const m = location.pathname.match(/\/(destinator|l200|outlander|xpander|pajero-sport)\.php$/i);
+    const m = location.pathname.match(/\/(destinator|l200|outlander|xpander|pajero-sport)(?:\.php)?$/i);
     return m ? (VEHICLES.find(x => x.toLowerCase().replace(/\s+/g, '-') === m[1].toLowerCase()) || '') : '';
   };
 

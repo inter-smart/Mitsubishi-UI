@@ -47,7 +47,7 @@ fs.rmSync(path.join(live, 'sitemap.php')); // the dev version needs SITE_URL fro
 wr('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 const pages = rd('sitemap.php').match(/\$pages = \[([^\]]+)\]/)[1].match(/'([^']+)'/g).map(x => x.slice(1, -1));
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + pages.map(p =>
-  '  <url><loc>' + SITE + (p === 'index' ? '/' : '/' + p + '.php') + '</loc><lastmod>' + fs.statSync(path.join(root, p + '.php')).mtime.toISOString().slice(0, 10) + '</lastmod></url>\n').join('') + '</urlset>\n');
+  '  <url><loc>' + SITE + (p === 'index' ? '/' : '/' + p) + '</loc><lastmod>' + fs.statSync(path.join(root, p + '.php')).mtime.toISOString().slice(0, 10) + '</lastmod></url>\n').join('') + '</urlset>\n');
 // 4. .htaccess: the development file minus the noindex block, plus routing and HTTPS
 let ht = rd('.htaccess');
 const block = ht.match(/# --- Indexing:[\s\S]*?<\/IfModule>\n\n/);

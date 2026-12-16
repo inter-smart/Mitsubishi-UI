@@ -14,7 +14,7 @@ include "main.php"; ?>
   <div class="wrap biz__grid">
     <div><p class="eyebrow" data-a>Our business</p><h2 class="h2" data-split id="bz-t">A leading automobile distributor in Libya</h2></div>
     <div><p class="lede" data-a>Middle East Group, Libya&rsquo;s leading automobile distributor, has been associated with Mitsubishi Motors Corporation for more than 25 years.</p>
-      <div data-a><a class="btn btn--solid" href="vehicles.php">Explore vehicles <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+      <div data-a><a class="btn btn--solid" href="vehicles">Explore vehicles <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
   </div>
   <ul class="stats wrap">
     <li data-a><b data-count="25">25</b><span>Years creating innovative vehicles</span></li>
@@ -72,7 +72,7 @@ include "main.php"; ?>
   <div class="wrap dealer__in"><p class="eyebrow" data-a>Authorized distributor</p><h2 class="big dealer__t" data-split id="dl-t">Leading Mitsubishi <span class="accent">dealer</span> in Libya</h2>
     <p class="lede" data-a>Middle East Group is the authorized distributor of Mitsubishi Motors in Libya, delivering trusted vehicles and exceptional customer service.</p>
     <p data-a>We have proudly served customers with a commitment to quality, genuine Mitsubishi vehicles, expert after-sales support, and modern showroom and service facilities.</p>
-    <div class="dealer__cta" data-a><a class="btn btn--solid" href="vehicles.php">Explore vehicles <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <a class="btn btn--line" href="contact.php">Contact us <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+    <div class="dealer__cta" data-a><a class="btn btn--solid" href="vehicles">Explore vehicles <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <a class="btn btn--line" href="contact">Contact us <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 
 <section class="fac sec sec--paper" aria-labelledby="fc-t">
@@ -82,14 +82,14 @@ include "main.php"; ?>
 
 <section class="faq sec sec--paper" aria-labelledby="fq-t">
   <div class="wrap faq__grid">
-    <div><p class="eyebrow" data-a>Genuine parts</p><h2 class="h2" data-split id="fq-t">Frequently asked <span class="accent">questions</span></h2><p class="lede" data-a>Quick answers about Mitsubishi Genuine Parts. Need more help? Our parts team is ready.</p><div data-a><a class="btn btn--ghost" href="parts.php">Spare parts <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+    <div><p class="eyebrow" data-a>Genuine parts</p><h2 class="h2" data-split id="fq-t">Frequently asked <span class="accent">questions</span></h2><p class="lede" data-a>Quick answers about Mitsubishi Genuine Parts. Need more help? Our parts team is ready.</p><div data-a><a class="btn btn--ghost" href="parts">Spare parts <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
     <div class="faq__list"><details data-a><summary>Why should I choose Mitsubishi Genuine Parts over aftermarket parts?</summary><p>Mitsubishi Genuine Parts are designed to meet factory specifications, ensuring optimal performance, reliability, and long-term durability for your vehicle.</p></details><details data-a><summary>How can I identify the correct genuine part for my Mitsubishi?</summary><p>Simply provide your vehicle&rsquo;s VIN or model details, and our parts specialists will help you find the exact part you need.</p></details><details data-a><summary>Are Mitsubishi Genuine Parts covered by a warranty?</summary><p>Yes. Genuine Mitsubishi Parts are backed by the manufacturer&rsquo;s warranty, giving you added confidence and peace of mind.</p></details><details data-a><summary>Can I order Mitsubishi Genuine Parts if they are not currently in stock?</summary><p>Yes. If a required part is unavailable, our team can arrange a special order and notify you as soon as it arrives.</p></details></div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-t">
   <div class="cta__bg" data-parallax><img src="assets/img/web/facility5.jpeg" alt="" width="1296" height="864" loading="lazy" decoding="async"></div><div class="cta__shade"></div>
-  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Let’s talk cars</h2><p class="lede" data-a>Visit our team in Tripoli or get in touch online.</p><div data-a><a class="btn btn--solid" href="contact.php">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Let’s talk cars</h2><p class="lede" data-a>Visit our team in Tripoli or get in touch online.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
 <?php include "./includes/footer.php"; ?>

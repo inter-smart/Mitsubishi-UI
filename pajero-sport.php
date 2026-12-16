@@ -11,12 +11,12 @@ include "main.php"; ?>
 <section class="xh xh--c" style="--ac:#3a7bd5" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/pajero-banner.webp" srcset="assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w" sizes="100vw" alt="" width="2000" height="1422" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
-    <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Pajero Sport</b></nav>
+    <nav class="crumb" aria-label="Breadcrumb" data-a><a href="./">Home</a><span>/</span><a href="vehicles">Cars</a><span>/</span><b>Pajero Sport</b></nav>
     <p class="xk" data-a>SUV &middot; Mitsubishi Motors Libya</p>
     <h1 class="xh1" id="xh-t" data-a>Pajero Sport</h1>
     <p class="xp" data-a>A refined, powerful mid-size SUV built for the journey.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-4h9l4 4h3v3"/><path d="M8 9v4h10"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><span>Mid-size SUV</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l5-4M12 12l-1 6M12 12l-6-3"/><circle cx="12" cy="12" r="1"/></svg><span>2.4L turbo diesel</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="6" height="14" rx="2"/><rect x="4" y="5" width="3" height="4"/><rect x="17" y="5" width="3" height="4"/><rect x="4" y="15" width="3" height="4"/><rect x="17" y="15" width="3" height="4"/></svg><span>Super-Select 4WD-II</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Pajero%20Sport">Enquire now</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Pajero%20Sport">Enquire now</a></div>
   </div>
 </section>
 
@@ -63,13 +63,13 @@ include "main.php"; ?>
 <section class="xka" id="next-step" aria-labelledby="xka-t">
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
-      <li data-a><a href="contact.php?vehicle=Pajero%20Sport"><b>Enquire now</b><span>Ask our team about the Pajero Sport.</span></a></li>
-      <li data-a><a href="compare.php?m=pajero-sport"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
-      <li data-a><a href="contact.php"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
+      <li data-a><a href="contact?vehicle=Pajero%20Sport"><b>Enquire now</b><span>Ask our team about the Pajero Sport.</span></a></li>
+      <li data-a><a href="compare?m=pajero-sport"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
+      <li data-a><a href="contact"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>
   </div>
 </section>
 
-<a class="nextm" href="destinator.php" data-a><span>Next vehicle</span><b>Destinator</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/destinator-m-line.webp" alt="" width="600" height="266" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:13.994%;top:60.873%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:15.9044% 83.4494%"></i><i class="wheel" aria-hidden="true" style="left:72.194%;top:59.473%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:82.0498% 81.5302%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:4.7%;top:47%;width:3.5%;height:14.1%"><i style="clip-path:polygon(0% 4.5%,66.1% 3.6%,98.4% 0%,100% 70.5%,96% 100%,58.1% 95.5%,25.8% 90.9%,9.7% 79.5%,0% 61.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:2857.1429% auto;background-position:4.8705% 54.7148%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.6%;top:33.6%;width:5.2%;height:15.6%"><i style="clip-path:polygon(0% 3.3%,57.4% 0%,82% 7.4%,96.7% 21.8%,100% 34.2%,95.6% 52.7%,91.3% 69.1%,84.7% 85.6%,71% 97.1%,51.9% 100%,47.5% 52.7%,45.4% 32.1%,32.8% 17.7%,8.2% 7.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:1923.0769% auto;background-position:94.5148% 39.8104%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+<a class="nextm" href="destinator" data-a><span>Next vehicle</span><b>Destinator</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/destinator-m-line.webp" alt="" width="600" height="266" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:13.994%;top:60.873%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:15.9044% 83.4494%"></i><i class="wheel" aria-hidden="true" style="left:72.194%;top:59.473%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:82.0498% 81.5302%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:4.7%;top:47%;width:3.5%;height:14.1%"><i style="clip-path:polygon(0% 4.5%,66.1% 3.6%,98.4% 0%,100% 70.5%,96% 100%,58.1% 95.5%,25.8% 90.9%,9.7% 79.5%,0% 61.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:2857.1429% auto;background-position:4.8705% 54.7148%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.6%;top:33.6%;width:5.2%;height:15.6%"><i style="clip-path:polygon(0% 3.3%,57.4% 0%,82% 7.4%,96.7% 21.8%,100% 34.2%,95.6% 52.7%,91.3% 69.1%,84.7% 85.6%,71% 97.1%,51.9% 100%,47.5% 52.7%,45.4% 32.1%,32.8% 17.7%,8.2% 7.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:1923.0769% auto;background-position:94.5148% 39.8104%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
 <?php include "./includes/footer.php"; ?>

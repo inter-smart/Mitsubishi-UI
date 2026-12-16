@@ -11,12 +11,12 @@ include "main.php"; ?>
 <section class="xh xh--c" style="--ac:#ff4545" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
   <div class="xh__in">
-    <nav class="crumb" aria-label="Breadcrumb" data-a><a href="index.php">Home</a><span>/</span><a href="vehicles.php">Cars</a><span>/</span><b>Xpander</b></nav>
+    <nav class="crumb" aria-label="Breadcrumb" data-a><a href="./">Home</a><span>/</span><a href="vehicles">Cars</a><span>/</span><b>Xpander</b></nav>
     <p class="xk" data-a>Family MPV &middot; Mitsubishi Motors Libya</p>
     <h1 class="xh1" id="xh-t" data-a>Xpander</h1>
     <p class="xp" data-a>A spacious family MPV with room for everyone.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v8h6a2 2 0 0 1 2 2v3H8"/><path d="M8 17v3M16 17v3"/></svg><span>Seven seats</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M12 8v9M9.5 10.5 12 8l2.5 2.5"/></svg><span>Tall roofline</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg><span>Wide cabin</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact.php?vehicle=Xpander">Enquire now</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Xpander">Enquire now</a></div>
   </div>
 </section>
 
@@ -63,13 +63,13 @@ include "main.php"; ?>
 <section class="xka" id="next-step" aria-labelledby="xka-t">
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
-      <li data-a><a href="contact.php?vehicle=Xpander"><b>Enquire now</b><span>Ask our team about the Xpander.</span></a></li>
-      <li data-a><a href="compare.php?m=xpander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
-      <li data-a><a href="contact.php"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
+      <li data-a><a href="contact?vehicle=Xpander"><b>Enquire now</b><span>Ask our team about the Xpander.</span></a></li>
+      <li data-a><a href="compare?m=xpander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
+      <li data-a><a href="contact"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>
   </div>
 </section>
 
-<a class="nextm" href="pajero-sport.php" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+<a class="nextm" href="pajero-sport" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
 <?php include "./includes/footer.php"; ?>

@@ -26,7 +26,7 @@ include "main.php"; ?>
 
 <section class="cta" aria-labelledby="cta-t">
   <div class="cta__bg" data-parallax><img src="assets/img/drive.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async"></div><div class="cta__shade"></div>
-  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Found your variant?</h2><p class="lede" data-a>Tell us which one you prefer and we will take it from there.</p><div data-a><a class="btn btn--solid" href="contact.php">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Found your variant?</h2><p class="lede" data-a>Tell us which one you prefer and we will take it from there.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 <?php
 /* variant images carry their real pixel size so the compare cards reserve the right shape before the picture loads */

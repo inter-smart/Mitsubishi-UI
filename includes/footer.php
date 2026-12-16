@@ -14,27 +14,27 @@
         <div class="footer__col">
           <h3>Explore</h3>
           <ul>
-            <li><a href="vehicles.php">Cars</a></li>
-            <li><a href="parts.php">Parts</a></li>
-            <li><a href="fleet.php">Fleet</a></li>
-            <li><a href="media.php">Media</a></li>
+            <li><a href="vehicles">Cars</a></li>
+            <li><a href="parts">Parts</a></li>
+            <li><a href="fleet">Fleet</a></li>
+            <li><a href="media">Media</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h3>Company</h3>
           <ul>
-            <li><a href="about.php">About Us</a></li>
-            <li><a href="compare.php">Compare</a></li>
-            <li><a href="contact.php">Contact Us</a></li>
+            <li><a href="about">About Us</a></li>
+            <li><a href="compare">Compare</a></li>
+            <li><a href="contact">Contact Us</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h3>Legal information</h3>
           <ul>
-            <li><a href="privacy-policy.php">Privacy Policy</a></li>
-            <li><a href="terms-and-conditions.php">Terms and Conditions</a></li>
-            <li><a href="data-protection.php">Data Protection</a></li>
-            <li><a href="legal-disclaimer.php">Legal Disclaimer</a></li>
+            <li><a href="privacy-policy">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions">Terms and Conditions</a></li>
+            <li><a href="data-protection">Data Protection</a></li>
+            <li><a href="legal-disclaimer">Legal Disclaimer</a></li>
           </ul>
         </div>
       </nav>
@@ -52,7 +52,7 @@
   <a href="#contact" class="dock__enq" data-enquiry><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
 <?php else : ?>
   <a href="tel:+218918804961" class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
-  <a href="contact.php" class="dock__enq"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
+  <a href="contact" class="dock__enq"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
 <?php endif; ?>
 </nav>
 <?php if (!$home) : ?>

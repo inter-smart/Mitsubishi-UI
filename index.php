@@ -20,7 +20,7 @@ include "main.php"; ?>
         <div class="hero__row" data-hero>
           <p class="hero__lead">Explore the full Mitsubishi range in Libya, from compact city cars to rugged pickups.</p>
           <div class="hero__cta">
-            <a class="btn btn--solid" href="vehicles.php">Explore the range <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--solid" href="vehicles">Explore the range <svg class="ic"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn--line" href="#contact">Make an enquiry</a>
           </div>
         </div>
@@ -153,7 +153,7 @@ include "main.php"; ?>
         <div class="fleet__introrow">
           <p class="lede" data-rv>Every business has unique transportation needs. From one vehicle to a complete fleet, our dedicated<br class="br-lg">team helps you find the right vehicles to support your daily operations and long-term growth.</p>
           <div class="fleet__cta" data-rv>
-            <a class="btn btn--solid" href="fleet.php">Explore fleet solutions <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--solid" href="fleet">Explore fleet solutions <svg class="ic"><use href="#i-arrow-right"/></svg></a>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@ include "main.php"; ?>
         <div class="media__lead">
           <p class="eyebrow" data-rv>Media, news &amp; offers</p>
           <h2 class="h2" id="media-title" data-rv>What&rsquo;s new at Mitsubishi.</h2>
-          <div class="media__cta" data-rv><a class="btn btn--solid" href="media.php">Discover more <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <div class="media__cta" data-rv><a class="btn btn--solid" href="media">Discover more <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
           <figure class="media__preview mask" id="mediaPreview" aria-hidden="true">
             <img src="assets/img/web/sportero-blog.jpg" alt="" width="1200" height="990" loading="lazy">
             <img src="assets/img/web/p_190725_m_1206_img_01.png" alt="" width="1200" height="800" loading="lazy">
@@ -173,9 +173,9 @@ include "main.php"; ?>
           </figure>
         </div>
         <ul class="media__list" id="mediaList">
-          <li data-rv><a href="article.php?id=l200-sportero&amp;k=news" data-preview="0"><span class="tag">News</span><h3>Now Available: The New Mitsubishi L200 Sportero</h3><p>The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li data-rv><a href="article.php?id=aria-week&amp;k=news" data-preview="1"><span class="tag">Event</span><h3>Hot Off The Press! ARIA Week 2019 presented by Mitsubishi</h3><p>The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li data-rv><a href="article.php?id=pajero-sport&amp;k=news" data-preview="2"><span class="tag">News</span><h3>Mitsubishi Motors Globally Debuts New Pajero Sport</h3><p>Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article?id=l200-sportero&amp;k=news" data-preview="0"><span class="tag">News</span><h3>Now Available: The New Mitsubishi L200 Sportero</h3><p>The new Sportero comes with several significant enhancements and is created on a whole new platform and chassis.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article?id=aria-week&amp;k=news" data-preview="1"><span class="tag">Event</span><h3>Hot Off The Press! ARIA Week 2019 presented by Mitsubishi</h3><p>The 2019 ARIA Week in Australia, the seventh edition, was presented by Mitsubishi ASX and ran from 14 November 2019 in the lead-up to the ARIA Awards.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li data-rv><a href="article?id=pajero-sport&amp;k=news" data-preview="2"><span class="tag">News</span><h3>Mitsubishi Motors Globally Debuts New Pajero Sport</h3><p>Tokyo, July 25, 2019. Mitsubishi Motors Corporation today globally debuted the New Pajero Sport, mid-size SUV, in Thailand, and began its sales there.</p><svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
       </div>
     </section>
@@ -221,7 +221,7 @@ include "main.php"; ?>
           </div>
           <div class="field field--check field--wide">
             <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
-            <label for="f-consent">I agree to the use of my personal data for this enquiry and have read the <a href="privacy-policy.php" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+            <label for="f-consent">I agree to the use of my personal data for this enquiry and have read the <a href="privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</label>
             <span class="err" id="e-consent" role="alert"></span>
           </div>
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
