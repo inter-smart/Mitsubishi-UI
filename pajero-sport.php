@@ -16,7 +16,7 @@ include "main.php"; ?>
     <h1 class="xh1" id="xh-t" data-a>Pajero Sport</h1>
     <p class="xp" data-a>A refined, powerful mid-size SUV built for the journey.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-4h9l4 4h3v3"/><path d="M8 9v4h10"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><span>Mid-size SUV</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l5-4M12 12l-1 6M12 12l-6-3"/><circle cx="12" cy="12" r="1"/></svg><span>2.4L turbo diesel</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="6" height="14" rx="2"/><rect x="4" y="5" width="3" height="4"/><rect x="17" y="5" width="3" height="4"/><rect x="4" y="15" width="3" height="4"/><rect x="17" y="15" width="3" height="4"/></svg><span>Super-Select 4WD-II</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Pajero%20Sport">Enquire now</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Pajero%20Sport">Enquire now</a><!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn" href="contact?vehicle=Pajero%20Sport" data-brochure="pajero-sport" data-label="Download brochure">Download brochure</a> --></div>
   </div>
 </section>
 
@@ -64,6 +64,7 @@ include "main.php"; ?>
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
       <li data-a><a href="contact?vehicle=Pajero%20Sport"><b>Enquire now</b><span>Ask our team about the Pajero Sport.</span></a></li>
+      <!-- TODO backend: Download brochure button, enable once brochure upload is available: <li data-a><a href="contact?vehicle=Pajero%20Sport" data-brochure="pajero-sport" data-label="Download brochure"><b>Download brochure</b><span>Request the Pajero Sport brochure.</span></a></li> -->
       <li data-a><a href="compare?m=pajero-sport"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
       <li data-a><a href="contact"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>

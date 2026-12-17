@@ -16,7 +16,7 @@ include "main.php"; ?>
     <h1 class="xh1" id="xh-t" data-a>L200</h1>
     <p class="xp" data-a>A rugged pickup built for work and adventure.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16v-4l3-1V8h6l3 3h5l3 2v3"/><path d="M11 11V8"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Double cab</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v5.8M12 14.2V20M4 12h5.8M14.2 12H20"/></svg><span>Alloy wheels</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l9 2v6l-9 2z"/><path d="M17 9h4M17 13h4M17 17h3"/></svg><span>LED tail lamps</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=L200">Enquire now</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=L200">Enquire now</a><!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn" href="contact?vehicle=L200" data-brochure="l200" data-label="Download brochure">Download brochure</a> --></div>
   </div>
 </section>
 
@@ -82,6 +82,7 @@ include "main.php"; ?>
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
       <li data-a><a href="contact?vehicle=L200"><b>Enquire now</b><span>Ask our team about the L200.</span></a></li>
+      <!-- TODO backend: Download brochure button, enable once brochure upload is available: <li data-a><a href="contact?vehicle=L200" data-brochure="l200" data-label="Download brochure"><b>Download brochure</b><span>Request the L200 brochure.</span></a></li> -->
       <li data-a><a href="compare?m=l200"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
       <li data-a><a href="contact"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>

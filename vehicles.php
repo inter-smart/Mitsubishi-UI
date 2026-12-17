@@ -24,7 +24,7 @@ include "main.php"; ?>
     <h2 class="big vrow__name" data-split id="vr-destinator">Destinator</h2>
     <p class="vrow__tag" data-a>A bold, modern SUV built for the family.</p>
     <ul class="chips" data-a><li>SUV</li><li>1.5L petrol</li><li>3 variants</li></ul>
-    <div class="vrow__cta" data-a><a class="btn btn--solid" href="destinator">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="vrow__cta" data-a><a class="btn btn--solid" href="destinator">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=Destinator" data-brochure="destinator" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
   
 </section>
@@ -35,7 +35,7 @@ include "main.php"; ?>
     <h2 class="big vrow__name" data-split id="vr-l200">L200</h2>
     <p class="vrow__tag" data-a>A rugged pickup built for work and adventure.</p>
     <ul class="chips" data-a><li>Pickup</li><li>2.4L diesel</li><li>7 variants</li></ul>
-    <div class="vrow__cta" data-a><a class="btn btn--solid" href="l200">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="vrow__cta" data-a><a class="btn btn--solid" href="l200">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=L200" data-brochure="l200" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
   
 </section>
@@ -46,7 +46,7 @@ include "main.php"; ?>
     <h2 class="big vrow__name" data-split id="vr-outlander">Outlander</h2>
     <p class="vrow__tag" data-a>An agile compact SUV for the city and the weekend.</p>
     <ul class="chips" data-a><li>SUV</li><li>1.5L petrol</li><li>3 variants</li></ul>
-    <div class="vrow__cta" data-a><a class="btn btn--solid" href="outlander">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="vrow__cta" data-a><a class="btn btn--solid" href="outlander">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=Outlander" data-brochure="outlander" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
   <figure class="vrow__car" data-car><img src="assets/cars/outlander-sport-h-line-hd.webp" alt="Outlander" width="520" height="199" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.4808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line-hd.webp);background-size:755.3783% auto;background-position:14.3852% 91.3195%"></i><i class="wheel" aria-hidden="true" style="left:71.8808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line-hd.webp);background-size:755.3783% auto;background-position:82.8486% 91.3195%"></i></figure>
 </section>
@@ -57,7 +57,7 @@ include "main.php"; ?>
     <h2 class="big vrow__name" data-split id="vr-xpander">Xpander</h2>
     <p class="vrow__tag" data-a>A spacious family MPV with room for everyone.</p>
     <ul class="chips" data-a><li>Family MPV</li><li>1 variant</li></ul>
-    <div class="vrow__cta" data-a><a class="btn btn--solid" href="xpander">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="vrow__cta" data-a><a class="btn btn--solid" href="xpander">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
   
 </section>
@@ -68,7 +68,7 @@ include "main.php"; ?>
     <h2 class="big vrow__name" data-split id="vr-pajero-sport">Pajero Sport</h2>
     <p class="vrow__tag" data-a>A refined, powerful mid-size SUV built for the journey.</p>
     <ul class="chips" data-a><li>SUV</li><li>2.4L Turbo diesel</li><li>1 variant</li></ul>
-    <div class="vrow__cta" data-a><a class="btn btn--solid" href="pajero-sport">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="vrow__cta" data-a><a class="btn btn--solid" href="pajero-sport">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=Pajero%20Sport" data-brochure="pajero-sport" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
   
 </section>

@@ -16,7 +16,7 @@ include "main.php"; ?>
     <h1 class="xh1" id="xh-t" data-a>Xpander</h1>
     <p class="xp" data-a>A spacious family MPV with room for everyone.</p>
     <ul class="xh__feat" data-a><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v8h6a2 2 0 0 1 2 2v3H8"/><path d="M8 17v3M16 17v3"/></svg><span>Seven seats</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M12 8v9M9.5 10.5 12 8l2.5 2.5"/></svg><span>Tall roofline</span></li><li><svg class="xh__ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg><span>Wide cabin</span></li></ul>
-    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Xpander">Enquire now</a></div>
+    <div class="xh__cta" data-a><a class="btn btn--solid" href="contact?vehicle=Xpander">Enquire now</a><!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn" href="contact?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure">Download brochure</a> --></div>
   </div>
 </section>
 
@@ -64,6 +64,7 @@ include "main.php"; ?>
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
     <ul class="xka__list">
       <li data-a><a href="contact?vehicle=Xpander"><b>Enquire now</b><span>Ask our team about the Xpander.</span></a></li>
+      <!-- TODO backend: Download brochure button, enable once brochure upload is available: <li data-a><a href="contact?vehicle=Xpander" data-brochure="xpander" data-label="Download brochure"><b>Download brochure</b><span>Request the Xpander brochure.</span></a></li> -->
       <li data-a><a href="compare?m=xpander"><b>Compare variants</b><span>See the variants side by side.</span></a></li>
       <li data-a><a href="contact"><b>Contact us</b><span>Talk to our team about availability.</span></a></li>
     </ul>
