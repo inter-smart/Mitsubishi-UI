@@ -1,0 +1,146 @@
+// Site header
+
+// Header
+.header
+  position: fixed
+  inset: 0 0 auto 0
+  z-index: 100
+  height: var(--header-h)
+  transition: background-color .5s var(--ease), border-color .5s var(--ease), transform .6s var(--ease)
+  border-bottom: 1px solid transparent
+
+.header.is-solid
+  background: rgba(11, 11, 12, .94)
+  border-color: var(--line)
+  backdrop-filter: blur(10px)
+  -webkit-backdrop-filter: blur(10px)
+
+.header__inner
+  height: 100%
+  max-width: var(--max)
+  margin-inline: auto
+  padding-inline: var(--pad)
+  display: flex
+  align-items: center
+  gap: 40px
+
+.header__logo
+  display: block
+  width: 96px
+  flex: none
+
+.header__logo img
+  width: 100%
+
+.header__brand
+  display: flex
+  align-items: center
+  gap: 18px
+  flex: none
+
+.header__call
+  display: inline-flex
+  align-items: center
+  gap: 10px
+  font: 600 14px/1 var(--body)
+  letter-spacing: .08em
+  color: #fff
+  padding: 12px 0
+
+.header__call .ic
+  width: 17px
+  height: 17px
+  color: var(--red)
+
+.header__toggle
+  display: none
+  width: 48px
+  height: 48px
+  margin-right: -10px
+  place-items: center
+  color: #fff
+
+.header__toggle .ic
+  width: 26px
+  height: 26px
+
+.header__toggle .ic--close
+  display: none
+
+.header__toggle[aria-expanded="true"] .ic--open
+  display: none
+
+.header__toggle[aria-expanded="true"] .ic--close
+  display: block
+
+@media (max-width: 1023px)
+  .header__call
+    display: none
+
+  .header__toggle
+    display: grid
+    margin-left: auto
+
+  .header__logo
+    width: 84px
+
+  .header__brand
+    gap: 12px
+
+.header.mega-open .nav__chev
+  transform: rotate(180deg)
+
+.header.mega-open
+  background: rgba(11, 11, 12, .97)
+  border-color: var(--line)
+
+.header.mega-open .mega
+  opacity: 1
+  visibility: visible
+  transform: none
+  transition-delay: 0s
+
+// header: phone | divider | Enquire now
+.header__right
+  display: flex
+  align-items: center
+  gap: 22px
+  flex: none
+
+.header__sep
+  width: 1px
+  height: 30px
+  background: rgba(255, 255, 255, .3)
+
+.header__enquire
+  min-height: 42px
+  padding: 0 22px
+  font-size: 12px
+  letter-spacing: .14em
+
+@media (max-width: 1023px)
+  .header__sep,
+  .header__enquire
+    display: none
+
+  .header__right
+    display: contents
+
+// home logo (logo-main.png, taller proportions than the old wordmark)
+.header__logo--main
+  width: 68px
+
+@media (max-width: 1023px)
+  .header__logo--main
+    width: 58px
+
+// Laptop/tablet landscape (1024-1199px): keep header on one row, phone shows as icon only
+@media (min-width: 1024px) and (max-width: 1199px)
+  .header__inner
+    gap: 20px
+
+  .header__call span
+    display: none
+
+  .header__right
+    gap: 16px

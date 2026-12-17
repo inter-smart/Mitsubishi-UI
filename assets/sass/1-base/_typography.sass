@@ -1,0 +1,87 @@
+// Global typography and text utilities
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure,
+address
+  margin: 0
+
+address
+  font-style: normal
+
+// Type
+.eyebrow
+  font: 600 13px/1 var(--body)
+  letter-spacing: .22em
+  text-transform: uppercase
+  color: var(--muted)
+  display: flex
+  align-items: center
+  gap: 14px
+  margin-bottom: 22px
+
+.eyebrow::before
+  content: ""
+  width: 28px
+  height: 1px
+  background: var(--red)
+
+.h2
+  font-family: var(--display)
+  font-weight: 600
+  text-transform: uppercase
+  letter-spacing: .005em
+  line-height: .94
+
+.h2
+  font-size: clamp(40px, 5.2vw, 84px)
+
+.h2--xl
+  font-size: clamp(44px, 6.4vw, 108px)
+
+.lede
+  font-size: clamp(18px, 1.5vw, 22px)
+  line-height: 1.55
+  color: var(--text)
+  max-width: 56ch
+
+.accent
+  color: var(--red)
+
+// split-title words
+.sw
+  display: inline-block
+  overflow: hidden
+  vertical-align: top
+  padding-bottom: .08em
+  margin-bottom: -.08em
+
+.sw>span
+  display: inline-block
+  will-change: transform
+
+.hp
+  position: absolute
+  left: -9999px
+  width: 1px
+  height: 1px
+  opacity: 0
+
+.big
+  font-family: var(--display)
+  font-weight: 600
+  text-transform: uppercase
+  line-height: .88
+  letter-spacing: -.005em
+  font-size: var(--big)
+
+.h2
+  color: inherit
+
+.lede
+  color: inherit
+  opacity: .86

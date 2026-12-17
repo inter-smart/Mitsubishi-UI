@@ -1,0 +1,727 @@
+// Page styles: aboutPage (scoped by #pageWrapper)
+
+:where(#pageWrapper.aboutPage)
+  // hero: split (compare)
+  // hero: about (layered)
+  .ph--about
+    align-items: flex-end
+
+  .ph--about .ph__title
+    max-width: 11ch
+
+  .ph__layers
+    position: absolute
+    right: 0
+    top: 0
+    bottom: 0
+    width: 100%
+    z-index: 1
+
+  .ph__layers figure
+    position: absolute
+    margin: 0
+
+  .ph__layers figure:first-child
+    inset: 0
+
+  .ph__layers figure:first-child::after
+    content: ""
+    position: absolute
+    inset: 0
+    background: linear-gradient(90deg, rgba(11, 11, 12, .92) 0, rgba(11, 11, 12, .55) 55%, rgba(11, 11, 12, .2)), linear-gradient(0deg, rgba(11, 11, 12, .8), transparent 45%)
+
+  .ph__layers .l2
+    display: none
+
+@media (min-width: 1024px)
+  :where(#pageWrapper.aboutPage)
+    .ph__layers .l2
+      display: block
+      right: var(--pad)
+      bottom: 9vh
+      width: 26vw
+      aspect-ratio: 4 / 3
+      z-index: 2
+      border: 1px solid rgba(255, 255, 255, .25)
+
+    .ph__layers .l2 img
+      height: 100%
+
+:where(#pageWrapper.aboutPage)
+  .fac__rail
+    overflow-x: auto
+    scrollbar-width: none
+    padding-inline: var(--pad)
+    cursor: grab
+    scroll-snap-type: x proximity
+
+  .fac__rail::-webkit-scrollbar
+    display: none
+
+  .fac__rail.is-drag
+    cursor: grabbing
+    scroll-snap-type: none
+
+  .hs__pin
+    position: relative
+    min-height: 100svh
+    display: flex
+    flex-direction: column
+    justify-content: center
+    padding-block: 84px 60px
+    overflow: hidden
+
+  .hs__head
+    display: flex
+    flex-wrap: wrap
+    align-items: flex-end
+    justify-content: space-between
+    margin-bottom: clamp(28px, 4vw, 56px)
+
+  .hs__head .eyebrow
+    flex-basis: 100%
+
+  .hs__count
+    font: 600 14px/1 var(--body)
+    letter-spacing: .2em
+    color: var(--muted)
+
+  .hs__count b
+    color: #fff
+    font-size: 22px
+
+  .hs__track
+    display: flex
+    gap: clamp(20px, 3vw, 48px)
+    padding-inline: var(--pad)
+    width: max-content
+    will-change: transform
+
+  .hs__k
+    font: 600 12px/1 var(--body)
+    letter-spacing: .22em
+    text-transform: uppercase
+    color: var(--ac, var(--red-lit))
+    margin-bottom: 10px
+
+  .hs__bar
+    position: absolute
+    left: var(--pad)
+    right: var(--pad)
+    bottom: 36px
+    height: 2px
+    background: var(--line)
+
+  .hs__bar i
+    display: block
+    height: 100%
+    background: var(--red)
+    transform: scaleX(0)
+    transform-origin: left
+
+@media (max-width: 1023px)
+  :where(#pageWrapper.aboutPage)
+    .hs__pin
+      min-height: 0
+      padding-block: var(--sec2)
+
+    .hs__track
+      width: auto
+      overflow-x: auto
+      scroll-snap-type: x mandatory
+      scrollbar-width: none
+
+    .hs__bar
+      display: none
+
+:where(#pageWrapper.aboutPage)
+  // timeline variant
+  .hist
+    background: var(--graphite)
+
+  .hs__track--tl
+    align-items: stretch
+
+  .tl
+    position: relative
+    width: min(84vw, 460px)
+    flex: none
+    padding: 40px 0 0
+    border-top: 1px solid var(--line)
+
+  .tl i
+    position: absolute
+    top: -6px
+    left: 0
+    width: 11px
+    height: 11px
+    border-radius: 50%
+    background: var(--red)
+    box-shadow: 0 0 0 6px rgba(237, 0, 0, .2)
+
+  .tl h3
+    font: 600 clamp(26px, 2.6vw, 38px)/1.05 var(--display)
+    text-transform: uppercase
+    margin-bottom: 14px
+
+  .tl p:last-child
+    color: #c9c9cd
+
+  .fac__rail
+    display: flex
+    gap: 16px
+    margin-top: clamp(32px, 4vw, 56px)
+
+  .gal__i
+    flex: none
+    width: min(80vw, 760px)
+    aspect-ratio: 3 / 2
+    margin: 0
+    overflow: hidden
+    scroll-snap-align: start
+
+  .gal__i img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    transition: transform 1.2s var(--ease)
+    pointer-events: none
+
+  .gal__i:hover img
+    transform: scale(1.05)
+
+  // about
+  .biz__grid
+    display: grid
+    gap: 28px
+
+  .biz .h2
+    max-width: 14ch
+
+  .biz p
+    margin-bottom: 18px
+    max-width: 54ch
+
+  .biz .lede
+    opacity: 1
+
+@media (min-width: 900px)
+  :where(#pageWrapper.aboutPage)
+    .biz__grid
+      grid-template-columns: 1fr 1fr
+      gap: 8vw
+
+:where(#pageWrapper.aboutPage)
+  .stats
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: 0
+    margin-top: clamp(40px, 6vw, 90px)
+    border-top: 1px solid var(--line-dark)
+
+  .stats li
+    padding: 30px 20px 30px 0
+    border-bottom: 1px solid var(--line-dark)
+
+  .stats b
+    display: block
+    font: 600 clamp(48px, 6vw, 96px)/.95 var(--display)
+    color: var(--red-deep)
+    margin-bottom: 8px
+
+  .stats span
+    font: 600 12px/1.4 var(--body)
+    letter-spacing: .14em
+    text-transform: uppercase
+    color: #35353a
+
+@media (min-width: 900px)
+  :where(#pageWrapper.aboutPage)
+    .stats
+      grid-template-columns: repeat(4, 1fr)
+
+    .stats li
+      border-bottom: 0
+
+:where(#pageWrapper.aboutPage)
+  .why2__list
+    margin-top: clamp(36px, 5vw, 72px)
+    display: grid
+    gap: 0
+
+  .why2__list li
+    display: grid
+    grid-template-columns: 56px 1fr
+    gap: 6px 18px
+    padding: 30px 0
+    border-top: 1px solid var(--line)
+
+  .why2__list li:last-child
+    border-bottom: 1px solid var(--line)
+
+  .why2__list span
+    grid-row: 1 / 3
+    font: 600 13px/1.8 var(--body)
+    letter-spacing: .2em
+    color: var(--red-lit)
+
+  .why2__list h3
+    font: 600 clamp(26px, 3vw, 44px)/1 var(--display)
+    text-transform: uppercase
+
+  .why2__list p
+    color: #c9c9cd
+    max-width: 56ch
+
+@media (min-width: 900px)
+  :where(#pageWrapper.aboutPage)
+    .why2__list li
+      grid-template-columns: 90px 1fr 1.2fr
+      align-items: center
+
+    .why2__list span
+      grid-row: auto
+
+:where(#pageWrapper.aboutPage)
+  .fac .gal__i
+    width: min(78vw, 620px)
+
+.ip .why2__list li
+  border-top-color: transparent
+  position: relative
+
+.ip .why2__list li::before
+  content: ""
+  position: absolute
+  left: 0
+  right: 0
+  top: 0
+  height: 1px
+  background: var(--line-dark)
+  transform: scaleX(var(--d, 0))
+  transform-origin: left
+
+.ip .why2__list li::before
+  background: var(--line)
+
+:where(#pageWrapper.aboutPage)
+  .ph__layers figure:first-child img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    display: block
+
+  .ph--about .ph__layers figure:first-child img
+    object-position: 78% 50%
+
+  // about: group, dealer band, FAQ
+  .grp
+    position: relative
+    overflow: hidden
+    background: var(--ink)
+    isolation: isolate
+
+  .grp__ghost
+    position: absolute
+    right: -2vw
+    top: 50%
+    transform: translateY(-52%)
+    z-index: -1
+    font: 600 clamp(220px, 40vw, 640px)/.8 var(--display)
+    color: transparent
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .09)
+    letter-spacing: -.02em
+    pointer-events: none
+    user-select: none
+
+  .grp__grid
+    display: grid
+    gap: clamp(40px, 6vw, 96px)
+    align-items: start
+
+  .grp__copy p
+    color: #c9c9cd
+    max-width: 56ch
+    margin-bottom: 18px
+
+  .grp__copy .lede
+    color: #fff
+
+  .grp__quote
+    margin: clamp(28px, 4vw, 48px) 0 0
+    padding-left: 22px
+    border-left: 3px solid var(--red)
+    font: 500 clamp(18px, 1.5vw, 22px)/1.5 var(--body)
+    color: #e6e6e8
+    max-width: 52ch
+
+@media (min-width: 1000px)
+  :where(#pageWrapper.aboutPage)
+    .grp__grid
+      grid-template-columns: 1fr 1fr
+
+:where(#pageWrapper.aboutPage)
+  .dealer__bg,
+  .dealer__shade
+    position: absolute
+    inset: 0
+    z-index: -2
+
+  .dealer__bg img
+    width: 100%
+    height: 118%
+    object-fit: cover
+    object-position: 72% 50%
+
+  .dealer__shade
+    z-index: -1
+    background: linear-gradient(90deg, rgba(11, 11, 12, .94) 0, rgba(11, 11, 12, .7) 45%, rgba(11, 11, 12, .2) 100%), linear-gradient(0deg, rgba(11, 11, 12, .7), transparent 40%)
+
+  .dealer__in
+    max-width: 700px
+    margin-left: 0
+
+  .dealer__t
+    margin-block: 6px 22px
+
+  .dealer__in p
+    color: #d6d6d9
+    max-width: 54ch
+    margin-bottom: 16px
+
+  .dealer__in .lede
+    color: #fff
+
+  .dealer__cta
+    margin-top: 28px
+    display: flex
+    gap: 10px
+    flex-wrap: wrap
+
+  .faq
+    background: var(--paper)
+    color: var(--ink)
+
+  .faq__grid
+    display: grid
+    gap: clamp(32px, 5vw, 80px)
+    align-items: start
+
+  .faq__list
+    border-top: 1px solid var(--line-dark)
+
+  .faq details
+    border-bottom: 1px solid var(--line-dark)
+
+  .faq summary
+    list-style: none
+    cursor: pointer
+    display: flex
+    justify-content: space-between
+    align-items: center
+    gap: 24px
+    padding: clamp(18px, 2vw, 28px) 0
+    font: 600 clamp(20px, 1.9vw, 28px)/1.15 var(--display)
+    text-transform: uppercase
+    transition: color .3s
+
+  .faq summary::-webkit-details-marker
+    display: none
+
+  .faq summary::after
+    content: ""
+    flex: none
+    width: 14px
+    height: 14px
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat
+    transition: transform .4s var(--ease)
+
+  .faq details[open] summary
+    color: var(--red-deep)
+
+  .faq details[open] summary::after
+    transform: rotate(45deg)
+
+  .faq summary:hover
+    color: var(--red-deep)
+
+  .faq summary:focus-visible
+    outline: 2px solid var(--ink)
+    outline-offset: 4px
+
+  .faq details p
+    padding: 0 0 clamp(20px, 2.4vw, 32px)
+    max-width: 60ch
+    color: #35353a
+    font-size: clamp(16px, 1.2vw, 18px)
+    line-height: 1.7
+
+@media (min-width: 1000px)
+  :where(#pageWrapper.aboutPage)
+    .faq__grid
+      grid-template-columns: .8fr 1.2fr
+
+    .faq__grid>div:first-child
+      position: sticky
+      top: calc(var(--header-h) + 32px)
+
+:where(#pageWrapper.aboutPage)
+  .grp__ghost
+    -webkit-text-stroke-color: rgba(255, 255, 255, .055)
+
+  .grp__copy .lede,
+  .faq .lede
+    margin-top: 20px
+
+  .dealer .dealer__t
+    font-size: clamp(44px, 6.4vw, 104px)
+    line-height: .95
+    max-width: 11ch
+
+  .dealer__in .eyebrow+h2
+    margin-top: 10px
+
+  .faq .lede+div
+    margin-top: 22px
+
+  // history: car driving along the red line
+  .hist .hs__pin
+    padding-bottom: 130px
+
+  .hs__car
+    position: absolute
+    left: 0
+    bottom: -16px
+    width: 240px
+    aspect-ratio: 847 / 360
+    will-change: transform
+    pointer-events: none
+
+  .hs__era
+    position: absolute
+    inset: 0
+
+  .hs__era img
+    display: block
+    width: 100%
+    height: 100%
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5))
+
+  .hs__era em
+    position: absolute
+    left: 50%
+    bottom: calc(100% - 4px)
+    transform: translateX(-50%)
+    font: 600 11px/1 var(--body)
+    font-style: normal
+    letter-spacing: .2em
+    text-transform: uppercase
+    color: #fff
+    white-space: nowrap
+
+@media (max-width: 1023px)
+  :where(#pageWrapper.aboutPage)
+    // room above the track so the timeline dots and their glow are not clipped by its sideways scroll
+    .hs__track--tl
+      padding-top: 12px
+
+    .hist .hs__pin
+      padding-bottom: 110px
+
+    .hist .hs__bar
+      display: block
+
+    .hs__car
+      width: 150px
+      bottom: -10px
+
+:where(#pageWrapper.aboutPage)
+  .no-js .hist .hs__bar
+    display: none
+
+  .dealer__in
+    max-width: var(--max)
+    margin-inline: auto
+
+  .dealer__in>*
+    max-width: 700px
+
+  .dealer .dealer__t
+    max-width: 11ch
+
+  .dealer__bg img
+    height: 112%
+    object-position: center
+
+  .dealer__shade
+    background: linear-gradient(90deg, rgba(11, 11, 12, .82) 0, rgba(11, 11, 12, .45) 50%, rgba(11, 11, 12, .08) 100%), linear-gradient(0deg, rgba(11, 11, 12, .45), transparent 35%)
+
+  // About: separate "The group" from "Why Mitsubishi Motors Libya" (both dark)
+  .why2
+    background: var(--graphite)
+    border-top: 1px solid rgba(255, 255, 255, .14)
+    box-shadow: inset 0 1px 0 rgba(230, 0, 18, .55)
+
+  // About: distributor image fills the whole section (extra overscan top/bottom covers the parallax shift)
+  .dealer__bg
+    inset: -8% 0
+
+  .dealer__bg img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    object-position: center
+
+  .hs__count
+    display: none !important
+
+  // "What we offer": Mitsubishi logo on the right, filling with red as you scroll
+  .stmt--logo .stmt__t
+    max-width: 22ch
+
+  .mlogo
+    position: absolute
+    right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)))
+    top: 50%
+    width: clamp(160px, 26vw, 400px)
+    aspect-ratio: 1
+    transform: translateY(-50%)
+    color: #26262a
+    --p: 0
+    pointer-events: none
+    z-index: 1
+
+  .mlogo svg
+    display: block
+    width: 100%
+    height: 100%
+
+  .mlogo__line
+    position: absolute
+    inset: 0
+
+  .mlogo__fill
+    position: absolute
+    inset: 0
+    clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0)
+
+@media (max-width: 899px)
+  :where(#pageWrapper.aboutPage)
+    .stmt--logo .stmt__t
+      max-width: none
+
+    .mlogo
+      position: relative
+      right: auto
+      top: auto
+      transform: none
+      margin: 36px auto 0
+      width: min(60vw, 260px)
+
+@media (prefers-reduced-motion: reduce)
+  :where(#pageWrapper.aboutPage)
+    .mlogo
+      --p: 1
+
+:where(#pageWrapper.aboutPage)
+  // "The group": image slider on the right
+  .gslide
+    position: relative
+    width: 100%
+
+  .gslide__track
+    position: relative
+    aspect-ratio: 3 / 2
+    overflow: hidden
+    background: #141416
+
+  .gslide__i
+    position: absolute
+    inset: 0
+    margin: 0
+    opacity: 0
+    transition: opacity .9s var(--ease)
+
+  .gslide__i.is-on
+    opacity: 1
+
+  .gslide__i img
+    width: 100%
+    height: 100%
+    object-fit: cover
+
+  .gslide__ctl
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 16px
+    margin-top: 16px
+
+  .gslide__btn
+    width: 46px
+    height: 46px
+    display: grid
+    place-items: center
+    border: 1px solid var(--line)
+    color: #fff
+    transition: background-color .3s, color .3s, border-color .3s
+
+  .gslide__btn .ic
+    width: 18px
+    height: 18px
+
+  .gslide__btn:hover,
+  .gslide__btn:focus-visible
+    background: #fff
+    border-color: #fff
+    color: #000
+
+  .gslide__dots
+    display: flex
+    gap: 10px
+
+  .gslide__dots button
+    width: 28px
+    height: 3px
+    background: rgba(255, 255, 255, .3)
+    transition: background-color .3s, width .3s
+
+  .gslide__dots button[aria-current="true"]
+    background: var(--red)
+    width: 44px
+
+  // "What drives us": no 01-04 numbers, so the list is two columns (title | text)
+  .why2__list li
+    grid-template-columns: 1fr
+
+@media (min-width: 900px)
+  :where(#pageWrapper.aboutPage)
+    .why2__list li
+      grid-template-columns: 1fr 1.2fr
+
+:where(#pageWrapper.aboutPage)
+  // "What drives us": the right-hand text fills the column out to the container edge
+  .why2__list p
+    max-width: none
+
+  // history: keep the driving car, hide the year label above it
+  .hs__era em
+    display: none
+
+// mobile fixes
+@media (max-width: 899px)
+  :where(#pageWrapper.aboutPage)
+    // About "The group": let the column shrink to the screen so text is not cut off on narrow phones
+    .grp__grid
+      grid-template-columns: minmax(0, 1fr)
+
+    .grp__grid>*
+      min-width: 0
+
+    // gallery dots: 25px tall to tap, still drawn as a 3px bar
+    .gslide__dots button,
+    .gslide__dots button[aria-current="true"]
+      height: 25px
+      padding-block: 11px
+      background-clip: content-box

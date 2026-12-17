@@ -1,0 +1,310 @@
+// Page styles: partsPage (scoped by #pageWrapper)
+
+:where(#pageWrapper.partsPage)
+  // hero: parts
+  .ph--parts .ph__bg
+    clip-path: inset(0 0 0 0)
+
+  .ph--parts .ph__title
+    max-width: 12ch
+
+  // parts
+  .intro__grid
+    display: grid
+    gap: 48px
+    align-items: center
+
+  .intro__img
+    aspect-ratio: 4 / 5
+    max-width: 520px
+    background: #e8e6e1
+
+  .intro__img img
+    object-fit: cover
+
+  .intro__grid .h2
+    margin-bottom: 24px
+    max-width: 16ch
+
+  .intro__grid p
+    margin-bottom: 18px
+    max-width: 54ch
+
+  .intro__facts
+    display: flex
+    gap: 40px
+    margin-top: 30px
+    padding-top: 26px
+    border-top: 1px solid var(--line-dark)
+
+  .intro__facts b
+    display: block
+    font: 600 clamp(44px, 5vw, 76px)/.95 var(--display)
+    color: var(--red-deep)
+
+  .intro__facts span
+    font: 600 12px/1.3 var(--body)
+    letter-spacing: .16em
+    text-transform: uppercase
+
+@media (min-width: 900px)
+  :where(#pageWrapper.partsPage)
+    .intro__grid
+      grid-template-columns: .85fr 1.15fr
+      gap: 8vw
+
+:where(#pageWrapper.partsPage)
+  .pcomp
+    background: var(--ink)
+    overflow: hidden
+
+  .pcomp__head .h2
+    max-width: 12ch
+    margin-bottom: clamp(32px, 5vw, 72px)
+
+  .pcomp__stage
+    display: grid
+    gap: 24px
+    width: min(var(--max), 100%)
+    margin-inline: auto
+    padding-inline: var(--pad)
+
+  .pcomp__list li
+    border-top: 1px solid var(--line)
+
+  .pcomp__list li:last-child
+    border-bottom: 1px solid var(--line)
+
+  .pcomp__list button
+    width: 100%
+    display: grid
+    grid-template-columns: 56px 1fr
+    grid-template-rows: auto auto
+    text-align: left
+    padding: 22px 0
+    gap: 4px 0
+    color: rgba(255, 255, 255, .55)
+    transition: color .4s, padding-left .6s var(--ease)
+
+  .pcomp__list button span
+    grid-row: 1 / 3
+    font: 600 12px/1.6 var(--body)
+    letter-spacing: .2em
+    color: var(--red-lit)
+
+  .pcomp__list button b
+    font: 600 clamp(28px, 4vw, 60px)/1 var(--display)
+    text-transform: uppercase
+
+  .pcomp__list button small
+    font-size: 14px
+
+  .pcomp__list button[aria-pressed="true"],
+  .pcomp__list button:hover
+    color: #fff
+    padding-left: 14px
+
+  .pcomp__view
+    position: relative
+    aspect-ratio: 1
+    max-width: 560px
+    width: 100%
+    margin-inline: auto
+    display: grid
+    place-items: center
+
+  .pcomp__view figure
+    position: absolute
+    inset: 8%
+    margin: 0
+    opacity: 0
+    transform: scale(.9) rotate(-4deg)
+    transition: opacity .6s var(--ease), transform .9s var(--ease)
+    display: grid
+    place-items: center
+
+  .pcomp__view figure.is-on
+    opacity: 1
+    transform: none
+
+  .pcomp__view img
+    width: 100%
+    height: 100%
+    object-fit: contain
+    filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .6))
+
+  .pcomp__glow
+    position: absolute
+    inset: 0
+    border-radius: 50%
+    background: radial-gradient(circle, rgba(237, 0, 0, .22), transparent 66%)
+    z-index: -1
+
+@media (min-width: 900px)
+  :where(#pageWrapper.partsPage)
+    .pcomp__stage
+      grid-template-columns: 1.1fr .9fr
+      gap: 6vw
+      align-items: center
+
+:where(#pageWrapper.partsPage)
+  .ben__list
+    margin-top: clamp(36px, 5vw, 72px)
+    display: grid
+    gap: 0
+
+  .ben__list li
+    display: grid
+    grid-template-columns: 56px 1fr
+    gap: 6px 18px
+    padding: 30px 0
+    border-top: 1px solid var(--line-dark)
+
+  .ben__list li:last-child
+    border-bottom: 1px solid var(--line-dark)
+
+  .ben__list span
+    grid-row: 1 / 3
+    font: 600 13px/1.8 var(--body)
+    letter-spacing: .2em
+    color: var(--red-deep)
+
+  .ben__list h3
+    font: 600 clamp(28px, 3.6vw, 52px)/1 var(--display)
+    text-transform: uppercase
+
+  .ben__list p
+    max-width: 52ch
+    color: #35353a
+
+@media (min-width: 900px)
+  :where(#pageWrapper.partsPage)
+    .ben__list li
+      grid-template-columns: 90px 1fr 1fr
+      align-items: center
+
+    .ben__list span
+      grid-row: auto
+
+:where(#pageWrapper.partsPage)
+  .clist
+    display: grid
+    gap: 14px
+
+  .clist li
+    display: flex
+    gap: 12px
+    align-items: center
+
+  .clist .ic
+    color: var(--red-lit)
+
+  .clist a
+    font-weight: 600
+
+  .stmt--red
+    background: linear-gradient(120deg, #a80000, #ed0000 55%, #c40000)
+
+  .stmt--red .eyebrow
+    color: rgba(255, 255, 255, .85)
+
+  .stmt--red .eyebrow::before
+    background: #fff
+
+  .stmt--red::before
+    border-color: rgba(255, 255, 255, .28)
+
+// line-draw dividers: the rules in lists draw in as they appear
+.ip .ben__list li
+  border-top-color: transparent
+  position: relative
+
+.ip .ben__list li::before
+  content: ""
+  position: absolute
+  left: 0
+  right: 0
+  top: 0
+  height: 1px
+  background: var(--line-dark)
+  transform: scaleX(var(--d, 0))
+  transform-origin: left
+
+// Parts: "Get in touch" banner image sits to the right, text stays left
+.pg-parts .cta__bg img
+  object-position: right center
+
+.pg-parts .cta__shade
+  background: linear-gradient(90deg, rgba(11, 11, 12, .92) 0, rgba(11, 11, 12, .6) 40%, rgba(11, 11, 12, .05) 100%)
+
+// Parts CTA: photo occupies the right side so the car never sits under the text
+@media (min-width: 900px)
+  .pg-parts .cta
+    background: var(--ink)
+
+  .pg-parts .cta__bg
+    left: 42%
+
+  .pg-parts .cta__bg img
+    object-position: center
+
+  .pg-parts .cta__shade
+    background: linear-gradient(90deg, var(--ink) 0, var(--ink) 42%, rgba(11, 11, 12, .0) 62%), linear-gradient(0deg, rgba(11, 11, 12, .35), transparent 40%)
+
+  :where(#pageWrapper.partsPage)
+    .ph--parts .ph__row>div:last-child
+      justify-self: end
+      text-align: right
+
+:where(#pageWrapper.partsPage)
+  // "Everything your car needs": no 01-05 numbers, so the part names use the full row
+  .pcomp__list button
+    grid-template-columns: 1fr
+
+  // "Why genuine": no 01-04 numbers, so the list is two columns (title | text)
+  .ben__list li
+    grid-template-columns: 1fr
+
+@media (min-width: 900px)
+  :where(#pageWrapper.partsPage)
+    .ben__list li
+      grid-template-columns: 1fr 1fr
+
+:where(#pageWrapper.partsPage)
+  // "Why genuine": the site's standard text hover - the row nudges right and the title turns red
+  .ben__list li
+    transition: padding-left .5s var(--ease)
+
+  .ben__list h3
+    transition: color .3s
+
+  .ben__list li:hover
+    padding-left: 14px
+
+  .ben__list li:hover h3
+    color: var(--red)
+
+// mobile: part list on the left, hover/tap image on the right
+@media (max-width: 899px)
+  :where(#pageWrapper.partsPage)
+    .pcomp__stage
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)
+      gap: 14px
+      align-items: center
+
+    .pcomp__list button
+      padding: 16px 0
+
+    .pcomp__list button b
+      font-size: clamp(18px, 5.2vw, 28px)
+
+    .pcomp__list button small
+      font-size: 11px
+      line-height: 1.3
+
+    .pcomp__list button[aria-pressed="true"],
+    .pcomp__list button:hover
+      padding-left: 8px
+
+    .pcomp__view
+      max-width: none

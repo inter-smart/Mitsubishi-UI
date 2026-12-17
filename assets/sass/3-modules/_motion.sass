@@ -1,0 +1,64 @@
+// Motion states and shared keyframes
+
+// motion states
+.ip [data-a]
+  opacity: 0
+  transform: translateY(34px)
+
+.ip [data-split] .w
+  display: inline-block
+  overflow: hidden
+  vertical-align: top
+  padding-bottom: .08em
+  margin-bottom: -.08em
+
+.ip [data-split] .w>span
+  display: inline-block
+  transform: translateY(112%)
+  will-change: transform
+
+.ip .clip
+  clip-path: inset(0 100% 0 0)
+
+.ip .clip img
+  transform: scale(1.28)
+
+.clip
+  overflow: hidden
+  margin: 0
+
+.clip img
+  width: 100%
+  height: 100%
+  object-fit: cover
+
+.ip .vh__bg img
+  transform: scale(1.12)
+
+@media (prefers-reduced-motion: reduce)
+  .ip [data-a]
+    opacity: 1
+    transform: none
+
+  .ip [data-split] .w>span
+    transform: none
+
+  .ip .clip
+    clip-path: none
+
+  .ip .clip img
+    transform: none
+
+  .ip .vh__bg img
+    transform: none
+
+.js .spec__list:not(.is-open)
+  max-height: 560px
+
+.js .spec__list:not(.is-open)::after
+  content: ""
+  position: absolute
+  inset: auto 0 0 0
+  height: 140px
+  background: linear-gradient(0deg, var(--paper), transparent)
+  pointer-events: none

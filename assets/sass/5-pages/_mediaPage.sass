@@ -1,0 +1,124 @@
+// Page styles: mediaPage (scoped by #pageWrapper)
+
+:where(#pageWrapper.mediaPage)
+  .sec-head--sp
+    margin-top: clamp(56px, 7vw, 110px)
+
+  .ph--blog::after
+    content: ""
+    position: absolute
+    right: -6vw
+    bottom: -14vw
+    width: 40vw
+    height: 40vw
+    border: 1px solid rgba(237, 0, 0, .4)
+    border-radius: 50%
+
+  // media / blog / article
+  .ncard__m
+    display: flex
+    gap: 14px
+    align-items: center
+    font: 600 12px/1 var(--body)
+    letter-spacing: .18em
+    text-transform: uppercase
+    margin-bottom: 12px
+
+  .ncard__m span
+    color: var(--red-deep)
+
+  .ncard__m time
+    color: #5d5d63
+
+  .featn a
+    display: grid
+    gap: 32px
+    align-items: center
+
+  .featn__img
+    aspect-ratio: 3 / 2
+
+  .featn .h2
+    margin-bottom: 18px
+    font-size: clamp(34px, 4.4vw, 68px)
+
+  .featn .lede
+    margin-bottom: 26px
+    opacity: 1
+    color: #35353a
+
+  .featn em
+    font-style: normal
+
+@media (min-width: 900px)
+  :where(#pageWrapper.mediaPage)
+    .featn a
+      grid-template-columns: 1.3fr 1fr
+      gap: 5vw
+
+:where(#pageWrapper.mediaPage)
+  .ngrid
+    display: grid
+    gap: 40px 24px
+
+@media (min-width: 700px)
+  :where(#pageWrapper.mediaPage)
+    .ngrid
+      grid-template-columns: repeat(2, 1fr)
+
+@media (min-width: 1100px)
+  :where(#pageWrapper.mediaPage)
+    .ngrid
+      grid-template-columns: repeat(3, 1fr)
+
+:where(#pageWrapper.mediaPage)
+  .ncard figure
+    aspect-ratio: 3 / 2
+    margin: 0 0 18px
+    overflow: hidden
+    background: #d9d8d3
+
+  .ncard img
+    width: 100%
+    height: 100%
+    object-fit: cover
+    transition: transform 1s var(--ease)
+
+  .ncard a:hover img
+    transform: scale(1.06)
+
+  .ncard h3
+    font: 600 clamp(24px, 2.2vw, 32px)/1.1 var(--display)
+    text-transform: uppercase
+    margin-bottom: 14px
+    transition: color .3s
+
+  .ncard a:hover h3
+    color: var(--red-deep)
+
+  .ncard em
+    display: inline-flex
+    gap: 8px
+    align-items: center
+    font: 600 12px/1 var(--body)
+    letter-spacing: .16em
+    text-transform: uppercase
+    font-style: normal
+
+  .ncard a
+    transition: transform .6s var(--ease), border-color .4s
+
+  .ncard a:hover
+    transform: translateY(-6px)
+
+// mobile: "Latest news" heading keeps its button on the right of the title
+@media (max-width: 1023px)
+  :where(#pageWrapper.mediaPage)
+    .sec-head--sp
+      flex-direction: row
+      align-items: center
+      justify-content: space-between
+      gap: 12px
+
+    .sec-head--sp .btn
+      white-space: nowrap

@@ -1,0 +1,61 @@
+// Call-to-action and notice strips
+
+.note
+  font-size: 13px
+  line-height: 1.5
+  color: var(--muted-dark)
+  margin-top: 28px
+  max-width: 80ch
+
+.note--dark
+  color: var(--muted)
+
+.strip
+  background: var(--ink)
+  padding-block: var(--sec)
+  border-top: 1px solid var(--line)
+
+.strip__in
+  display: flex
+  flex-wrap: wrap
+  justify-content: space-between
+  align-items: flex-end
+  gap: 28px
+
+// final CTA
+.cta
+  position: relative
+  min-height: 78svh
+  display: flex
+  align-items: center
+  overflow: hidden
+
+.cta__bg,
+.cta__shade
+  position: absolute
+  inset: 0
+
+.cta__bg img
+  position: absolute
+  left: 0
+  top: -15%
+  width: 100%
+  height: 130%
+  object-fit: cover
+
+.cta__shade
+  background: linear-gradient(90deg, rgba(11, 11, 12, .92), rgba(11, 11, 12, .5))
+
+.cta__in
+  position: relative
+  z-index: 2
+  padding-block: 80px
+
+.cta__t
+  font-size: clamp(48px, 8vw, 140px)
+  margin-bottom: 24px
+  max-width: 12ch
+
+.cta .lede
+  max-width: 44ch
+  margin-bottom: 32px

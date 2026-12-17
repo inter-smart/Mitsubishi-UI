@@ -1,11 +1,15 @@
-﻿{
+{
   "name": "mitsubishi-motors-kuwait-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Mitsubishi Motors Kuwait - premium website redesign (static, no build step)",
+  "description": "Mitsubishi Motors Kuwait - premium website redesign (PHP page assembly, no build step)",
   "scripts": {
-    "start": "node server.js",
-    "vendor": "node scripts/vendor.js"
+    "start": "php -S localhost:8080",
+    "vendor": "node scripts/vendor.js",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "node scripts/build-css.js",
+    "build:js": "npx -y esbuild@0.24.2 assets/js/main.js --minify --outfile=assets/js/main.min.js --log-level=warning && npx -y esbuild@0.24.2 assets/js/inner.js --minify --outfile=assets/js/inner.min.js --log-level=warning && npx -y esbuild@0.24.2 assets/js/data.js --minify --outfile=assets/js/data.min.js --log-level=warning && npx -y esbuild@0.24.2 assets/js/megacar.js --minify --outfile=assets/js/megacar.min.js --log-level=warning && npx -y esbuild@0.24.2 assets/js/enquire.js --minify --outfile=assets/js/enquire.min.js --log-level=warning && npx -y esbuild@0.24.2 assets/js/trail.js --minify --outfile=assets/js/trail.min.js --log-level=warning",
+    "build:live": "node scripts/build-live.js"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.0.0",

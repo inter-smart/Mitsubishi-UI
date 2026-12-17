@@ -1,0 +1,6 @@
+{
+  "name": "intersmart/mitsubishi-ui",
+  "description": "Mitsubishi Motors Libya website",
+  "require": { "php": ">=8.0", "phpmailer/phpmailer": "^7.4" },
+  "config": { "vendor-dir": "php-vendor" }
+}
