@@ -9,7 +9,7 @@
       <div class="field"><label for="eq-name">Name <i>*</i></label><input id="eq-name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
       <div class="field"><label for="eq-phone">Phone number <i>*</i></label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+218 ..."><span class="err" aria-live="polite"></span></div>
       <div class="field"><label for="eq-email">Email <i>*</i></label><input id="eq-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="eq-vehicle">Vehicle</label><select id="eq-vehicle" name="vehicle"><option value="">Select a vehicle</option><option>Xpander</option><option>Outlander Sport</option><option>Destinator</option><option>Pajero Sport</option><option>Outlander</option><option>L200</option></select></div>
+      <div class="field"><label for="eq-vehicle">Vehicle</label><select id="eq-vehicle" name="vehicle"><option value="">Select a vehicle</option><option>Xpander</option><option>Outlander Sport</option><option>Destinator</option><option>Pajero Sport</option><option>Montero Sport</option><option>Outlander</option><option>L200</option></select></div>
       <div class="field field--wide"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="3"></textarea></div>
       <div class="field field--wide eq__consent"><label><input type="checkbox" name="consent" required> <span>I agree to be contacted about my enquiry.</span></label><span class="err" aria-live="polite"></span></div>
       <input class="eq__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

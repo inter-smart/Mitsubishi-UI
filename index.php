@@ -78,6 +78,12 @@
             <dl data-tab="safety"><div><dt>Lane Change Assist</dt><dd>Yes</dd></div><div><dt>Rear Cross Traffic Alert</dt><dd>Yes</dd></div></dl>
             <dl data-tab="comfort"><div><dt>Display audio</dt><dd>8-inch Smartphone-Link</dd></div><div><dt>Meter</dt><dd>8-inch colour LCD</dd></div><div><dt>Tailgate</dt><dd>Power, hands-free</dd></div></dl>
           </div>
+          <div data-model="montero-sport">
+            <dl data-tab="design"><div><dt>Model</dt><dd>Montero Sport</dd></div><div><dt>Trim</dt><dd>GLS Premium</dd></div><div><dt>Roof</dt><dd>Power Sunroof</dd></div><div><dt>Wheels</dt><dd>18-inch Alloy Wheels</dd></div><div><dt>Tyres</dt><dd>265/60R18</dd></div></dl>
+            <dl data-tab="performance"><div><dt>Engine</dt><dd>3.0L V6 MIVEC, 6 Cylinders</dd></div><div><dt>Displacement</dt><dd>2,998 cc</dd></div><div><dt>Power</dt><dd>215 HP / 6,000 rpm</dd></div><div><dt>Torque</dt><dd>285 Nm / 4,000 rpm</dd></div><div><dt>Transmission</dt><dd>8-Speed Automatic</dd></div><div><dt>Drive</dt><dd>4WD &ndash; Super Select 4WD-II</dd></div></dl>
+            <dl data-tab="safety"><div><dt>Braking</dt><dd>ABS + EBD + Brake Assist</dd></div><div><dt>Stability</dt><dd>ASTC</dd></div><div><dt>Assist</dt><dd>Hill Start Assist + Hill Descent Control</dd></div><div><dt>Collision Prevention</dt><dd>FCM</dd></div><div><dt>Blind Spot</dt><dd>BSW + Lane Change Assist</dd></div><div><dt>Airbags</dt><dd>7 SRS Airbags</dd></div></dl>
+            <dl data-tab="comfort"><div><dt>Climate</dt><dd>Dual-Zone Automatic Climate Control</dd></div><div><dt>Infotainment</dt><dd>8-inch Smartphone-link Display Audio</dd></div><div><dt>Display</dt><dd>8-inch Digital Driver Display</dd></div><div><dt>Seating</dt><dd>7 Seats</dd></div><div><dt>Seat Material</dt><dd>Leather</dd></div><div><dt>Access</dt><dd>Keyless Operation System with Push-Button Start</dd></div></dl>
+          </div>
           <div data-model="outlander">
             <dl data-tab="design"><div><dt>Model</dt><dd>Outlander</dd></div><div><dt>Trim</dt><dd>SCL / XCL / XCZL / UCZL / XCZR / XCZL1A</dd></div><div><dt>Roof</dt><dd>Panoramic sunroof (equipment dependent)</dd></div><div><dt>Wheels</dt><dd>18-inch / 20-inch alloy</dd></div></dl>
             <dl data-tab="performance"><div><dt>Engine</dt><dd>2.5 L DOHC, 4-cylinder</dd></div><div><dt>Power</dt><dd>181 HP / 6,000 rpm (135 kW)</dd></div><div><dt>Torque</dt><dd>244 Nm / 3,600 rpm</dd></div><div><dt>Transmission</dt><dd>CVT automatic</dd></div><div><dt>Drive</dt><dd>2WD / 4WD (S-AWC)</dd></div><div><dt>Fuel</dt><dd>Petrol (RON 90 and above)</dd></div></dl>
@@ -117,10 +123,13 @@
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="3" data-id="pajero-sport" data-intro="Mitsubishi Pajero Sport, the mid-size SUV." data-ar="0.3925" data-scale="1" data-lift="0.0305" data-wheels="0.191,0.7716,0.7506,0.0816,0.7506">
               <img src="assets/cars/pajero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Pajero Sport</b><small>Price upon enquiry</small>
             </button>
-            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="4" data-id="outlander" data-intro="Mitsubishi Outlander." data-ar="0.382" data-scale="0.93" data-lift="0.039" data-wheels="0.191,0.785,0.77,0.0788,0.77">
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="4" data-id="montero-sport" data-intro="Mitsubishi Montero Sport, the 7-seat SUV." data-ar="0.3925" data-scale="1" data-lift="0.0305" data-wheels="0.191,0.7716,0.7506,0.0816,0.7506">
+              <img src="assets/cars/montero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Montero Sport</b><small>Price upon enquiry</small>
+            </button>
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="5" data-id="outlander" data-intro="Mitsubishi Outlander." data-ar="0.382" data-scale="0.93" data-lift="0.039" data-wheels="0.191,0.785,0.77,0.0788,0.77">
               <img src="assets/cars/outlander-sport-h-line.webp" alt="" width="420" height="160" loading="lazy" decoding="async"><b>Outlander</b><small>Price upon enquiry</small>
             </button>
-            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="5" data-id="l200-glx-diesel" data-intro="L200 4WD GLX, diesel, double cabin." data-ar="0.426" data-scale="1" data-wheels="0.178,0.739,0.727,0.0695,0.735">
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="6" data-id="l200-glx-diesel" data-intro="L200 4WD GLX, diesel, double cabin." data-ar="0.426" data-scale="1" data-wheels="0.178,0.739,0.727,0.0695,0.735">
               <img src="assets/cars/l200-glx-diesel.webp" alt="" width="420" height="179" loading="lazy" decoding="async"><b>L200</b><small>Price upon enquiry</small>
             </button>
           </div>
@@ -136,9 +145,10 @@
       <div class="story__track" id="storyTrack">
         <div class="story__sticky">
           <div class="story__bg" id="stBg" aria-hidden="true">
-            <div class="story__bgl" data-s="now"><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 1000w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2127" height="1000" decoding="async" data-ar="2.127" data-cw="0.42" data-fx="0.64" data-fy="0.59"></div>
+            <div class="story__bgl" data-s="now"><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 1000w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2127" height="1000" decoding="async" loading="lazy" data-ar="2.127" data-cw="0.42" data-fx="0.64" data-fy="0.59"></div>
             <div class="story__bgl" data-s="next"><img src="assets/img/story-destinator.webp" srcset="assets/img/story-destinator-960.webp 1000w, assets/img/story-destinator.webp 2400w" sizes="100vw" alt="" width="1814" height="1000" decoding="async" loading="lazy" data-ar="1.814" data-cw="0.33" data-fx="0.55" data-fy="0.58"></div>
             <div class="story__bgl" data-s="next"><img src="assets/img/story-pajero-sport.webp" srcset="assets/img/story-pajero-sport-960.webp 1000w, assets/img/story-pajero-sport.webp 2000w" sizes="100vw" alt="" width="1407" height="1000" decoding="async" loading="lazy" data-ar="1.4065" data-cw="0.49" data-fx="0.665" data-fy="0.56"></div>
+            <div class="story__bgl" data-s="next"><img src="assets/img/story-montero-sport.webp" srcset="assets/img/story-montero-sport-960.webp 1000w, assets/img/story-montero-sport.webp 2900w" sizes="100vw" alt="" width="1824" height="1000" decoding="async" loading="lazy" data-ar="1.824" data-cw="0.5" data-fx="0.6" data-fy="0.57"></div>
             <div class="story__bgl" data-s="next"><img src="assets/img/story-outlander.webp" srcset="assets/img/story-outlander-960.webp 1000w, assets/img/story-outlander.webp 2560w" sizes="100vw" alt="" width="1794" height="1000" decoding="async" loading="lazy" data-ar="1.794" data-cw="0.36" data-fx="0.5" data-fy="0.63"></div>
             <div class="story__bgl" data-s="next"><img src="assets/img/story-l200.webp" srcset="assets/img/story-l200-960.webp 1000w, assets/img/story-l200.webp 2400w" sizes="100vw" alt="" width="2009" height="1000" decoding="async" loading="lazy" data-ar="2.009" data-cw="0.35" data-fx="0.46" data-fy="0.66" data-dy="0.2"></div>
           </div>
@@ -149,7 +159,7 @@
               <div class="story__prog">
                 <span class="story__count" aria-hidden="true"><b id="stNow">01</b>/<span id="stTotal">04</span></span>
                 <button class="story__arr" id="stPrev" type="button" aria-label="Previous vehicle"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
-                <span class="story__ticks" id="stTicks"><button type="button" data-i="0" aria-label="Show Xpander (01 of 05)" aria-current="true"></button><button type="button" data-i="1" aria-label="Show Destinator (02 of 05)"></button><button type="button" data-i="2" aria-label="Show Pajero Sport (03 of 05)"></button><button type="button" data-i="3" aria-label="Show Outlander (04 of 05)"></button><button type="button" data-i="4" aria-label="Show L200 (05 of 05)"></button></span>
+                <span class="story__ticks" id="stTicks"><button type="button" data-i="0" aria-label="Show Xpander (01 of 06)" aria-current="true"></button><button type="button" data-i="1" aria-label="Show Destinator (02 of 06)"></button><button type="button" data-i="2" aria-label="Show Pajero Sport (03 of 06)"></button><button type="button" data-i="3" aria-label="Show Montero Sport (04 of 06)"></button><button type="button" data-i="4" aria-label="Show Outlander (05 of 06)"></button><button type="button" data-i="5" aria-label="Show L200 (06 of 06)"></button></span>
                 <button class="story__arr" id="stNext" type="button" aria-label="Next vehicle"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
                 <button class="story__arr" id="stPlay" type="button" aria-label="Pause automatic sliding" aria-pressed="true"><svg class="ic ic--pause"><use href="#i-pause"/></svg><svg class="ic ic--play"><use href="#i-play"/></svg></button>
               </div>
@@ -157,35 +167,42 @@
             <div class="story__copy" id="stCopy">
             <article class="story__item" data-s="now">
               <p class="story__kind">Family MPV</p>
-              <h3 class="story__name" aria-label="Xpander"><span class="w"><span style="--w:0">Xpander</span></span></h3>
+              <h3 class="story__name"><span class="w"><span style="--w:0">Xpander</span></span></h3>
               <p class="story__spec" role="img" aria-label="7 Seats. Room for the whole family"><span class="story__num" data-to="7" aria-hidden="true">7</span><span class="story__unit" aria-hidden="true">Seats</span></p>
               <p class="story__speclabel" aria-hidden="true">Room for the whole family</p>
               <div class="story__cta"><a class="btn btn--line" href="#cars" data-mega-i="0">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
             </article>
             <article class="story__item" data-s="next" inert>
               <p class="story__kind">SUV</p>
-              <h3 class="story__name" aria-label="Destinator"><span class="w"><span style="--w:0">Destinator</span></span></h3>
+              <h3 class="story__name"><span class="w"><span style="--w:0">Destinator</span></span></h3>
               <p class="story__spec" role="img" aria-label="161 hp. Turbocharged engine power"><span class="story__num" data-to="161" aria-hidden="true">161</span><span class="story__unit" aria-hidden="true">hp</span></p>
               <p class="story__speclabel" aria-hidden="true">Turbocharged engine power</p>
               <div class="story__cta"><a class="btn btn--line" href="#cars" data-mega-i="2">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
             </article>
             <article class="story__item" data-s="next" inert>
               <p class="story__kind">SUV</p>
-              <h3 class="story__name" aria-label="Pajero Sport"><span class="w"><span style="--w:0">Pajero</span></span> <span class="w"><span style="--w:1">Sport</span></span></h3>
+              <h3 class="story__name"><span class="w"><span style="--w:0">Pajero</span></span> <span class="w"><span style="--w:1">Sport</span></span></h3>
               <p class="story__spec" role="img" aria-label="2019 Debut. Global debut of the new Pajero Sport"><span class="story__num" data-to="2019" aria-hidden="true">2019</span><span class="story__unit" aria-hidden="true">Debut</span></p>
               <p class="story__speclabel" aria-hidden="true">Global debut of the new Pajero Sport</p>
               <div class="story__cta"><a class="btn btn--line" href="#cars" data-mega-i="3">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
             </article>
-            <article class="story__item" data-s="next" inert>
+<article class="story__item" data-s="next" inert>
               <p class="story__kind">SUV</p>
-              <h3 class="story__name" aria-label="Outlander"><span class="w"><span style="--w:0">Outlander</span></span></h3>
-              <p class="story__spec" role="img" aria-label="181 hp. 2.5 L engine power"><span class="story__num" data-to="181" aria-hidden="true">181</span><span class="story__unit" aria-hidden="true">hp</span></p>
-              <p class="story__speclabel" aria-hidden="true">2.5 L engine power</p>
+              <h3 class="story__name"><span class="w"><span style="--w:0">Montero</span></span> <span class="w"><span style="--w:1">Sport</span></span></h3>
+              <p class="story__spec" role="img" aria-label="215 hp. 3.0L V6 MIVEC engine"><span class="story__num" data-to="215" aria-hidden="true">215</span><span class="story__unit" aria-hidden="true">hp</span></p>
+              <p class="story__speclabel" aria-hidden="true">3.0L V6 MIVEC engine</p>
               <div class="story__cta"><a class="btn btn--line" href="#cars" data-mega-i="4">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
             </article>
             <article class="story__item" data-s="next" inert>
+              <p class="story__kind">SUV</p>
+              <h3 class="story__name"><span class="w"><span style="--w:0">Outlander</span></span></h3>
+              <p class="story__spec" role="img" aria-label="181 hp. 2.5 L engine power"><span class="story__num" data-to="181" aria-hidden="true">181</span><span class="story__unit" aria-hidden="true">hp</span></p>
+              <p class="story__speclabel" aria-hidden="true">2.5 L engine power</p>
+              <div class="story__cta"><a class="btn btn--line" href="#cars" data-mega-i="5">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+            </article>
+            <article class="story__item" data-s="next" inert>
               <p class="story__kind">Pickup</p>
-              <h3 class="story__name" aria-label="L200"><span class="w"><span style="--w:0">L200</span></span></h3>
+              <h3 class="story__name"><span class="w"><span style="--w:0">L200</span></span></h3>
               <p class="story__spec" role="img" aria-label="330 Nm. Diesel torque for heavy loads"><span class="story__num" data-to="330" aria-hidden="true">330</span><span class="story__unit" aria-hidden="true">Nm</span></p>
               <p class="story__speclabel" aria-hidden="true">Diesel torque for heavy loads</p>
               <div class="story__cta"><a class="btn btn--solid" href="#cars">Explore all vehicles <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
@@ -320,6 +337,7 @@
             <option value="Outlander Sport" data-id="outlander-sport">Outlander Sport</option>
             <option value="Destinator" data-id="destinator-m-line">Destinator</option>
             <option value="Pajero Sport" data-id="pajero-sport">Pajero Sport</option>
+            <option value="Montero Sport" data-id="montero-sport">Montero Sport</option>
             <option value="Outlander" data-id="outlander">Outlander</option>
             <option value="L200" data-id="l200-glx-diesel">L200</option>
             <option value="Not sure yet">Not sure yet</option>

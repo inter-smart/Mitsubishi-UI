@@ -9,7 +9,7 @@ if ($base === '') {
     http_response_code(404);
     exit;
 }
-$pages = ['index', 'about', 'vehicles', 'destinator', 'l200', 'outlander', 'outlander-sport', 'xpander', 'pajero-sport', 'parts', 'fleet', 'compare', 'media', 'blog', 'contact', 'brochures',
+$pages = ['index', 'about', 'vehicles', 'destinator', 'l200', 'outlander', 'outlander-sport', 'xpander', 'pajero-sport', 'montero-sport', 'parts', 'fleet', 'compare', 'media', 'blog', 'contact', 'brochures',
     'privacy-policy', 'terms-and-conditions', 'data-protection', 'legal-disclaimer'];
 header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

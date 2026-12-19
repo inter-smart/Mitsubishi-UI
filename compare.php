@@ -46,6 +46,9 @@
   <section data-slug="pajero-sport" data-name="Pajero Sport">
     <div data-variant data-id="pajero-sport" data-trim="Pajero Sport" data-img="assets/cars/pajero-sport.png" data-photo="false" data-engine="2.4L Turbo Diesel" data-trans="Automatic" data-cyl="4" data-drive="Super Select 4WD-II" data-fuel="Diesel" data-body="Mid-size SUV" data-power="133 kW @ 3,500 rpm" data-torque="430 Nm @ 2,500 rpm" data-w="1042" data-h="409"></div>
   </section>
+  <section data-slug="montero-sport" data-name="Montero Sport">
+    <div data-variant data-id="montero-sport" data-trim="Montero Sport" data-img="assets/cars/montero-sport.png" data-photo="false" data-engine="3.0L V6 MIVEC" data-trans="8-Speed Automatic" data-cyl="6" data-drive="2WD / 4WD" data-fuel="Petrol" data-body="SUV" data-power="215 HP / 6,000 rpm" data-torque="285 Nm / 4,000 rpm" data-w="1042" data-h="409"></div>
+  </section>
   <section data-slug="outlander" data-name="Outlander">
     <div data-variant data-id="outlander" data-trim="Outlander" data-img="assets/cars/outlander-sport-h-line.png" data-photo="false" data-engine="1.5L Turbo Mild Hybrid" data-trans="CVT" data-cyl="4" data-drive="FWD / S-AWC AWD" data-fuel="Petrol" data-body="SUV" data-power="174 HP / 5,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="660" data-h="252"></div>
   </section>

@@ -27,6 +27,13 @@
     const lit = document.createElement('i'); lit.style.clipPath = 'polygon(' + c.p.split(',').map(q => q.trim().split(' ').map(v => v + '%').join(' ')).join(',') + ')';
     lamp.appendChild(lit); wrap.appendChild(lamp);
   }
+  // slider arrows: scroll the card row one page at a time; shown only when the cards overflow
+  const prev = document.querySelector('.mega__arr--prev'), next = document.querySelector('.mega__arr--next');
+  const sync = () => { const max = grid.scrollWidth - grid.clientWidth, over = max > 2; prev.hidden = next.hidden = !over; prev.classList.toggle('is-off', grid.scrollLeft <= 2); next.classList.toggle('is-off', grid.scrollLeft >= max - 2); }; // not .disabled: a disabled button loses focus and the menu's focusout handler would close the dropdown
+  const step = d => grid.scrollBy({ left: d * grid.clientWidth * 0.8, behavior: 'smooth' });
+  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  grid.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); new MutationObserver(sync).observe(document.getElementById('header') || document.body, { attributes: true, attributeFilter: ['class'] });
+  sync();
   const run = () => grid.querySelectorAll('.mcard__img').forEach(enhance);
   run();
 })();

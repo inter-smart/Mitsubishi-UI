@@ -133,3 +133,44 @@ Open: none above P3. Accepted: QA-19 (informational Chrome notice). Blocked by e
 ## 10. Final QA verdict
 
 **PASS WITH WARNINGS.** No P0 issue was found; the P1 (exposed `.env` on non-Apache servers) is fixed and verified on Apache. Home, model, compare, vehicles and contact pages score 96-100 for accessibility and 100 for best practices (contact 77 from the third-party map), with no console errors on the home page, no overflow at 12 widths and working forms/menu/popup. Cross-browser, the W3C Nu validator, throttled performance and header verification could not be done, so those criteria are NOT TESTED rather than passed.
+
+---
+
+## QA run 2026-12-19 (after content-in-HTML, Outlander / Outlander Sport / Montero Sport, Media hidden)
+
+**Scope:** 23 pages (live build served with `php -S`, `.php` URLs), handbook `FRONTEND-QA-TEST.md` phases 1-8 where tooling allowed. **Not run:** W3C Nu validator (no Java; `html-validate` 8 used instead), Firefox/Safari/Edge, real-device and screen-reader tests, real SMTP send, response-header check (headers come from `.htaccess`, `php -S` ignores it), Google PSI (API quota exceeded for this key, so the production PSI report could not be read; compared against the previous commit instead).
+
+| Check | Result |
+|---|---|
+| PHP lint (source + live), `node --check` all JS | pass |
+| `html-validate` on 23 rendered pages | 0 errors after fixes (16 style warnings: `role="region"` on carousels) |
+| Local asset / link integrity (href, src, srcset) | 0 broken |
+| 23 pages x 390 and 1440 px (46 loads): horizontal overflow, broken images, HTTP 4xx, JS errors, h1 count, unnamed buttons/links, unlabeled inputs | 0 findings |
+| Lighthouse (desktop) a11y / best practices / SEO, 15 pages | 100 / 100 / 100 except About 96 (contrast, see QA-33) |
+| Forms, popup, mobile menu, "Show more", gallery tabs | pass (validation errors shown, popup opens/closes, menu lists 7 models) |
+
+### Issues found
+
+| ID | Sev | Page | Issue | Status |
+|---|---|---|---|---|
+| QA-30 | P2 | outlander | Unbalanced `div` in the variant panel (unclosed `section`, stray `</div>`), from the new page build. | Fixed, validator clean. |
+| QA-31 | P2 | article | Article text was double-escaped (`&amp;ndash;`, `&lt;em>` shown as text) after converting articles from JS to HTML. | Fixed. |
+| QA-32 | P3 | home | `aria-label` on the six story `h3` headings (invalid ARIA, 6 validator errors). | Fixed (words are real text). |
+| QA-33 | P3 | about | Contrast 1.47:1 on animated scroll-reveal text (`opacity .16` mid-animation in the lab run). Design colour, not changed. | Flagged, not fixed (handbook: colours are never edited). |
+| QA-34 | P2 | build | `npm run build:js` still built the deleted `data.js` (would fail). | Fixed. |
+| QA-35 | P2 | home | Performance regression introduced by this work: the first story photo moved from JS into the HTML as an eager image, so the browser fetched it during page load. Desktop LCP 0.7 s to 1.1-2.3 s (render delay 540 ms to ~2 s). | Fixed (`loading="lazy"` on story photos). Desktop now 97-98, LCP 0.8-1.1 s. |
+| QA-36 | P3 | SEO | `sitemap.xml` still lists `/media` and `/blog` although Media is hidden from the menus; both pages stay reachable. | Open (product decision). |
+| QA-37 | P3 | live | `canonical`/Open Graph tags need `SITE_URL` in the server `.env` (none locally, so not verified). Hidden-section HTML comments ("TODO: hidden for now") ship in the served HTML. | Open / noted. |
+
+### Performance (Lighthouse 12, simulated throttling, `php -S`, no gzip/cache headers, so absolute numbers are lower than production)
+
+Same method, previous commit (133e75e) vs now, repeated runs because the compare page swings 70 to 82 between identical builds:
+
+| Page | Previous | Now |
+|---|---|---|
+| Home desktop | 97-100, LCP 0.7-1.0 s | 97-98, LCP 0.8-1.1 s |
+| Home mobile | 64-82, LCP 3.5-4.1 s | 71-86, LCP 3.8-4.2 s, TBT 60-320 ms |
+| L200 mobile | 62-75, LCP 5.4-6.8 s | 73-75, LCP 5.2-6.8 s |
+| Vehicles / Contact / Compare | 90/99, 94/98, 71/82 | 87/100, 95/98, 68/81 (within noise) |
+
+CLS 0.000 on all pages. Mobile performance stays below the handbook target of 100 (hero video and GSAP work, as in QA-27); it did not get worse. The PSI scores of the production site were not available.

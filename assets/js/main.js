@@ -350,11 +350,12 @@
     thSync(); requestAnimationFrame(thSync); on(window, 'load', thSync);
     on($('#scPrev'), 'click', () => go(state.idx - 1, -1, true));
     on($('#scNext'), 'click', () => go(state.idx + 1, 1, true));
-    on(playBtn, 'click', () => setPlaying(!state.playing));
+    // pressing Play means "run now": the mouse is on the stage and the button holds focus, which would otherwise keep the timer paused until you click away
+    on(playBtn, 'click', () => { if (!state.playing) state.hover = state.focus = false; setPlaying(!state.playing); });
     on(stage, 'keydown', e => { if (e.target !== stage) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(state.idx + 1, 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.idx - 1, -1, true); } });
     on(stage, 'mouseenter', () => { state.hover = true; refreshTimer(); });
     on(stage, 'mouseleave', () => { state.hover = false; refreshTimer(); });
-    on(stage, 'focusin', () => { state.focus = true; refreshTimer(); });
+    on(stage, 'focusin', e => { state.focus = e.target !== playBtn && e.target.matches(':focus-visible'); refreshTimer(); }); // mouse clicks and the play button must not pause it
     on(stage, 'focusout', () => { state.focus = false; refreshTimer(); });
     on(document, 'visibilitychange', () => refreshTimer());
 
