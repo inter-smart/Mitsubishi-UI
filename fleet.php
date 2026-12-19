@@ -1,10 +1,11 @@
-<?php
-$title = 'Fleet Solutions | Mitsubishi Motors Libya';
-$desc = 'Fleet solutions from Mitsubishi Motors Libya: tailored business plans, the right vehicle for your business and help financing your fleet.';
-$active = 'fleet';
-$cssBundle = 'fleet';
-$bodyClass = 'pg-fleet';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Fleet Solutions | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Fleet solutions from Mitsubishi Motors Libya: tailored business plans, the right vehicle for your business and help financing your fleet.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-fleet.min.css">
+</head>
+<body class="inner pg-fleet" data-header="dark" data-active="fleet">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="fleetPage">
 <section class="ph ph--fleet">
   <div class="ph__bg" data-parallax><img src="assets/img/dev-dunes-single-cab.webp" alt="Black Mitsubishi L200 single cab kicking up dust in the mountains" width="1942" height="809" loading="eager" decoding="async"></div><div class="ph__shade"></div>
@@ -51,4 +52,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">The right car for your business</h2><p class="lede" data-a>Talk to the fleet team about the vehicles that fit your work.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

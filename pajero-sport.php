@@ -1,12 +1,12 @@
-<?php
-$title = 'Pajero Sport | Mitsubishi Motors Libya';
-$desc = 'Mitsubishi Pajero Sport in Libya: A refined, powerful mid-size SUV built for the journey.';
-$active = 'cars';
-$cssBundle = 'model';
-$bodyClass = 'vd xf pg-pajero-sport';
-$preload = 'assets/img/pajero-banner.webp';
-$preloadSrcset = 'assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Pajero Sport | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Mitsubishi Pajero Sport in Libya: A refined, powerful mid-size SUV built for the journey.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="preload" href="assets/img/pajero-banner.webp" as="image" imagesrcset="assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/page-model.min.css">
+</head>
+<body class="inner vd xf pg-pajero-sport" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="pajeroSportPage modelPage">
 <section class="xh xh--c" style="--ac:#3a7bd5" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/pajero-banner.webp" srcset="assets/img/pajero-banner-960.webp 960w, assets/img/pajero-banner.webp 2000w" sizes="100vw" alt="" width="2000" height="1422" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
@@ -73,4 +73,6 @@ include "main.php"; ?>
 
 <a class="nextm" href="destinator" data-a><span>Next vehicle</span><b>Destinator</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/destinator-m-line.webp" alt="" width="600" height="266" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:13.994%;top:60.873%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:15.9044% 83.4494%"></i><i class="wheel" aria-hidden="true" style="left:72.194%;top:59.473%;width:12.012%;background-image:url(assets/cars/destinator-m-line.webp);background-size:832.5008% auto;background-position:82.0498% 81.5302%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:4.7%;top:47%;width:3.5%;height:14.1%"><i style="clip-path:polygon(0% 4.5%,66.1% 3.6%,98.4% 0%,100% 70.5%,96% 100%,58.1% 95.5%,25.8% 90.9%,9.7% 79.5%,0% 61.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:2857.1429% auto;background-position:4.8705% 54.7148%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.6%;top:33.6%;width:5.2%;height:15.6%"><i style="clip-path:polygon(0% 3.3%,57.4% 0%,82% 7.4%,96.7% 21.8%,100% 34.2%,95.6% 52.7%,91.3% 69.1%,84.7% 85.6%,71% 97.1%,51.9% 100%,47.5% 52.7%,45.4% 32.1%,32.8% 17.7%,8.2% 7.4%);background-image:url(assets/cars/destinator-m-line.webp);background-size:1923.0769% auto;background-position:94.5148% 39.8104%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

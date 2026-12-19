@@ -1,11 +1,12 @@
-<?php
-$home = true;
-$title = 'Mitsubishi Motors Libya | Drive your Ambition';
-$desc = 'Explore the full Mitsubishi range in Libya: Outlander, Destinator, XForce, Montero Sport, L200 and more. Genuine parts, service centres and fleet solutions.';
-$active = 'home';
-$cssBundle = 'home';
-$preload = 'assets/cars/destinator-m-line.webp';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Mitsubishi Motors Libya | Drive your Ambition</title>
+  <meta name="description" content="Explore the full Mitsubishi range in Libya: Outlander, Destinator, XForce, Montero Sport, L200 and more. Genuine parts, service centres and fleet solutions.">
+  <script>document.documentElement.classList.add('js');if(matchMedia('(min-width: 1024px) and (min-height: 600px)').matches)document.documentElement.classList.add('snap');</script>
+  <link rel="preload" href="assets/cars/destinator-m-line.webp" as="image">
+  <link rel="stylesheet" href="assets/css/page-home.min.css">
+</head>
+<body data-active="home">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="homePage">
     <!-- 2. HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -233,4 +234,7 @@ include "main.php"; ?>
       </div>
     </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/data.min.js"></script>
+<script src="assets/js/main.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

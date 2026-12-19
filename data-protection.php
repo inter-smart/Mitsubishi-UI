@@ -1,10 +1,11 @@
-<?php
-$title = 'Data Protection | Mitsubishi Motors Libya';
-$desc = 'How Mitsubishi Motors Libya looks after the personal data you share with us.';
-$active = '';
-$cssBundle = 'legal';
-$hdr = 'solid';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Data Protection | Mitsubishi Motors Libya</title>
+  <meta name="description" content="How Mitsubishi Motors Libya looks after the personal data you share with us.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-legal.min.css">
+</head>
+<body class="inner" data-header="solid">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="dataProtectionPage legalPage">
 <section class="ph ph--editorial"><div class="wrap ph__in"><p class="eyebrow" data-a>Legal information</p><h1 class="big ph__title" data-split>Data Protection</h1><p class="lede" data-a>How we look after the information you share with us.</p></div></section>
 <section class="legal sec sec--paper"><div class="wrap">
@@ -14,4 +15,6 @@ include "main.php"; ?>
   </div>
 </div></section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

@@ -1,9 +1,11 @@
-<?php
-$title = 'About Us | Mitsubishi Motors Libya';
-$desc = 'Middle East Group is one of Libya\'s leading automobile distributors, associated with Mitsubishi Motors Corporation for more than 25 years.';
-$active = 'about';
-$cssBundle = 'about';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>About Us | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Middle East Group is one of Libya's leading automobile distributors, associated with Mitsubishi Motors Corporation for more than 25 years.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-about.min.css">
+</head>
+<body class="inner" data-header="dark" data-active="about">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="aboutPage">
 <section class="ph ph--about">
   <div class="wrap ph__in"><p class="eyebrow" data-a>About us &middot; Distributors over 25 years</p><h1 class="big ph__title" data-split>More than <span class="accent">25 years</span> with Mitsubishi</h1></div>
@@ -92,4 +94,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Let’s talk cars</h2><p class="lede" data-a>Visit our team in Tripoli or get in touch online.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

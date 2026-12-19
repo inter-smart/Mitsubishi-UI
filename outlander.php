@@ -1,12 +1,12 @@
-<?php
-$title = 'Outlander | Mitsubishi Motors Libya';
-$desc = 'Mitsubishi Outlander in Libya: An agile compact SUV for the city and the weekend.';
-$active = 'cars';
-$cssBundle = 'model';
-$bodyClass = 'vd xf pg-outlander';
-$preload = 'assets/img/story-outlander.webp';
-$preloadSrcset = 'assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Outlander | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Mitsubishi Outlander in Libya: An agile compact SUV for the city and the weekend.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="preload" href="assets/img/story-outlander.webp" as="image" imagesrcset="assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/page-model.min.css">
+</head>
+<body class="inner vd xf pg-outlander" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="outlanderPage modelPage">
 <section class="xh xh--c" style="--ac:#c7ccd4" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-outlander.webp" srcset="assets/img/story-outlander-960.webp 960w, assets/img/story-outlander.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
@@ -80,4 +80,6 @@ include "main.php"; ?>
 
 <a class="nextm" href="xpander" data-a><span>Next vehicle</span><b>Xpander</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/xpander.webp" alt="" width="600" height="210" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:17.8%;top:62.3214%;width:10.5%;background-image:url(assets/cars/xpander.webp);background-size:952.381% auto;background-position:19.8883% 88.9762%"></i><i class="wheel" aria-hidden="true" style="left:71.7%;top:60.8214%;width:10.5%;background-image:url(assets/cars/xpander.webp);background-size:952.381% auto;background-position:80.1117% 86.8346%"></i><i class="lamp lamp--head" aria-hidden="true" style="left:9%;top:37%;width:6%;height:13%"></i><i class="lamp lamp--tail" aria-hidden="true" style="left:85.5%;top:16%;width:5.5%;height:16%"></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

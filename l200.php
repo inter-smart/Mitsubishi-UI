@@ -1,12 +1,12 @@
-<?php
-$title = 'L200 | Mitsubishi Motors Libya';
-$desc = 'Mitsubishi L200 in Libya: A rugged pickup built for work and adventure.';
-$active = 'cars';
-$cssBundle = 'model';
-$bodyClass = 'vd xf pg-l200';
-$preload = 'assets/img/l200-intro.webp';
-$preloadSrcset = 'assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>L200 | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Mitsubishi L200 in Libya: A rugged pickup built for work and adventure.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="preload" href="assets/img/l200-intro.webp" as="image" imagesrcset="assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/page-model.min.css">
+</head>
+<body class="inner vd xf pg-l200" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="l200Page modelPage">
 <section class="xh xh--c" style="--ac:#e8902a" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/l200-intro.webp" srcset="assets/img/l200-intro-960.webp 960w, assets/img/l200-intro.webp 2000w" sizes="100vw" alt="" width="2000" height="1412" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
@@ -91,4 +91,6 @@ include "main.php"; ?>
 
 <a class="nextm" href="outlander" data-a><span>Next vehicle</span><b>Outlander</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/outlander-sport-h-line.webp" alt="" width="600" height="229" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.4808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:755.3783% auto;background-position:14.3852% 91.3195%"></i><i class="wheel" aria-hidden="true" style="left:71.8808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:755.3783% auto;background-position:82.8486% 91.3195%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:3.9%;top:45.8%;width:2.3%;height:13.8%"><i style="clip-path:polygon(19% 4.1%,66.7% 0%,93.7% 15.1%,100% 71.2%,85.7% 93.8%,54% 100%,22.2% 88.4%,3.2% 57.5%,0% 19.9%);background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:4347.8261% auto;background-position:3.9918% 53.1323%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:88.4%;top:30.3%;width:9.1%;height:6.9%"><i style="clip-path:polygon(0% 8.3%,63.7% 0%,94% 16.7%,100% 54.2%,98.4% 100%,79.8% 88.9%,39.5% 54.2%,3.2% 30.6%);background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:1098.9011% auto;background-position:97.2497% 32.5456%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

@@ -16,6 +16,8 @@
   const hasGSAP = !!(window.gsap && window.ScrollTrigger);
   const animate = () => hasGSAP && !reduceMQ.matches;
   if (!hasGSAP) html.classList.remove('js');
+  /* the shared header carries no active link; the page names its own in <body data-active> (live pages also get it from PHP) */
+  const act = $('.nav a[data-nav="' + document.body.dataset.active + '"]'); if (act) { act.classList.add('is-active'); act.setAttribute('aria-current', 'page'); }
 
   /* ------------------------------------------------------------------ config wiring */
   const waUrl = text => 'https://wa.me/' + C.whatsapp.number + '?text=' + encodeURIComponent(text || C.whatsapp.text);

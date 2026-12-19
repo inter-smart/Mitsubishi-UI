@@ -6,7 +6,7 @@ wheels roll as the car drives in. Static HTML/CSS/JS (GSAP + ScrollTrigger), no 
 ## Run it
 
 ```bash
-npm install        # optional: only needed to refresh vendor files (gsap + fonts are already copied into /vendor and /assets/fonts)
+npm install        # optional: only needed to refresh vendor files (gsap + fonts are already copied into /assets/vendor and /assets/fonts)
 npm start          # php -S localhost:8080 (needs PHP on PATH) -> http://localhost:8080/index.php
 ```
 
@@ -15,9 +15,10 @@ Any static host works (the site is plain files). The local server adds HTTP rang
 ## Structure
 
 ```
-main.php                document shell: head, noindex meta, opens body, loads includes/header.php
-includes/               header.php (header, mobile menu, opens main), footer.php (footer, dock, scripts, closes html), sprite.php
-*.php pages             variables, include main.php, one #pageWrapper, include footer.php
+*.php pages             plain HTML: `<?php include "main.php"; ?>`, the page's own title/description/css, `<body>`, `<?php include "includes/header.php"; ?>`, one #pageWrapper, `<?php include "includes/footer.php"; ?>`. No PHP variables, conditions or functions. Every page (home included) uses the same header.php and footer.php; each page lists its own scripts between footer.php and footer-end.php; the active menu item is `<body data-active="...">`
+main.php                shared <head> lines (doctype, meta, icon, font preload, app css)
+includes/               header.php, footer.php, footer-end.php, sprite.php (shared markup); form-guard.php, mail-template.php (used by send-mail.php)
+scripts/live-convert.js, scripts/live-templates/main.php   `npm run build:live` turns the above into the live PHP (variables, $home conditions, asset() versions, CSP nonce, form token, canonical/OG) automatically
 index.php               home page content (13 sections, in order)
 assets/sass/           SASS source (handbook ch. 08): app.sass, pages.sass, layers 0-abstracts ... 5-pages
 assets/css/            compiled CSS: app.min.css + page-<family>.min.css (generated, committed)
@@ -26,7 +27,7 @@ assets/js/data.js      the 9 showcase vehicles: specs, image, wheel geometry
 assets/js/main.js      showcase, GSAP motion system, nav, fleet selector, form, teardown
 assets/cars/*.webp      transparent vehicle cutouts (+ wheel geometry in data.js)
 assets/img, assets/video, assets/fonts, assets/icons
-vendor/                 gsap.min.js, ScrollTrigger.min.js
+assets/vendor/             gsap.min.js, ScrollTrigger.min.js
 scripts/vendor.js       copies vendor files out of node_modules
 robots.txt              blocks crawlers until go-live (remove with the noindex meta in main.php)
 ```

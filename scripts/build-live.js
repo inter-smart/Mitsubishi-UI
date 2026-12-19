@@ -1,4 +1,7 @@
-/* Builds the production folder  live/  from the project:  node scripts/build-live.js   (or: npm run build:live)
+/* Builds the production folder  live/  from the project. Pages are plain .html in the project; this script turns each into the PHP page the live site runs
+ * (scripts/live-templates/ holds the PHP shell: CSP nonce, asset ?v= versioning, canonical/OG tags, form token).
+ *
+ * Builds the production folder  live/  from the project:  node scripts/build-live.js   (or: npm run build:live)
  *
  * live/ holds only what the site needs at runtime (pages, includes, compiled CSS, minified JS, media, vendor libs, PHPMailer) and is what you
  * upload to the web root. It differs from the development tree in these ways:
@@ -10,7 +13,7 @@
  * Nothing in the source tree is changed. Run `npm run build` first so assets/css and assets/js/*.min.js are current. */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..'), live = path.join(root, 'live');
-const rd = f => fs.readFileSync(path.join(root, f), 'utf8');
+const rd = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n'); // LF whatever the checkout's line endings
 const wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(live, f)), { recursive: true }); fs.writeFileSync(path.join(live, f), s); };
 
 fs.rmSync(live, { recursive: true, force: true }); fs.mkdirSync(live);
@@ -26,21 +29,24 @@ function copyDir(rel, filter = () => true) {
   }
 }
 for (const f of fs.readdirSync(root).filter(f => f.endsWith('.php'))) fs.copyFileSync(path.join(root, f), path.join(live, f));
-copyDir('includes'); copyDir('vendor'); copyDir('assets', r => !skipAsset(r));
+copyDir('includes');
+fs.rmSync(path.join(live, 'includes/footer-end.php')); // folded into the generated footer.php below
+const gen = require('./live-convert.js')(root, rd, wr, (s, a, label) => { if (!s.includes(a)) throw new Error('live build: ' + label + ' not found'); return s; });
+for (const [f, t] of Object.entries(gen.pages)) wr(f, t);
+wr('includes/header.php', gen.header); wr('includes/footer.php', gen.footer); wr('includes/sprite.php', gen.sprite);
+copyDir('assets', r => !skipAsset(r));
 if (!fs.existsSync(path.join(root, 'php-vendor/autoload.php'))) throw new Error('php-vendor missing: run  composer install --no-dev  first');
 copyDir('php-vendor');
 
 /* ---------- live-only changes ---------- */
 const must = (s, a, label) => { if (!s.includes(a)) throw new Error('live build: ' + label + ' not found'); return s; };
 // 1. indexing on, errors hidden
-let main = rd('main.php');
+let main = gen.main;
 const noindex = '  <meta name="robots" content="noindex, nofollow">\n';
 main = must(main, noindex, 'noindex meta').replace(noindex, '');
 main = main.replace(/^<\?php\n/, "<?php\nini_set('display_errors', '0'); // live: never show PHP errors to visitors (they go to the server error log)\n");
 wr('main.php', main);
 wr('send-mail.php', must(rd('send-mail.php'), 'declare(strict_types=1);', 'strict_types').replace('declare(strict_types=1);', "declare(strict_types=1);\nini_set('display_errors', '0');")); // declare() has to stay the first statement
-// 2. 404 page works at any URL depth
-wr('404.php', must(rd('404.php'), '$active', '404 vars').replace(/^<\?php\n/, "<?php\n$baseHref = '/'; // live: site is served from the domain root, so use root-relative URLs\n"));
 // 3. robots + sitemap: plain files, so they work on Apache and Nginx alike (no rewrite rules, no .env needed)
 const SITE = (process.env.SITE_URL || 'https://mitsubishi-libya.middleeastgrp.com').replace(/\/$/, '');
 fs.rmSync(path.join(live, 'sitemap.php')); // the dev version needs SITE_URL from .env; live ships the static file instead

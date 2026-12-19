@@ -1,10 +1,11 @@
-<?php
-$title = 'Genuine Mitsubishi Parts | Mitsubishi Motors Libya';
-$desc = '100% genuine Mitsubishi parts and accessories for all vehicles supplied by Middle East Group in Libya.';
-$active = 'parts';
-$cssBundle = 'parts';
-$bodyClass = 'pg-parts';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Genuine Mitsubishi Parts | Mitsubishi Motors Libya</title>
+  <meta name="description" content="100% genuine Mitsubishi parts and accessories for all vehicles supplied by Middle East Group in Libya.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-parts.min.css">
+</head>
+<body class="inner pg-parts" data-header="dark" data-active="parts">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="partsPage">
 <section class="ph ph--parts">
   <div class="ph__bg" data-parallax data-reveal-bg><img src="assets/img/parts-bg.jpg" alt="" width="1920" height="1080" loading="eager" decoding="async"></div><div class="ph__shade"></div>
@@ -60,4 +61,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Need advice on a part?</h2><p class="lede" data-a>Our parts team is ready to help you find the right fit.</p><div data-a><a class="btn btn--solid" href="contact">Contact parts team <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

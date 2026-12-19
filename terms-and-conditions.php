@@ -1,10 +1,11 @@
-<?php
-$title = 'Terms and Conditions | Mitsubishi Motors Libya';
-$desc = 'The terms that apply when you use the Mitsubishi Motors Libya website.';
-$active = '';
-$cssBundle = 'legal';
-$hdr = 'solid';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Terms and Conditions | Mitsubishi Motors Libya</title>
+  <meta name="description" content="The terms that apply when you use the Mitsubishi Motors Libya website.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-legal.min.css">
+</head>
+<body class="inner" data-header="solid">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="termsAndConditionsPage legalPage">
 <section class="ph ph--editorial"><div class="wrap ph__in"><p class="eyebrow" data-a>Legal information</p><h1 class="big ph__title" data-split>Terms and Conditions</h1><p class="lede" data-a>Please read these terms before using this website.</p></div></section>
 <section class="legal sec sec--paper"><div class="wrap">
@@ -14,4 +15,6 @@ include "main.php"; ?>
   </div>
 </div></section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

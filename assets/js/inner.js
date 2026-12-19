@@ -7,6 +7,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const html = document.documentElement, body = document.body;
+  /* the shared header carries no active link; the page names its own in <body data-active> (live pages also get it from PHP) */
+  const act = $('.nav a[data-nav="' + body.dataset.active + '"]'); if (act) { act.classList.add('is-active'); act.setAttribute('aria-current', 'page'); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const desk = matchMedia('(min-width: 1024px)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');

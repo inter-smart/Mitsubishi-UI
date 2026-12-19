@@ -1,10 +1,11 @@
-<?php
-$title = 'Contact Us | Mitsubishi Motors Libya';
-$desc = 'Contact Mitsubishi Motors Libya: head office, phone numbers, email and enquiry form.';
-$active = 'contact';
-$cssBundle = 'contact';
-$hdr = 'solid';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Contact Us | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Contact Mitsubishi Motors Libya: head office, phone numbers, email and enquiry form.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-contact.min.css">
+</head>
+<body class="inner" data-header="solid" data-active="contact">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="contactPage">
 <section class="ph ph--contact"><div class="wrap ph__in"><p class="eyebrow" data-a>Contact us</p><h1 class="big ph__title" data-split>Let&rsquo;s talk <span class="accent">cars</span></h1><p class="lede" data-a>We would love to hear from you. Visit, call or send us a message.</p></div></section>
 <section class="cn sec sec--paper" aria-labelledby="cn-t"><div class="wrap">
@@ -25,4 +26,6 @@ include "main.php"; ?>
 </div></section>
 <section class="mapx"><iframe title="Mitsubishi Motors Libya office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Swani+Road+Al+Fallah+Street+Tripoli+Libya&amp;output=embed"></iframe></section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

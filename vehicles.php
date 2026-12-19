@@ -1,9 +1,11 @@
-<?php
-$title = 'Discover Our Vehicles | Mitsubishi Motors Libya';
-$desc = 'See the full lineup of Mitsubishi vehicles in Libya and find the one that best fits you: Destinator, L200, Outlander and Xpander.';
-$active = 'cars';
-$cssBundle = 'vehicles';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Discover Our Vehicles | Mitsubishi Motors Libya</title>
+  <meta name="description" content="See the full lineup of Mitsubishi vehicles in Libya and find the one that best fits you: Destinator, L200, Outlander and Xpander.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-vehicles.min.css">
+</head>
+<body class="inner" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="vehiclesPage">
 <section class="ph ph--vehicles">
   <div class="drift" aria-hidden="true"><i></i><i></i></div>
@@ -81,4 +83,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Make an Enquiry</h2><p class="lede" data-a>Speak to our team about the vehicle that suits you.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

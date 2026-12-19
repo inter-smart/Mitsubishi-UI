@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="footer__main">
       <div class="footer__id">
-        <div class="footer__brand"><a class="footer__logo footer__logo--main" href="<?= $top ?>" aria-label="Mitsubishi Motors Libya"><img src="assets/img/logo-main.png" alt="Mitsubishi Motors, Drive your Ambition" width="201" height="186" loading="lazy"></a></div>
+        <div class="footer__brand"><a class="footer__logo footer__logo--main" href="./" aria-label="Mitsubishi Motors Libya"><img src="assets/img/logo-main.png" alt="Mitsubishi Motors, Drive your Ambition" width="201" height="186" loading="lazy"></a></div>
         <ul class="footer__social">
           <li><a href="https://www.facebook.com/Middle-East-Group-101187085923646" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a></li>
           <li><a href="https://www.instagram.com/official.middleeastgrp/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a></li>
@@ -47,30 +47,10 @@
 </footer>
 <nav class="dock" id="dock" aria-label="Quick contact">
   <a href="#" data-wa target="_blank" rel="noopener" class="dock__wa"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
-<?php if ($home) : ?>
-  <a href="#" data-tel class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
-  <a href="#contact" class="dock__enq" data-enquiry><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
-<?php else : ?>
-  <a href="tel:+218918804961" class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
-  <a href="contact" class="dock__enq"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
-<?php endif; ?>
+  <a href="tel:+218918804961" data-tel class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
+  <a href="contact" class="dock__enq" data-enquiry><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
 </nav>
-<?php if (!$home) : ?>
-<script nonce="<?= $mmkNonce ?>">window.MMK_NAV=[{"slug":"destinator","name":"Destinator","kind":"SUV","img":"assets/cars/destinator-m-line.webp","ar":0.444},{"slug":"l200","name":"L200","kind":"Pickup","img":"assets/cars/l200-glx-diesel.webp","ar":0.426},{"slug":"outlander","name":"Outlander","kind":"SUV","img":"assets/cars/outlander-sport-h-line-hd.webp","ar":0.382},{"slug":"xpander","name":"Xpander","kind":"Family MPV","img":"assets/cars/xpander.webp","ar":0.3505},{"slug":"pajero-sport","name":"Pajero Sport","kind":"SUV","img":"assets/cars/pajero-sport.webp","ar":0.3925}];</script>
-<?php endif; ?>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="<?= asset('assets/js/config.js') ?>"></script>
-<?php if ($home) : ?>
-<script src="<?= asset('assets/js/data.min.js') ?>"></script>
-<script src="<?= asset('assets/js/main.min.js') ?>"></script>
-<?php else : ?>
-<?php foreach ($pageScripts as $src) : ?>
-<script src="<?= asset($src) ?>"></script>
-<?php endforeach; ?>
-<script src="<?= asset('assets/js/inner.min.js') ?>"></script>
-<?php endif; ?>
-<script src="<?= asset('assets/js/megacar.min.js') ?>"></script>
-<script src="<?= asset('assets/js/enquire.min.js') ?>"></script>
-</body>
-</html>
+<script>window.MMK_NAV=[{"slug":"destinator","name":"Destinator","kind":"SUV","img":"assets/cars/destinator-m-line.webp","ar":0.444},{"slug":"l200","name":"L200","kind":"Pickup","img":"assets/cars/l200-glx-diesel.webp","ar":0.426},{"slug":"outlander","name":"Outlander","kind":"SUV","img":"assets/cars/outlander-sport-h-line-hd.webp","ar":0.382},{"slug":"xpander","name":"Xpander","kind":"Family MPV","img":"assets/cars/xpander.webp","ar":0.3505},{"slug":"pajero-sport","name":"Pajero Sport","kind":"SUV","img":"assets/cars/pajero-sport.webp","ar":0.3925}];</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/config.js"></script>

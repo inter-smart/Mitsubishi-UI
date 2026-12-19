@@ -1,9 +1,11 @@
-<?php
-$title = 'Explore Our Brochures | Mitsubishi Motors Libya';
-$desc = 'Download Mitsubishi brochures for the Destinator, L200, Outlander and Xpander.';
-$active = 'cars';
-$cssBundle = 'brochures';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Explore Our Brochures | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Download Mitsubishi brochures for the Destinator, L200, Outlander and Xpander.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-brochures.min.css">
+</head>
+<body class="inner" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="brochuresPage">
 <section class="ph ph--bro"><div class="drift" aria-hidden="true"><i></i><i></i></div><div class="wrap ph__in"><p class="eyebrow" data-a>Brochures</p><h1 class="big ph__title" data-split>Explore Our <span class="accent">Brochures</span></h1><p class="lede" data-a>Everything you need to know about each vehicle, in one place.</p></div></section>
 <section class="brl sec sec--ink"><div class="wrap">
@@ -16,4 +18,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Talk to the team</h2><p class="lede" data-a>Questions about a model? We are here to help.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

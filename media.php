@@ -1,10 +1,11 @@
-<?php
-$title = 'In the spotlight | Mitsubishi Motors Libya';
-$desc = 'News and events from Mitsubishi Motors Libya.';
-$active = 'media';
-$cssBundle = 'media';
-$hdr = 'solid';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>In the spotlight | Mitsubishi Motors Libya</title>
+  <meta name="description" content="News and events from Mitsubishi Motors Libya.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-media.min.css">
+</head>
+<body class="inner" data-header="solid" data-active="media">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="mediaPage">
 <section class="ph ph--editorial"><div class="wrap ph__in"><p class="eyebrow" data-a>Media</p><h1 class="big ph__title" data-split>In the <span class="accent">spotlight</span></h1><p class="lede" data-a>What&rsquo;s new at Mitsubishi.</p></div></section>
 <section class="news sec sec--paper"><div class="wrap">
@@ -18,4 +19,6 @@ include "main.php"; ?>
   <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Stay in the loop</h2><p class="lede" data-a>Ask our team about the latest offers and vehicles.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
 </section>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

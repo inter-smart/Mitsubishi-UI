@@ -1,12 +1,12 @@
-<?php
-$title = 'Destinator | Mitsubishi Motors Libya';
-$desc = 'Mitsubishi Destinator in Libya: A bold, modern SUV built for the family.';
-$active = 'cars';
-$cssBundle = 'model';
-$bodyClass = 'vd xf pg-destinator';
-$preload = 'assets/img/story-destinator.webp';
-$preloadSrcset = 'assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Destinator | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Mitsubishi Destinator in Libya: A bold, modern SUV built for the family.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="preload" href="assets/img/story-destinator.webp" as="image" imagesrcset="assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/page-model.min.css">
+</head>
+<body class="inner vd xf pg-destinator" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="destinatorPage modelPage">
 <section class="xh xh--c" style="--ac:#8fb4d9" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-destinator.webp" srcset="assets/img/story-destinator-960.webp 960w, assets/img/story-destinator.webp 2400w" sizes="100vw" alt="" width="2400" height="1322" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
@@ -80,4 +80,6 @@ include "main.php"; ?>
 
 <a class="nextm" href="l200" data-a><span>Next vehicle</span><b>L200</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/l200-glx-diesel.webp" alt="" width="600" height="256" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:11.962%;top:58.9958%;width:11.676%;background-image:url(assets/cars/l200-glx-diesel.webp);background-size:856.4577% auto;background-position:13.5433% 81.2709%"></i><i class="wheel" aria-hidden="true" style="left:68.062%;top:59.7958%;width:11.676%;background-image:url(assets/cars/l200-glx-diesel.webp);background-size:856.4577% auto;background-position:77.0595% 82.3729%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5%;top:46.2%;width:1.8%;height:5.4%"><i style="clip-path:polygon(0% 16.4%,34.4% 0%,100% 9.8%,97.9% 96.7%,20.8% 100%,0% 83.6%);background-image:url(assets/cars/l200-glx-diesel.webp);background-size:5555.5556% auto;background-position:5.0916% 48.8372%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:90.9%;top:37.4%;width:3.9%;height:17.4%"><i style="clip-path:polygon(23.7% 1.8%,88.1% 0%,100% 34.1%,96.6% 73.9%,91.5% 99.1%,13.6% 100%,0% 99.1%,13.6% 91.6%,20.3% 58.4%);background-image:url(assets/cars/l200-glx-diesel.webp);background-size:2564.1026% auto;background-position:94.589% 45.2785%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

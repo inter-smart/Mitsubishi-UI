@@ -1,4 +1,3 @@
-<?php /* SVG icon sprite, referenced as <use href="#i-name"> */ ?>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>

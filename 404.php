@@ -1,10 +1,11 @@
-<?php
-$title = 'Page not found | Mitsubishi Motors Libya';
-$desc = 'The page you are looking for could not be found.';
-$active = '';
-$cssBundle = 'notfound';
-$hdr = 'solid';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Page not found | Mitsubishi Motors Libya</title>
+  <meta name="description" content="The page you are looking for could not be found.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="stylesheet" href="assets/css/page-notfound.min.css">
+</head>
+<body class="inner" data-header="solid">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="notFoundPage">
 <section class="nf">
   <div class="drift" aria-hidden="true"><i></i><i></i></div>
@@ -15,4 +16,6 @@ include "main.php"; ?>
 </section>
 <h2 class="sr">Explore the site</h2>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>

@@ -1,12 +1,12 @@
-<?php
-$title = 'Xpander | Mitsubishi Motors Libya';
-$desc = 'Mitsubishi Xpander in Libya: A spacious family MPV with room for everyone.';
-$active = 'cars';
-$cssBundle = 'model';
-$bodyClass = 'vd xf pg-xpander';
-$preload = 'assets/img/story-xpander.webp';
-$preloadSrcset = 'assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w';
-include "main.php"; ?>
+<?php include "main.php"; ?>
+  <title>Xpander | Mitsubishi Motors Libya</title>
+  <meta name="description" content="Mitsubishi Xpander in Libya: A spacious family MPV with room for everyone.">
+  <script>document.documentElement.classList.add('js','ip');</script>
+  <link rel="preload" href="assets/img/story-xpander.webp" as="image" imagesrcset="assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/page-model.min.css">
+</head>
+<body class="inner vd xf pg-xpander" data-header="dark" data-active="cars">
+<?php include "includes/header.php"; ?>
 <div id="pageWrapper" class="xpanderPage modelPage">
 <section class="xh xh--c" style="--ac:#ff4545" aria-labelledby="xh-t">
   <div class="xh__bg" data-parallax data-hero-img><img src="assets/img/story-xpander.webp" srcset="assets/img/story-xpander-960.webp 960w, assets/img/story-xpander.webp 2400w" sizes="100vw" alt="" width="2400" height="1128" fetchpriority="high" decoding="async"></div><div class="xh__shade"></div>
@@ -73,4 +73,6 @@ include "main.php"; ?>
 
 <a class="nextm" href="pajero-sport" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
-<?php include "./includes/footer.php"; ?>
+<?php include "includes/footer.php"; ?>
+<script src="assets/js/inner.min.js"></script>
+<?php include "includes/footer-end.php"; ?>
