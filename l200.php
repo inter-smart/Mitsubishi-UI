@@ -76,7 +76,7 @@
   </div>
 </section>
 
-<section class="xl" aria-label="Legal"><div class="wrap"><p class="note note--dark">Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details.</p></div></section>
+<section class="xl" aria-label="Legal"><div class="wrap"><!-- TODO: hidden on model pages for now, remove the comment markers to show it again: <p class="note note--dark">Note: Vehicle images are for representational purposes only and are not actual vehicle images</p> --><p class="note note--dark">Note: Equipment may vary by market. Please consult Mitsubishi Motors Libya for details.</p></div></section>
 
 <section class="xka" id="next-step" aria-labelledby="xka-t">
   <div class="wrap"><h2 class="xh2 xh2--dk" id="xka-t" data-a>Take the next step</h2>
@@ -89,7 +89,7 @@
   </div>
 </section>
 
-<a class="nextm" href="outlander" data-a><span>Next vehicle</span><b>Outlander</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/outlander-sport-h-line.webp" alt="" width="600" height="229" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.4808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:755.3783% auto;background-position:14.3852% 91.3195%"></i><i class="wheel" aria-hidden="true" style="left:71.8808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:755.3783% auto;background-position:82.8486% 91.3195%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:3.9%;top:45.8%;width:2.3%;height:13.8%"><i style="clip-path:polygon(19% 4.1%,66.7% 0%,93.7% 15.1%,100% 71.2%,85.7% 93.8%,54% 100%,22.2% 88.4%,3.2% 57.5%,0% 19.9%);background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:4347.8261% auto;background-position:3.9918% 53.1323%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:88.4%;top:30.3%;width:9.1%;height:6.9%"><i style="clip-path:polygon(0% 8.3%,63.7% 0%,94% 16.7%,100% 54.2%,98.4% 100%,79.8% 88.9%,39.5% 54.2%,3.2% 30.6%);background-image:url(assets/cars/outlander-sport-h-line.webp);background-size:1098.9011% auto;background-position:97.2497% 32.5456%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+<a class="nextm" href="xpander" data-a><span>Next vehicle</span><b>Xpander</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/xpander.webp" alt="" width="600" height="210" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:17.8%;top:62.3214%;width:10.5%;background-image:url(assets/cars/xpander.webp);background-size:952.381% auto;background-position:19.8883% 88.9762%"></i><i class="wheel" aria-hidden="true" style="left:71.7%;top:60.8214%;width:10.5%;background-image:url(assets/cars/xpander.webp);background-size:952.381% auto;background-position:80.1117% 86.8346%"></i><i class="lamp lamp--head" aria-hidden="true" style="left:9%;top:37%;width:6%;height:13%"></i><i class="lamp lamp--tail" aria-hidden="true" style="left:85.5%;top:16%;width:5.5%;height:16%"></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
 <?php include "includes/footer.php"; ?>
 <script src="assets/js/inner.min.js"></script>

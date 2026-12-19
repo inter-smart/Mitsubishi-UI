@@ -13,7 +13,7 @@ const q = v => "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 module.exports = function convert(root, rd, wr, must) {
   const local = f => rd(f);
   /* main.php */
-  const keys = ['<meta charset', '<meta name="viewport"', '<meta name="robots"', '<meta name="theme-color"', '<link rel="icon"', '<link rel="preload" href="assets/fonts', '<link rel="stylesheet" href="assets/css/app'];
+  const keys = ['<meta charset', '<meta name="viewport"', '<meta name="mmk-endpoint"', '<meta name="robots"', '<meta name="theme-color"', '<link rel="icon"', '<link rel="preload" href="assets/fonts', '<link rel="stylesheet" href="assets/css/app'];
   let main = rd('scripts/live-templates/main.php').split('\n');
   const mine = local('main.php').split('\n').filter(l => l.trim() && !/^<!DOCTYPE|^<html|^<head>/.test(l));
   if (mine.length !== keys.length) throw new Error('live build: main.php must hold exactly these head lines: ' + keys.join(' | ') + '. A new line needs scripts/live-convert.js (and the live main.php template) updated.');
@@ -58,8 +58,8 @@ module.exports = function convert(root, rd, wr, must) {
     if (body.includes('<?')) throw new Error(file + ': PHP code in page content (pages are plain HTML)');
     pages[name + '.php'] = '<?php\n' + vars.join('\n') + '\ninclude "main.php"; ?>\n' + nonce(body) + '\n<?php include "./includes/footer.php"; ?>\n';
   }
-  const foot = nonce(local('includes/footer.php')), at = foot.indexOf('assets/js/config.js"></script>\n');
-  if (at < 0 || !homeScripts || !innerScript) throw new Error('live build: footer.php must end with the config.js script, and the pages need their scripts before footer-end.php');
+  const foot = nonce(local('includes/footer.php')), at = foot.indexOf('assets/vendor/ScrollTrigger.min.js"></script>\n');
+  if (at < 0 || !homeScripts || !innerScript) throw new Error('live build: footer.php must end with the ScrollTrigger script, and the pages need their scripts before footer-end.php');
   const cut = foot.indexOf('\n', at) + 1;
   const footer = asset(foot.slice(0, cut)) + '<?php if ($home) : ?>\n' + homeScripts.map(tag).join('') + '<?php else : ?>\n<?php foreach ($pageScripts as $src) : ?>\n<script src="<?= asset($src) ?>"></script>\n<?php endforeach; ?>\n' + tag(innerScript) + '<?php endif; ?>\n' + asset(nonce(local('includes/footer-end.php')));
   return { main: mainTxt, header, footer, sprite, pages };

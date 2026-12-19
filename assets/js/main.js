@@ -6,9 +6,10 @@
 (() => {
   'use strict';
 
-  const C = window.MMK_CONFIG, M = window.MMK_MODELS;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  // the vehicle list is plain HTML (#thumbs buttons, see index.php); read it here, nothing is hard-coded in JS
+  const M = $$('#thumbs .thumb').map(b => { const d = b.dataset; return { id: d.id, name: $('b', b).textContent, price: $('small', b).textContent, img: $('img', b).getAttribute('src'), intro: d.intro, ar: +d.ar, scale: +d.scale, lift: +(d.lift || 0), wheels: d.wheels.split(',').map(Number) }; });
   const html = document.documentElement;
   const ac = new AbortController();
   const on = (t, e, f, o) => t.addEventListener(e, f, Object.assign({ signal: ac.signal }, o));
@@ -18,27 +19,6 @@
   if (!hasGSAP) html.classList.remove('js');
   /* the shared header carries no active link; the page names its own in <body data-active> (live pages also get it from PHP) */
   const act = $('.nav a[data-nav="' + document.body.dataset.active + '"]'); if (act) { act.classList.add('is-active'); act.setAttribute('aria-current', 'page'); }
-
-  /* ------------------------------------------------------------------ config wiring */
-  const waUrl = text => 'https://wa.me/' + C.whatsapp.number + '?text=' + encodeURIComponent(text || C.whatsapp.text);
-  $$('[data-tel]').forEach(a => { a.href = 'tel:' + C.phone.tel; });
-  $$('[data-tel-text]').forEach(el => { el.textContent = C.phone.display; });
-  $$('[data-wa]').forEach(a => { a.href = waUrl(); });
-  $$('[data-parts-tel]').forEach(a => { a.href = 'tel:' + C.partsPhone.tel; a.textContent = C.partsPhone.display; });
-  $$('[data-maps]').forEach(a => { a.href = C.mapsUrl; });
-  $$('[data-address]').forEach(el => { el.innerHTML = C.address.map(l => '<span>' + l + '</span>').join('<br>'); });
-  // footer social icons are intentionally inert (no outbound redirects)
-  const offEl = $('[data-footer-offices]');
-  if (offEl) offEl.innerHTML = C.footerOffices.map(o =>
-    '<div class="office"><h3>' + o.name + '</h3><a class="office__addr" href="' + o.mapsUrl + '" target="_blank" rel="noopener"><address>' + o.address.join('<br>') + '</address></a>' +
-    '<p>' + o.phones.map(p => '<a href="tel:' + p.tel + '">' + p.display + '</a>').join('') + '</p></div>').join('');
-  const hoursEl = $('[data-hours]');
-  const coEl = $('[data-contact-offices]');
-  if (coEl) coEl.innerHTML = C.footerOffices.map((o, i) => '<div><h3 class="eyebrow">' + (i ? o.name : 'Libya phones') + '</h3>' + (i ? '<address class="co__addr">' + o.address.join('<br>') + '</address>' : '') + '<ul class="svc">' + o.phones.map(p => '<li><span>Phone</span><a href="tel:' + p.tel + '">' + p.display + '</a></li>').join('') + '</ul></div>').join('');
-  if (hoursEl) hoursEl.innerHTML = C.hours.map(([d, t]) => '<div><dt>' + d + '</dt><dd>' + t + '</dd></div>').join('');
-  const svcEl = $('[data-svc]');
-  if (svcEl) svcEl.innerHTML = C.serviceCentres.map(s => '<li><span>' + s.name + '</span><a href="tel:' + s.tel + '">' + s.display + '</a></li>').join('');
-  if (C.enquiry.email) { const m = $('[data-mail]'); m.href = 'mailto:' + C.enquiry.email; m.textContent = C.enquiry.email; m.hidden = false; m.closest('li').hidden = false; $('[data-mail-fallback]').hidden = true; }
 
   const header = $('#header'), dock = $('#dock');
   let ctx, autoTween, destroyed = false;
@@ -139,8 +119,8 @@
   const dt = { box: $('#details'), grid: $('#dtGrid'), panel: $('#dtPanel'), tabs: $$('[data-dt]') };
   let dtTab = 'design', dtTimer, dtReady = false;
   function dtFill(m) {
-    const d = m.details[dtTab];
-    dt.grid.innerHTML = d.rows.map(([k, v]) => '<div><dt>' + k + '</dt><dd' + (v === 'On request' ? ' class="is-na"' : '') + '>' + v + '</dd></div>').join('');
+    const src = $('#dtData [data-model="' + m.id + '"] [data-tab="' + dtTab + '"]');
+    dt.grid.innerHTML = src ? src.innerHTML : '';
   }
   // smooth swap: fade the content out, fill it, fade back in (CSS handles the motion; instant when reduced motion)
   function dtShow(m) {
@@ -192,15 +172,8 @@
   }
 
   /* ------------------------------------------------------------------ cars mega menu (desktop) + mobile sub list */
-  const PAGES = { destinator: 'destinator', l200: 'l200', outlander: 'outlander', xpander: 'xpander', pajerosport: 'pajero-sport' };
-  const pageFor = m => PAGES[String(m.name).toLowerCase().replace(/[ ]+/g, '')] || 'vehicles'; // model detail page, or the listing for models without one
   function initMega() {
     const mega = $('#mega'), navCars = $('#navCars'), link = $('a', navCars), desk = matchMedia('(min-width: 1024px)');
-    $('#megaGrid').innerHTML = M.map((m, i) =>
-      '<a class="mcard" href="' + pageFor(m) + '">' +
-      '<span class="mcard__img"><img src="' + m.img + '" alt="" width="520" height="' + Math.round(520 * m.ar) + '" loading="lazy" decoding="async"></span>' +
-      '<b>' + m.name + '</b><span class="mcard__cta">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>').join('');
-    $('#menuCars').innerHTML = M.map((m, i) => '<li><a href="' + pageFor(m) + '">' + m.name + '</a></li>').join('');
     let t;
     const open = () => { if (!desk.matches) return; clearTimeout(t); header.classList.add('mega-open'); link.setAttribute('aria-expanded', 'true'); };
     const close = (delay = 0) => { clearTimeout(t); t = setTimeout(() => { header.classList.remove('mega-open'); link.setAttribute('aria-expanded', 'false'); }, delay); };
@@ -226,33 +199,15 @@
    * Scroll progress p (0..1) picks the active vehicle and a local value q (0..1) that drives the slow drift of its photograph.
    * Photographs are placed so the vehicle always sits clear of the text (layout() below). Only transform and opacity animate. */
   function initStory() {
-    const S = M.filter(m => m.story), n = S.length; // vehicles with a story photograph (appended showcase-only models are skipped)
     const track = $('#storyTrack'), root = $('#story'), stage = $('.story__sticky'), bg = $('#stBg'), copy = $('#stCopy'), ticks = $('#stTicks'), now = $('#stNow'); if (!track) return;
-    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    bg.innerHTML = S.map((m, i) => {
-      const p = m.story.photo;
-      return '<div class="story__bgl" data-s="' + (i ? 'next' : 'now') + '"><img src="' + p.src + '.webp" srcset="' + p.src + '-960.webp 1000w, ' + p.src + '.webp ' + (p.big || 2400) + 'w" sizes="100vw" alt="" width="' + Math.round(1000 * p.ar) + '" height="1000" decoding="async"' + (i ? ' loading="lazy"' : '') + '></div>';
-    }).join('');
-    copy.innerHTML = S.map((m, i) => {
-      const s = m.story, sp = s.spec, last = i === n - 1;
-      const words = s.name.split(' ').map((w, k) => '<span class="w"><span style="--w:' + k + '">' + esc(w) + '</span></span>').join(' ');
-      return '<article class="story__item" data-s="' + (i ? 'next' : 'now') + '"' + (i ? ' inert' : '') + '>' +
-        '<p class="story__kind">' + esc(s.kind) + '</p>' +
-        '<h3 class="story__name" aria-label="' + esc(s.name) + '">' + words + '</h3>' +
-        '<p class="story__spec" role="img" aria-label="' + sp.value + ' ' + esc(sp.unit) + '. ' + esc(sp.label) + '"><span class="story__num" data-to="' + sp.value + '" aria-hidden="true">' + sp.value + '</span><span class="story__unit" aria-hidden="true">' + esc(sp.unit) + '</span></p>' +
-        '<p class="story__speclabel" aria-hidden="true">' + esc(sp.label) + '</p>' +
-        '<div class="story__cta">' + (last
-          ? '<a class="btn btn--solid" href="#cars">Explore all vehicles <svg class="ic"><use href="#i-arrow-right"/></svg></a>'
-          : '<a class="btn btn--line" href="#cars" data-mega-i="' + i + '">Explore vehicle <svg class="ic"><use href="#i-arrow-right"/></svg></a>') + '</div></article>';
-    }).join('');
-    ticks.innerHTML = S.map((m, i) => '<button type="button" data-i="' + i + '" aria-label="Show ' + esc(m.story.name) + ' (' + pad(i + 1) + ' of ' + pad(n) + ')"' + (i ? '' : ' aria-current="true"') + '></button>').join('');
-    const layers = $$('.story__bgl', bg), items = $$('.story__item', copy), nums = $$('.story__num', copy), tk = $$('button', ticks);
+    const layers = $$('.story__bgl', bg), items = $$('.story__item', copy), nums = $$('.story__num', copy), tk = $$('button', ticks), n = items.length; // the slides are plain HTML in index.php
+    const photos = layers.map(l => { const d = l.firstElementChild.dataset; return { ar: +d.ar, cw: +d.cw, fx: +d.fx, fy: +d.fy, dy: +(d.dy || 0) }; });
 
     // size and place each photograph so it covers the stage and the vehicle lands in the clear area (right on desktop, upper middle on mobile)
     function layout() {
       const w = stage.clientWidth, h = stage.clientHeight, wide = w >= 1024;
       layers.forEach((l, i) => {
-        const p = S[i].story.photo, img = l.firstElementChild;
+        const p = photos[i], img = l.firstElementChild;
         const ih = Math.max(wide ? h * 1.05 : 0, (w + 140) / p.ar, (w * (wide ? .5 : .85) / p.cw) / p.ar), iw = ih * p.ar; // car ~half the screen wide on desktop, most of it on mobile
         const tx = wide ? w * .66 : w * .5, ty = wide ? h * .6 : h * .34;
         const bx = Math.min(-70, Math.max(w - iw + 70, tx - p.fx * iw)), by = (wide ? Math.min(0, Math.max(h - ih, ty - p.fy * ih)) : 0) + (p.dy || 0) * h; // dy: extra nudge down, as a share of the stage height
@@ -372,13 +327,6 @@
     $('#scTotal').textContent = pad(n);
     playBtn.setAttribute('aria-pressed', String(state.playing));
     playBtn.setAttribute('aria-label', state.playing ? 'Pause automatic rotation' : 'Start automatic rotation');
-    // thumbnails
-    thumbs.innerHTML = M.map((m, i) =>
-      '<button class="thumb" role="tab" type="button" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
-      '<img src="' + m.img + '" alt="" width="420" height="' + Math.round(420 * m.ar) + '" loading="lazy" decoding="async"><b>' + m.name + '</b><small>' + m.price + '</small></button>').join('');
-    // vehicle select in form
-    $('#f-vehicle').innerHTML = '<option value="">Select a vehicle</option>' + M.map(m => '<option value="' + m.name + '" data-id="' + m.id + '">' + m.name + '</option>').join('') + '<option value="Not sure yet">Not sure yet</option>';
-
     const first = buildCar(M[0]); carBox.appendChild(first.el); fillInfo(M[0], 0);
     if (hasGSAP) gsap.set(first.el, { x: 0 });
 
@@ -493,22 +441,14 @@
       if (!ok) { setStatus('Please correct the highlighted fields.', 'err'); fields.find(f => f.closest('.field').classList.contains('is-invalid')).focus(); return; }
       if (form.elements.website.value) { setStatus('Thank you. Your enquiry has been received.', 'ok'); form.reset(); return; } // honeypot
       const data = { name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), email: form.elements.email.value.trim(), vehicle: form.elements.vehicle.value, message: form.elements.message.value.trim(), type: form.dataset.type || 'General', source: location.href };
-      const text = ['New enquiry (' + data.type + ')', 'Name: ' + data.name, 'Phone: ' + data.phone, 'Email: ' + data.email, 'Vehicle: ' + (data.vehicle || 'n/a'), data.message && 'Message: ' + data.message].filter(Boolean).join('\n');
       btn.disabled = true; btn.setAttribute('aria-busy', 'true'); setStatus('Sending your enquiry...', '');
       try {
-        if (C.enquiry.endpoint) {
-          const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(C.enquiry.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal });
-          clearTimeout(t); if (!res.ok) throw new Error('HTTP ' + res.status);
-          setStatus('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
-        } else {
-          const mailTo = data.type === 'Fleet' && C.enquiry.fleetEmail ? C.enquiry.fleetEmail : C.enquiry.email;
-          if (mailTo) { location.href = 'mailto:' + mailTo + '?subject=' + encodeURIComponent('Website enquiry: ' + (data.vehicle || data.type)) + '&body=' + encodeURIComponent(text); setStatus('Opening your email app with the enquiry ready to send.', 'ok'); }
-          else { window.open(waUrl(text), '_blank', 'noopener'); setStatus('Opening WhatsApp with your enquiry ready to send. You can also call ' + C.phone.display + '.', 'ok'); }
-          form.reset();
-        }
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+        const res = await fetch((document.querySelector('meta[name="mmk-endpoint"]') || {}).content, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal });
+        clearTimeout(t); if (!res.ok) throw new Error('HTTP ' + res.status);
+        setStatus('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
       } catch (err) {
-        setStatus('Sorry, we could not send your enquiry. Please call ' + C.phone.display + ' or message us on WhatsApp.', 'err');
+        setStatus('Sorry, we could not send your enquiry. Please call us or message us on WhatsApp.', 'err');
       } finally { btn.disabled = false; btn.removeAttribute('aria-busy'); }
     });
   }
@@ -520,7 +460,7 @@
     const root = document.documentElement, footer = $('.footer'), mq = matchMedia('(min-width: 1024px) and (min-height: 600px)');
     const TOL = 4, GAP = 80;
     let points = [], free = { a: 0, b: 0 }, anim = null, lastEv = 0, lastAbs = 0, tStart = null, max = 0;
-    const top = el => el.getBoundingClientRect().top + scrollY;
+    const top = el => el ? el.getBoundingClientRect().top + scrollY : 0; // 0 when a section is hidden (it is already a snap point)
     const near = (a, b) => Math.abs(a - b) <= TOL;
 
     function measure() {

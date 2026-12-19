@@ -2,10 +2,7 @@
  * Sends the same way as the other forms: endpoint (if configured), else the sales mailbox, else WhatsApp. */
 (() => {
   'use strict';
-  const C = window.MMK_CONFIG || {}, enq = C.enquiry || {};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const VEHICLES = ['Destinator', 'L200', 'Outlander', 'Xpander', 'Pajero Sport'];
-  const MAIL = 'sales@middleeastgrp.com', PHONE = '+218 918 804 961';
   let dlg, form, status, lastFocus;
 
   const isTrigger = a => {
@@ -16,30 +13,13 @@
   };
   const vehicleFrom = a => {
     try { const v = new URL(a.getAttribute('href') || '', location.href).searchParams.get('vehicle'); if (v) return v; } catch (e) { /* ignore */ }
-    const m = location.pathname.match(/\/(destinator|l200|outlander|xpander|pajero-sport)(?:\.php)?$/i);
-    return m ? (VEHICLES.find(x => x.toLowerCase().replace(/\s+/g, '-') === m[1].toLowerCase()) || '') : '';
+    const m = location.pathname.match(/\/([a-z0-9-]+)(?:\.php)?$/i); // a model page: match its slug against the popup's vehicle list
+    const o = m && $$('#eq-vehicle option').find(x => x.value === '' ? false : x.textContent.toLowerCase().replace(/\s+/g, '-') === m[1].toLowerCase());
+    return o ? o.textContent : '';
   };
 
-  function field(name, label, type, auto, req, ph) {
-    return '<div class="field"><label for="eq-' + name + '">' + label + (req ? ' <i>*</i>' : '') + '</label><input id="eq-' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + auto + '"' + (req ? ' required' : '') + (ph ? ' placeholder="' + ph + '"' : '') + '><span class="err" aria-live="polite"></span></div>';
-  }
-
   function build() {
-    dlg = document.createElement('div'); dlg.className = 'eq'; dlg.hidden = true;
-    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'eq-title');
-    dlg.innerHTML = '<div class="eq__bg" data-eq-close></div><div class="eq__box">' +
-      '<button type="button" class="eq__x" data-eq-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>' +
-      '<p class="eyebrow">Mitsubishi Motors Libya</p><h2 class="eq__t" id="eq-title">Enquire now</h2>' +
-      '<p class="eq__lede">Tell us what you are looking for and our team will get back to you.</p>' +
-      '<form class="eq__form" novalidate>' +
-      field('name', 'Name', 'text', 'name', true) + field('phone', 'Phone number', 'tel', 'tel', true, '+218 ...') + field('email', 'Email', 'email', 'email', true) +
-      '<div class="field"><label for="eq-vehicle">Vehicle</label><select id="eq-vehicle" name="vehicle"><option value="">Select a vehicle</option>' + VEHICLES.map(v => '<option>' + v + '</option>').join('') + '</select></div>' +
-      '<div class="field field--wide"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="3"></textarea></div>' +
-      '<div class="field field--wide eq__consent"><label><input type="checkbox" name="consent" required> <span>I agree to be contacted about my enquiry.</span></label><span class="err" aria-live="polite"></span></div>' +
-      '<input class="eq__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button class="btn btn--solid eq__send" type="submit"><span>Send enquiry</span></button><p class="form__status" role="status" aria-live="polite"></p></form></div>';
-    document.body.appendChild(dlg);
-    form = $('form', dlg); status = $('.form__status', dlg);
+    dlg = $('.eq'); form = $('form', dlg); status = $('.form__status', dlg); // the popup is plain HTML in includes/footer-end.php
     dlg.addEventListener('click', e => { if (e.target.closest('[data-eq-close]')) close(); });
     document.addEventListener('keydown', e => { if (dlg.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'Tab') trap(e); });
     bind();
@@ -70,19 +50,13 @@
       if (!ok) { say('Please correct the highlighted fields.', 'err'); const bad = req.find(i => i.closest('.field').classList.contains('is-invalid')); if (bad) bad.focus(); return; }
       if (form.elements.website.value) { say('Thank you. Your enquiry has been received.', 'ok'); form.reset(); return; }
       const d = { name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), email: form.elements.email.value.trim(), vehicle: form.elements.vehicle.value, message: form.elements.message.value.trim(), type: 'Enquiry', source: location.href };
-      const text = ['New enquiry (popup)', 'Name: ' + d.name, 'Phone: ' + d.phone, 'Email: ' + d.email, d.vehicle && 'Vehicle: ' + d.vehicle, d.message && 'Message: ' + d.message, 'Page: ' + d.source].filter(Boolean).join('\n');
       const btn = $('.eq__send', form); btn.disabled = true; say('Sending your enquiry...', '');
       try {
-        if (enq.endpoint) {
-          const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(d), signal: ctl.signal }); clearTimeout(t);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          say('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
-        } else {
-          location.href = 'mailto:' + (enq.email || MAIL) + '?subject=' + encodeURIComponent('Website enquiry: ' + (d.vehicle || 'General')) + '&body=' + encodeURIComponent(text);
-          say('Opening your email app with the enquiry ready to send. You can also call ' + PHONE + '.', 'ok'); form.reset();
-        }
-      } catch (err) { say('Sorry, we could not send your enquiry. Please call ' + PHONE + ' or message us on WhatsApp.', 'err'); }
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+        const res = await fetch((document.querySelector('meta[name="mmk-endpoint"]') || {}).content, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(d), signal: ctl.signal }); clearTimeout(t);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        say('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
+      } catch (err) { say('Sorry, we could not send your enquiry. Please call us or message us on WhatsApp.', 'err'); }
       finally { btn.disabled = false; }
     });
   }

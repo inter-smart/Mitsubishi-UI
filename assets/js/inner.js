@@ -3,7 +3,6 @@
  * a pinned horizontal story. Transform/opacity/clip-path only. Everything honours prefers-reduced-motion and degrades with no GSAP. */
 (() => {
   'use strict';
-  const C = window.MMK_CONFIG || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const html = document.documentElement, body = document.body;
@@ -39,14 +38,6 @@
     addEventListener('scroll', () => { if (!raf) target = cur = scrollY; }, { passive: true });
   }
 
-  /* ------------------------------------------------------------ config wiring */
-  const wa = 'https://wa.me/' + (C.whatsapp ? C.whatsapp.number : '218918804961') + '?text=' + encodeURIComponent(C.whatsapp ? C.whatsapp.text : 'Hello Mitsubishi Motors Libya, I would like to make an enquiry.');
-  $$('[data-wa]').forEach(a => { a.href = wa; });
-  $$('[data-brochure]').forEach(a => {
-    const url = (C.brochures || {})[a.dataset.brochure];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.firstChild.textContent = a.dataset.label + ' '; const n = $('[data-brochure-note]'); if (n) n.hidden = true; }
-  });
-
   /* ------------------------------------------------------------ header, menu, dock */
   const header = $('#header'), dock = $('#dock'), toggle = $('.header__toggle'), menu = $('#menu');
   const onScroll = () => { header.classList.toggle('is-solid', scrollY > 40); if (dock) dock.classList.toggle('is-on', scrollY > 500); };
@@ -61,10 +52,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
   desk.addEventListener('change', () => { if (desk.matches) setMenu(false); });
 
-  /* cars mega menu: four vehicles, photographs, names and Explore Model links */
+  /* cars mega menu (cards are plain HTML in includes/header.php) */
   (function mega() {
-    const nav = window.MMK_NAV || [], grid = $('#megaGrid'), li = $('#navCars'); if (!grid || !li) return;
-    grid.innerHTML = nav.map(m => '<a class="mcard" href="' + m.slug + '"><span class="mcard__img"><img src="' + m.img + '" alt="" width="520" height="' + Math.round(520 * m.ar) + '" loading="lazy"></span><b>' + m.name + '</b><span class="mcard__kind">' + m.kind + '</span><span class="mcard__cta">Explore Model <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>').join('');
+    const li = $('#navCars'); if (!li) return;
     const link = $('a', li), mg = $('#mega'); let t;
     const open = () => { if (!desk.matches) return; clearTimeout(t); header.classList.add('mega-open'); link.setAttribute('aria-expanded', 'true'); };
     const close = (d = 0) => { clearTimeout(t); t = setTimeout(() => { header.classList.remove('mega-open'); link.setAttribute('aria-expanded', 'false'); }, d); };
@@ -333,20 +323,12 @@
       if (form.elements.website.value) { setS('Thank you. Your enquiry has been received.', 'ok'); form.reset(); return; }
       const g = k => { const el = $$('[name]', form).find(x => base(x.name) === k); return el ? el.value.trim() : ''; };
       const data = { name: g('name'), phone: g('phone'), email: g('email'), vehicle: g('vehicle'), part: g('part'), company: g('company'), size: g('size'), message: g('message'), type: form.dataset.type, source: location.href };
-      const text = ['New enquiry (' + data.type + ')', 'Name: ' + data.name, 'Phone: ' + data.phone, 'Email: ' + data.email, data.company && 'Company: ' + data.company, data.vehicle && 'Vehicle: ' + data.vehicle, data.part && 'Part: ' + data.part, data.size && 'Fleet size: ' + data.size, data.message && 'Message: ' + data.message].filter(Boolean).join('\n');
-      const enq = C.enquiry || {};
       btn.disabled = true; setS('Sending your enquiry...', '');
       try {
-        if (enq.endpoint) {
-          const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-          const res = await fetch(enq.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal }); clearTimeout(t);
-          if (!res.ok) throw new Error('HTTP ' + res.status); setS('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
-        } else {
-          const to = data.type === 'Parts' ? 'parts@middleeastgrp.com' : 'sales@middleeastgrp.com';
-          location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + (data.vehicle || data.type)) + '&body=' + encodeURIComponent(text);
-          setS('Opening your email app with the enquiry ready to send. You can also message us on WhatsApp or call +218 918 804 961.', 'ok'); form.reset();
-        }
-      } catch (err) { setS('Sorry, we could not send your enquiry. Please call +218 918 804 961 or message us on WhatsApp.', 'err'); }
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+        const res = await fetch((document.querySelector('meta[name="mmk-endpoint"]') || {}).content, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Form-Token': (document.querySelector('meta[name="mmk-form-token"]') || {}).content || '' }, body: JSON.stringify(data), signal: ctl.signal }); clearTimeout(t);
+        if (!res.ok) throw new Error('HTTP ' + res.status); setS('Thank you. Your enquiry has been sent and our team will be in touch.', 'ok'); form.reset();
+      } catch (err) { setS('Sorry, we could not send your enquiry. Please call us or message us on WhatsApp.', 'err'); }
       finally { btn.disabled = false; }
     });
   });
@@ -354,7 +336,9 @@
 
   /* ------------------------------------------------------------ compare (add variants one by one) */
   (function compare() {
-    const data = window.MMK_COMPARE, grid = $('#cmpTable'); if (!data || !grid) return;
+    const grid = $('#cmpTable'); if (!grid) return;
+    // the vehicles and their specs are plain HTML in compare.php (#cmpData): one <section> per model, one <div data-variant> per variant
+    const data = $$('#cmpData > section').map(sec => ({ slug: sec.dataset.slug, name: sec.dataset.name, variants: $$('[data-variant]', sec).map(e => { const v = Object.assign({}, e.dataset); v.photo = v.photo === 'true'; v.w = +v.w; v.h = +v.h; return v; }) }));
     const only = $('#cmpDiffOnly'), none = $('#cmpNone'), MAX = 4, TBC = 'On request';
     const qs = new URLSearchParams(location.search);
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -408,16 +392,11 @@
 
   /* ------------------------------------------------------------ article page */
   (function article() {
-    const box = $('#art'); if (!box) return;
-    const q = new URLSearchParams(location.search), A = window.MMK_ARTICLES, kind = q.get('k') === 'blog' ? 'blog' : 'news';
-    const a = (A[kind] || []).find(x => x.id === q.get('id')) || A[kind][0];
-    document.title = a.title + ' | Mitsubishi Motors Libya';
-    $('#artTitle').textContent = a.title; $('#artMeta').textContent = a.cat + (a.date ? '  ·  ' + a.date : '');
-    $('#artBack').href = kind === 'blog' ? 'blog' : 'media';
-    const blogBtn = $('#artBlogBtn'); if (blogBtn) blogBtn.hidden = kind === 'news';
-    $('#artFig').innerHTML = '<img src="' + a.img + '" alt="" width="1200" height="800" decoding="async">';
-    if (a.body) { $('#artBody').innerHTML = a.body.map(s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).reduce((o, t) => t.indexOf('## ') === 0 ? o + '<h3>' + t.slice(3) + '</h3>' : t.indexOf('- ') === 0 ? (o.endsWith('</ul>') ? o.slice(0, -5) : o + '<ul>') + '<li>' + t.slice(2) + '</li></ul>' : o + '<p>' + t + '</p>', ''); return; }
-    $('#artBody').innerHTML = '<p>' + a.ex + '</p>' + (a.cta ? '<p>' + a.cta + '</p>' : '') + '<p class="ph-note">The full article text is being prepared and will appear here. For details in the meantime, contact our team on +218 918 804 961.</p>';
+    // every article is plain HTML in article.php (<article class="art" data-kind data-id hidden>); show the one named in ?k=&id=
+    const all = $$('article.art[data-id]'); if (!all.length) return;
+    const q = new URLSearchParams(location.search), kind = q.get('k') === 'blog' ? 'blog' : 'news';
+    const a = all.find(x => x.dataset.kind === kind && x.dataset.id === q.get('id')) || all.find(x => x.dataset.kind === kind) || all[0];
+    a.hidden = false; document.title = a.dataset.title + ' | Mitsubishi Motors Libya';
   })();
 
   /* ------------------------------------------------------------ go */

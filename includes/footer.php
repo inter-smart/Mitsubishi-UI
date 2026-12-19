@@ -17,7 +17,7 @@
             <li><a href="vehicles">Cars</a></li>
             <li><a href="parts">Parts</a></li>
             <li><a href="fleet">Fleet</a></li>
-            <li><a href="media">Media</a></li>
+            <!-- TODO: hidden for now, remove the comment markers to show it again: Media link <li><a href="media">Media</a></li> -->
           </ul>
         </div>
         <div class="footer__col">
@@ -46,11 +46,9 @@
   </div>
 </footer>
 <nav class="dock" id="dock" aria-label="Quick contact">
-  <a href="#" data-wa target="_blank" rel="noopener" class="dock__wa"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
-  <a href="tel:+218918804961" data-tel class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
+  <a href="https://wa.me/218918804961?text=Hello%20Mitsubishi%20Motors%20Libya%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" class="dock__wa"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+  <a href="tel:+218918804961" class="dock__call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
   <a href="contact" class="dock__enq" data-enquiry><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Enquire</span></a>
 </nav>
-<script>window.MMK_NAV=[{"slug":"destinator","name":"Destinator","kind":"SUV","img":"assets/cars/destinator-m-line.webp","ar":0.444},{"slug":"l200","name":"L200","kind":"Pickup","img":"assets/cars/l200-glx-diesel.webp","ar":0.426},{"slug":"outlander","name":"Outlander","kind":"SUV","img":"assets/cars/outlander-sport-h-line-hd.webp","ar":0.382},{"slug":"xpander","name":"Xpander","kind":"Family MPV","img":"assets/cars/xpander.webp","ar":0.3505},{"slug":"pajero-sport","name":"Pajero Sport","kind":"SUV","img":"assets/cars/pajero-sport.webp","ar":0.3925}];</script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/js/config.js"></script>

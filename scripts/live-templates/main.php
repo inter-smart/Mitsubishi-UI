@@ -44,6 +44,7 @@ function asset(string $path): string
 <?php endif; ?>
   <title><?= htmlspecialchars($title, ENT_COMPAT | ENT_SUBSTITUTE) ?></title>
   <meta name="description" content="<?= htmlspecialchars($desc, ENT_COMPAT | ENT_SUBSTITUTE) ?>">
+  <meta name="mmk-endpoint" content="send-mail.php">
   <meta name="robots" content="noindex, nofollow">
   <meta name="mmk-form-token" content="<?= htmlspecialchars(mmk_token(mmk_secret($env)), ENT_COMPAT) ?>">
 <?php if ($canonical !== '') : ?>

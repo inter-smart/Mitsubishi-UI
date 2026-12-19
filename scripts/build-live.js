@@ -20,7 +20,7 @@ fs.rmSync(live, { recursive: true, force: true }); fs.mkdirSync(live);
 
 /* ---------- copy the runtime files ---------- */
 const skipAsset = rel => /^assets\/(_originals|sass)(\/|$)/.test(rel) || /-original\./.test(rel) || /^assets\/video\/1102\.mp4$/.test(rel)
-  || (/^assets\/js\/[^/]+\.js$/.test(rel) && !/\.min\.js$/.test(rel) && rel !== 'assets/js/config.js'); // readable JS sources stay in the repo; config.js is the client-edited file
+  || (/^assets\/js\/[^/]+\.js$/.test(rel) && !/\.min\.js$/.test(rel)); // readable JS sources stay in the repo
 function copyDir(rel, filter = () => true) {
   for (const e of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
     const r = rel + '/' + e.name;

@@ -22,10 +22,8 @@ scripts/live-convert.js, scripts/live-templates/main.php   `npm run build:live` 
 index.php               home page content (13 sections, in order)
 assets/sass/           SASS source (handbook ch. 08): app.sass, pages.sass, layers 0-abstracts ... 5-pages
 assets/css/            compiled CSS: app.min.css + page-<family>.min.css (generated, committed)
-assets/js/config.js    EDIT ME: phone, WhatsApp, service centres, hours, address, socials, enquiry destination
-assets/js/data.js      the 9 showcase vehicles: specs, image, wheel geometry
 assets/js/main.js      showcase, GSAP motion system, nav, fleet selector, form, teardown
-assets/cars/*.webp      transparent vehicle cutouts (+ wheel geometry in data.js)
+assets/cars/*.webp      transparent vehicle cutouts (wheel geometry is in the data-* attributes in index.php)
 assets/img, assets/video, assets/fonts, assets/icons
 assets/vendor/             gsap.min.js, ScrollTrigger.min.js
 scripts/vendor.js       copies vendor files out of node_modules
@@ -71,25 +69,28 @@ lists no usable figure, the site shows fewer specs rather than guessing. Please 
 
 * **Price conflicts on the source site.** The homepage selector lists Outlander "From KWD 7,999" but the Outlander page's
   lowest trim is KWD 9,000; it lists Eclipse Cross "From KWD 7,349" but the model page shows a Base Line from KWD 5,999. The build uses
-  the homepage selector prices. Edit `price` in `assets/js/data.js` once confirmed.
+  the homepage selector prices. Edit the price in the `#thumbs` buttons in `index.php` once confirmed.
 * **No public enquiry e-mail** and **no dated news items** exist on the source. The Media section therefore links the real
   items that do exist (Sales Offers, Press Releases, Brand/Philosophy, Heritage, mobile app) and invents no articles.
 * "100+ years" and the 1982 / 2009 / 2013 milestones come from the source Philosophy page. "Al Mulla service garages" and the
   manufacturer's warranty on genuine parts come from the source Parts page.
 
-## Enquiry form and integrations (`assets/js/config.js`)
+## Content lives in HTML (no data in JS)
 
-Fields: name, phone, email, vehicle, message, consent. Validation is inline (`aria-invalid`, `role=alert`) with a polite
-live status region. Destination, in priority order:
+All site content is plain HTML so it can be moved into Laravel views. JS only adds behaviour and reads the HTML.
 
-1. `enquiry.endpoint`: JSON `POST` to your CRM / form service / WordPress REST route (the reference site is WordPress with
-   Contact Form 7, so a CF7 or custom REST route fits).
-2. `enquiry.email` / `enquiry.fleetEmail`: opens a pre-filled `mailto:`.
-3. Neither set (current state): opens WhatsApp with the enquiry pre-filled to +965 2205 5888.
+| What | Where |
+|---|---|
+| Phone, WhatsApp link, address, offices, maps link | written directly in `includes/header.php`, `includes/footer.php`, `index.php`, `contact.php` |
+| Brochure links | the Download buttons in `brochures.php` and the model pages (PDF path in the `href`) |
+| Enquiry form endpoint | `<meta name="mmk-endpoint">` in `main.php` (default `send-mail.php`) |
+| Cars mega menu (cards, kind, wheel and brake-light geometry as `data-*`) | `includes/header.php` |
+| Enquire popup (incl. vehicle list) | `includes/footer-end.php` |
+| Home showcase: models (`#thumbs` buttons with `data-*`), Explore details (`#dtData`), story slides, vehicle select | `index.php` |
+| Compare table data (one `<section>` per model, one `<div data-variant>` per variant) | `#cmpData` in `compare.php` |
+| News and blog articles (one `<article class="art" data-kind data-id hidden>` each) | `article.php` |
 
-The header call button, the Contact section and the WhatsApp links (including the form's WhatsApp fallback) now use the Libya office: `phone`, `whatsapp` and `address` in `config.js`. The Libya page lists no WhatsApp number, so `whatsapp.number` is set to the first Libya mobile (+218 918 804 961); confirm it is WhatsApp-enabled. The Kuwait showroom hours and service centres were removed from the Contact section (`hours` and `serviceCentres` remain in the config, unused); the Parts section still shows the Kuwait parts number.
-
-Phone numbers, WhatsApp number, service-centre lines, hours, address, and social links are all read from `config.js`. The footer's two offices (Libya and Dubai) come from `footerOffices` in the same file, copied from https://middleeastgrp.com/mitsubishi-libya-automotives-vehicle/.
+Adding a vehicle: add it to the mega menu, the mobile menu, the home `#thumbs` / `#dtData` / story / select, `compare.php`, `vehicles.php`, the contact, fleet and parts selects, `send-mail.php` ($vehicles whitelist) and `sitemap.php`.
 
 ## Assets: what could not be used, and why
 
@@ -143,7 +144,6 @@ assets/sass/
   editing anything in `assets/sass` or `assets/js/{main,inner,data,megacar,enquire,trail}.js`, and commit the regenerated `.min` files
   (`npm run build:css` / `npm run build:js` do one half). A new page needs a partial in `5-pages`, an entry in `5-pages/_pages-dir.sass`
   and in `PAGES` in `scripts/build-css.js`.
-* `assets/js/config.js` is intentionally not minified (it is the file clients edit).
 * There is no `lang.sass` (single-language site, no RTL).
 
 ## Production build (live/)
