@@ -62,7 +62,7 @@ const MODELS = [
     slug: 'outlander',
     views: { Interior: ['assets/img/interior/outlander-1.webp', 'assets/img/interior/outlander-2.webp', 'assets/img/outlander-choice.webp'], Exterior: ['assets/img/story-outlander.webp', 'assets/img/outlander-drive.webp', 'assets/img/drive.webp'] }, name: 'Outlander', kind: 'SUV', accent: '#c7ccd4',
     tag: 'An agile compact SUV for the city and the weekend.',
-    hero: 'assets/img/story-outlander.webp', photo2: 'assets/img/drive.webp', cut: 'assets/cars/outlander-sport-h-line-hd.webp', cutAr: .382,
+    hero: 'assets/img/story-outlander.webp', photo2: 'assets/img/drive.webp', cut: 'assets/cars/outlander-hd.webp', cutAr: .382,
     intro: 'A sleek compact SUV profile with a sporty stance, offered as the Outlander Sport in P Line, H Line and M Line trims.',
     stat: { v: '3', l: 'trim levels: P, H and M Line' },
     labels: ['Compact SUV profile', 'Alloy wheels', 'Sporty stance', 'P / H / M Line'],
@@ -72,7 +72,7 @@ const MODELS = [
       ['Drive', '1.5L petrol, automatic', 'A four-cylinder 1.5L petrol engine with automatic transmission and two-wheel drive.', 'assets/img/drive.webp']
     ],
     specs: { Design: [['Model', 'Outlander Sport'], ['Trims', 'P Line, H Line, M Line'], ['Body', 'Compact SUV'], ['Wheels', 'Alloy']], Performance: [['Engine', '1.5L petrol'], ['Cylinders', '4'], ['Transmission', 'Automatic'], ['Drive', '2WD'], ['Power', TBC], ['Torque', TBC]], Safety: [['Braking', TBC], ['Stability', TBC], ['Airbags', TBC], ['Driver assist', TBC]], Comfort: [['Climate', TBC], ['Infotainment', TBC], ['Seating', TBC], ['Access', TBC]] },
-    variants: [V('outlander-p', 'Outlander Sport P Line', { img: 'assets/cars/outlander-sport-p-line.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' }), V('outlander-h', 'Outlander Sport H Line', { img: 'assets/cars/outlander-sport-h-line.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' }), V('outlander-m', 'Outlander Sport M Line', { img: 'assets/cars/outlander-sport-m-line.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' })]
+    variants: [V('outlander-p', 'Outlander Sport P Line', { img: 'assets/cars/outlander-sport-p-line.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' }), V('outlander-h', 'Outlander Sport H Line', { img: 'assets/cars/outlander.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' }), V('outlander-m', 'Outlander Sport M Line', { img: 'assets/cars/outlander-sport-m-line.webp', engine: '1.5L Petrol', trans: 'Automatic', cyl: '4', drive: '2WD', fuel: 'Petrol', body: 'Compact SUV', power: '174 HP / 6,000 rpm', torque: '279 Nm / 3,000 - 4,000 rpm' })]
   },
   {
     slug: 'xpander',

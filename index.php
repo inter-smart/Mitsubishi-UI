@@ -120,14 +120,14 @@
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="2" data-id="destinator-m-line" data-intro="Mitsubishi Destinator in the M Line trim." data-ar="0.444" data-scale="1" data-wheels="0.2,0.782,0.744,0.0715,0.73">
               <img src="assets/cars/destinator-m-line.webp" alt="" width="420" height="186" loading="lazy" decoding="async"><b>Destinator</b><small>Price upon enquiry</small>
             </button>
-            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="3" data-id="pajero-sport" data-intro="Mitsubishi Pajero Sport, the mid-size SUV." data-ar="0.3925" data-scale="1" data-lift="0.0305" data-wheels="0.191,0.7716,0.7506,0.0816,0.7506">
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="3" data-id="pajero-sport" data-intro="Mitsubishi Pajero Sport, the mid-size SUV." data-ar="0.3976" data-scale="1" data-lift="0.02" data-wheels="0.177,0.78,0.7625,0.083,0.7625">
               <img src="assets/cars/pajero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Pajero Sport</b><small>Price upon enquiry</small>
             </button>
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="4" data-id="montero-sport" data-intro="Mitsubishi Montero Sport, the 7-seat SUV." data-ar="0.3925" data-scale="1" data-lift="0.0305" data-wheels="0.191,0.7716,0.7506,0.0816,0.7506">
               <img src="assets/cars/montero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Montero Sport</b><small>Price upon enquiry</small>
             </button>
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="5" data-id="outlander" data-intro="Mitsubishi Outlander." data-ar="0.382" data-scale="0.93" data-lift="0.039" data-wheels="0.191,0.785,0.77,0.0788,0.77">
-              <img src="assets/cars/outlander-sport-h-line.webp" alt="" width="420" height="160" loading="lazy" decoding="async"><b>Outlander</b><small>Price upon enquiry</small>
+              <img src="assets/cars/outlander.webp" alt="" width="420" height="160" loading="lazy" decoding="async"><b>Outlander</b><small>Price upon enquiry</small>
             </button>
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="6" data-id="l200-glx-diesel" data-intro="L200 4WD GLX, diesel, double cabin." data-ar="0.426" data-scale="1" data-wheels="0.178,0.739,0.727,0.0695,0.735">
               <img src="assets/cars/l200-glx-diesel.webp" alt="" width="420" height="179" loading="lazy" decoding="async"><b>L200</b><small>Price upon enquiry</small>

@@ -36,6 +36,7 @@
   </section>
   <section data-slug="outlander-sport" data-name="Outlander Sport">
     <div data-variant data-id="outlander-sport-p" data-trim="P Line" data-img="assets/cars/outlander-sport-p-line.png" data-photo="false" data-engine="1.5L Petrol" data-trans="Automatic" data-cyl="4" data-drive="2WD" data-fuel="Petrol" data-body="Compact SUV" data-power="174 HP / 6,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="1410" data-h="580"></div>
+    <div data-variant data-id="outlander-sport-h" data-trim="H Line" data-img="assets/cars/outlander-sport-h-line.png" data-photo="false" data-engine="1.5L Petrol" data-trans="Automatic" data-cyl="4" data-drive="2WD" data-fuel="Petrol" data-body="Compact SUV" data-power="174 HP / 6,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="1369" data-h="534"></div>
     <div data-variant data-id="outlander-sport-m" data-trim="M Line" data-img="assets/cars/outlander-sport-m-line.png" data-photo="false" data-engine="1.5L Petrol" data-trans="Automatic" data-cyl="4" data-drive="2WD" data-fuel="Petrol" data-body="Compact SUV" data-power="174 HP / 6,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="1423" data-h="588"></div>
   </section>
   <section data-slug="destinator" data-name="Destinator">
@@ -47,10 +48,10 @@
     <div data-variant data-id="pajero-sport" data-trim="Pajero Sport" data-img="assets/cars/pajero-sport.png" data-photo="false" data-engine="2.4L Turbo Diesel" data-trans="Automatic" data-cyl="4" data-drive="Super Select 4WD-II" data-fuel="Diesel" data-body="Mid-size SUV" data-power="133 kW @ 3,500 rpm" data-torque="430 Nm @ 2,500 rpm" data-w="1042" data-h="409"></div>
   </section>
   <section data-slug="montero-sport" data-name="Montero Sport">
-    <div data-variant data-id="montero-sport" data-trim="Montero Sport" data-img="assets/cars/montero-sport.png" data-photo="false" data-engine="3.0L V6 MIVEC" data-trans="8-Speed Automatic" data-cyl="6" data-drive="2WD / 4WD" data-fuel="Petrol" data-body="SUV" data-power="215 HP / 6,000 rpm" data-torque="285 Nm / 4,000 rpm" data-w="1042" data-h="409"></div>
+    <div data-variant data-id="montero-sport" data-trim="Montero Sport" data-img="assets/cars/montero-sport.png" data-photo="false" data-engine="3.0L V6 MIVEC" data-trans="8-Speed Automatic" data-cyl="6" data-drive="2WD / 4WD" data-fuel="Petrol" data-body="SUV" data-power="215 HP / 6,000 rpm" data-torque="285 Nm / 4,000 rpm" data-w="1006" data-h="400"></div>
   </section>
   <section data-slug="outlander" data-name="Outlander">
-    <div data-variant data-id="outlander" data-trim="Outlander" data-img="assets/cars/outlander-sport-h-line.png" data-photo="false" data-engine="1.5L Turbo Mild Hybrid" data-trans="CVT" data-cyl="4" data-drive="FWD / S-AWC AWD" data-fuel="Petrol" data-body="SUV" data-power="174 HP / 5,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="660" data-h="252"></div>
+    <div data-variant data-id="outlander" data-trim="Outlander" data-img="assets/cars/outlander.png" data-photo="false" data-engine="1.5L Turbo Mild Hybrid" data-trans="CVT" data-cyl="4" data-drive="FWD / S-AWC AWD" data-fuel="Petrol" data-body="SUV" data-power="174 HP / 5,000 rpm" data-torque="279 Nm / 3,000 - 4,000 rpm" data-w="660" data-h="252"></div>
   </section>
   <section data-slug="l200" data-name="L200">
     <div data-variant data-id="l200-glx" data-trim="4WD GLX Diesel Double Cabin" data-img="assets/cars/l200-glx-diesel.png" data-photo="false" data-engine="2.4L Diesel" data-trans="Manual" data-cyl="4" data-drive="4WD" data-fuel="Diesel" data-body="Double Cabin" data-power="148 HP / 3,500 rpm" data-torque="330 Nm / 1,500 - 3,000 rpm" data-w="1734" data-h="738"></div>

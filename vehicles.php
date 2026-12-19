@@ -31,12 +31,12 @@
   
 </section>
 <section class="vrow vrow--b" id="v-outlander-sport" style="--ac:#e05a47" aria-labelledby="vr-outlander-sport">
-  <div class="vrow__bg" data-parallax><img src="assets/img/outlander-choice.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
+  <div class="vrow__bg" data-parallax><img src="assets/img/dev-bridge-suv.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
   <div class="wrap vrow__in">
     <p class="vrow__no" data-a>02 / 07</p>
     <h2 class="big vrow__name" data-split id="vr-outlander-sport">Outlander Sport</h2>
     <p class="vrow__tag" data-a>An agile compact SUV for the city and the weekend.</p>
-    <ul class="chips" data-a><li>Compact SUV</li><li>1.5L petrol</li><li>2 variants</li></ul>
+    <ul class="chips" data-a><li>Compact SUV</li><li>1.5L petrol</li><li>3 variants</li></ul>
     <div class="vrow__cta" data-a><a class="btn btn--solid" href="outlander-sport">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
   </div>
 </section>
@@ -90,7 +90,7 @@
     <ul class="chips" data-a><li>SUV</li><li>1.5L turbo mild hybrid</li><li>1 variant</li></ul>
     <div class="vrow__cta" data-a><a class="btn btn--solid" href="outlander">Explore Model <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <!-- TODO backend: Download brochure button, enable once brochure upload is available: <a class="btn btn--line" href="contact?vehicle=Outlander" data-brochure="outlander" data-label="Download brochure">Download brochure <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> --></div>
   </div>
-  <figure class="vrow__car" data-car><img src="assets/cars/outlander-sport-h-line-hd.webp" alt="Outlander" width="520" height="199" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.4808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line-hd.webp);background-size:755.3783% auto;background-position:14.3852% 91.3195%"></i><i class="wheel" aria-hidden="true" style="left:71.8808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-sport-h-line-hd.webp);background-size:755.3783% auto;background-position:82.8486% 91.3195%"></i></figure>
+  <figure class="vrow__car" data-car><img src="assets/cars/outlander-hd.webp" alt="Outlander" width="520" height="199" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.4808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-hd.webp);background-size:755.3783% auto;background-position:14.3852% 91.3195%"></i><i class="wheel" aria-hidden="true" style="left:71.8808%;top:59.6723%;width:13.2384%;background-image:url(assets/cars/outlander-hd.webp);background-size:755.3783% auto;background-position:82.8486% 91.3195%"></i></figure>
 </section>
 <section class="vrow vrow--b" id="v-l200" style="--ac:#e8902a" aria-labelledby="vr-l200">
   <div class="vrow__bg" data-parallax><img src="assets/img/l200-intro.webp" alt="" width="2000" height="1412" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>

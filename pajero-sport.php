@@ -71,7 +71,7 @@
   </div>
 </section>
 
-<a class="nextm" href="montero-sport" data-a><span>Next vehicle</span><b>Montero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/montero-sport.webp" alt="" width="600" height="235" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/montero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/montero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+<a class="nextm" href="montero-sport" data-a><span>Next vehicle</span><b>Montero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/montero-sport.webp" alt="" width="600" height="235" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:10.728%;top:58.7154%;width:13.944%;background-image:url(assets/cars/montero-sport.webp);background-size:717.1543% auto;background-position:12.4663% 90.4276%"></i><i class="wheel" aria-hidden="true" style="left:71.028%;top:58.7154%;width:13.944%;background-image:url(assets/cars/montero-sport.webp);background-size:717.1543% auto;background-position:82.537% 90.4276%"></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
 <?php include "includes/footer.php"; ?>
 <script src="assets/js/inner.min.js"></script>

@@ -234,7 +234,7 @@
       const LAMPS = {
         'destinator-m-line': [[5.4, 45, 3.4, 15], [90.6, 33, 3.8, 15]],
         'l200-glx-diesel': [[4.8, 40, 4.4, 9], [91.2, 37, 3.6, 18]],
-        'outlander-sport-h-line': [[3.4, 38, 4.6, 22], [88.5, 29, 8.5, 9]],
+        'outlander': [[3.4, 38, 4.6, 22], [88.5, 29, 8.5, 9]],
         'xpander': [[9, 37, 6, 13], [85.5, 16, 5.5, 16]]
       };
       const key = (($('img', car) || {}).getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, ''), lp = LAMPS[key];
