@@ -9,7 +9,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   // the vehicle list is plain HTML (#thumbs buttons, see index.php); read it here, nothing is hard-coded in JS
-  const M = $$('#thumbs .thumb').map(b => { const d = b.dataset; return { id: d.id, name: $('b', b).textContent, price: $('small', b).textContent, img: $('img', b).getAttribute('src'), intro: d.intro, ar: +d.ar, scale: +d.scale, lift: +(d.lift || 0), wheels: d.wheels.split(',').map(Number) }; });
+  const M = $$('#thumbs .thumb').map(b => { const d = b.dataset; return { id: d.id, name: $('b', b).textContent, price: $('small', b).textContent, img: $('img', b).getAttribute('src'), intro: d.intro, ar: +d.ar, scale: +d.scale, lift: +(d.lift || 0), wheels: d.wheels ? d.wheels.split(',').map(Number) : [] }; });
   const html = document.documentElement;
   const ac = new AbortController();
   const on = (t, e, f, o) => t.addEventListener(e, f, Object.assign({ signal: ac.signal }, o));
@@ -72,22 +72,23 @@
     const img = new Image(); img.className = 'car__img'; img.src = m.img; img.alt = m.name; img.decoding = 'async'; img.width = 1000; img.height = Math.round(1000 * m.ar);
     inner.appendChild(img);
     if (m.lift) inner.style.transform = 'translateY(' + (-m.lift / (m.scale * m.ar) * 100).toFixed(2) + '%)'; // raise cars whose tyres sit lower in their image so every car runs on the same ground line
-    const [fx, rx, cyF, r, cyR] = m.wheels, s = 2 * r * WHEEL_K, hr = m.ar, wheels = [];
-    [[fx, cyF], [rx, cyR == null ? cyF : cyR]].forEach(([cx, cy]) => {
+    const [fx, rx, cyF, r, cyR, k = 1, dk = WHEEL_K] = m.wheels.length ? m.wheels : [0, 0, 0, 0.08], s = 2 * r * dk, sw = s * k, hr = m.ar, wheels = []; // k < 1: oval disc for 3/4-view tyres, spun as a circle seen at an angle
+    (m.wheels.length ? [[fx, cyF], [rx, cyR == null ? cyF : cyR]] : []).forEach(([cx, cy]) => {
       const w = document.createElement('i'); w.className = 'wheel'; w.setAttribute('aria-hidden', 'true');
-      w.style.cssText = 'left:' + cx * 100 + '%;top:' + cy * 100 + '%;width:' + s * 100 + '%;background-image:url(' + m.img + ');background-size:' + 100 / s + '% auto;background-position:' + (s / 2 - cx) / (s - 1) * 100 + '% ' + (s / 2 - cy * hr) / (s - hr) * 100 + '%';
+      w.style.cssText = 'left:' + cx * 100 + '%;top:' + cy * 100 + '%;width:' + sw * 100 + '%;aspect-ratio:' + k + ';background-image:url(' + m.img + ');background-size:' + 100 / sw + '% ' + hr / s * 100 + '%;background-position:' + (sw / 2 - cx) / (sw - 1) * 100 + '% ' + (s / 2 - cy * hr) / (s - hr) * 100 + '%';
       inner.appendChild(w); wheels.push(w);
     });
     car.appendChild(inner);
-    const o = { el: car, wheels, angle: 0, r };
-    if (hasGSAP) { gsap.set(car, { xPercent: -50 }); gsap.set(wheels, { xPercent: -50, yPercent: -50 }); }
+    const o = { el: car, wheels, angle: 0, r, k };
+    if (hasGSAP) { gsap.set(car, { xPercent: -50 }); spinWheels(o); }
     carCache.set(m.id, o);
     return o;
   }
+  const spinWheels = c => c.wheels.forEach(w => { w.style.transform = 'translate(-50%,-50%) scale(' + c.k + ',1) rotate(' + c.angle + 'deg) scale(' + 1 / c.k + ',1)'; });
   // wheel rotation follows the car's travel (rolling without slip): angle += dx / R
   function spinner(c) {
     let last = gsap.getProperty(c.el, 'x');
-    return () => { const x = gsap.getProperty(c.el, 'x'); c.angle += (x - last) / (c.r * c.el.offsetWidth) * 57.2958; last = x; gsap.set(c.wheels, { rotation: c.angle }); };
+    return () => { const x = gsap.getProperty(c.el, 'x'); c.angle += (x - last) / (c.r * c.el.offsetWidth) * 57.2958; last = x; spinWheels(c); };
   }
 
   function fillInfo(m, i) {

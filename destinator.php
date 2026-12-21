@@ -21,14 +21,14 @@
 </section>
 
 <section class="xh xh--r" id="drive" aria-labelledby="xd-t">
-  <div class="xh__bg"><img src="assets/img/destinator-stance.webp" alt="" width="1159" height="722" loading="lazy" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg"><img src="assets/img/destinator-stance.webp" alt="" width="1159" height="722" loading="lazy" decoding="async" style="object-position:45% 62%"></div><div class="xh__shade"></div>
   <div class="xh__in xh__in--r"><div class="xh__box">
     <p class="xk" data-a>Drive</p><h2 class="xh2" id="xd-t" data-a>A confident SUV stance</h2><p class="xp" data-a>Two-tone roof and sculpted body lines give the Destinator a strong, modern profile.</p></div></div>
 </section>
 
-<section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/destinator-choice.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+<section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/destinator-choice.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" style="object-position:50% 60%"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Choice</p><h2 class="xh2" id="xb-1" data-a>Three trim lines</h2><p class="xp" data-a>Choose between the P Line, M Line and H Line to match how you drive.</p></div></div></section>
-<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/destinator-rear.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/destinator-rear.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 50%"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Drive</p><h2 class="xh2" id="xb-2" data-a>1.5L petrol, automatic</h2><p class="xp" data-a>A four-cylinder 1.5L petrol engine with automatic transmission and two-wheel drive.</p></div></div></section>
 
 
@@ -78,7 +78,7 @@
   </div>
 </section>
 
-<a class="nextm" href="pajero-sport" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:12.2456%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:14.191% 88.5105%"></i><i class="wheel" aria-hidden="true" style="left:70.3056%;top:57.5966%;width:13.7088%;background-image:url(assets/cars/pajero-sport.webp);background-size:729.4585% auto;background-position:81.4748% 88.5105%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+<a class="nextm" href="pajero-sport" data-a><span>Next vehicle</span><b>Pajero Sport</b><div class="nextm__car"><span class="tcar" data-tcar><img src="assets/cars/pajero-sport.webp" alt="" width="600" height="236" loading="lazy" decoding="async"><i class="wheel" aria-hidden="true" style="left:14.5040%;top:65.0742%;width:8.6320%;background-image:url(assets/cars/pajero-sport.webp);background-size:1158.4801% auto;background-position:15.8743% 83.4195%"></i><i class="wheel" aria-hidden="true" style="left:73.0140%;top:64.8842%;width:8.6320%;background-image:url(assets/cars/pajero-sport.webp);background-size:1158.4801% auto;background-position:79.9120% 83.1759%"></i><i class="lamp lamp--head lamp--shape" aria-hidden="true" style="left:5.1%;top:36.6%;width:8%;height:4.4%"><i style="clip-path:polygon(0% 42.5%,33.2% 7.5%,65.2% 0%,97.3% 7.5%,100% 42.5%,65.2% 62.5%,38.5% 82.5%,3.7% 100%);background-image:url(assets/cars/pajero-sport.webp);background-size:1250% auto;background-position:5.5435% 38.2845%"></i></i><i class="lamp lamp--tail lamp--shape" aria-hidden="true" style="left:89.4%;top:19.6%;width:8.2%;height:13.7%"><i style="clip-path:polygon(0% 56.1%,21% 44.6%,56.7% 21%,71.4% 0%,76.5% 6.4%,81.9% 35%,92.4% 73.2%,100% 100%,79.8% 89.2%,37.8% 73.2%,12.6% 63.7%);background-image:url(assets/cars/pajero-sport.webp);background-size:1219.5122% auto;background-position:97.3856% 22.7115%"></i></i></span></div><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 </div>
 <?php include "includes/footer.php"; ?>
 <script src="assets/js/inner.min.js"></script>

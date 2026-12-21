@@ -1,6 +1,8 @@
 /* Mitsubishi Motors Libya: inner pages.
  * One animation language: opacity/transform reveals, masked headline words, clip-path image reveals, scroll-linked parallax and
  * a pinned horizontal story. Transform/opacity/clip-path only. Everything honours prefers-reduced-motion and degrades with no GSAP. */
+// spin a wheel disc; data-k < 1 means the photo shows the tyre as an oval, so squeeze after rotating to keep the spin circular
+const rot = (w, a) => { const k = +w.dataset.k || 1; w.style.transform = k === 1 ? 'rotate(' + a + 'deg)' : 'scale(' + k + ',1) rotate(' + a + 'deg) scale(' + 1 / k + ',1)'; };
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -138,7 +140,7 @@
     $$('.vrow').forEach((row, i) => {
       const car = $('[data-car]', row), left = row.classList.contains('vrow--b'); if (!car) return;
       // wheels roll with the car's travel (cars face left: moving left rolls them forward); a ticker keeps them in sync with whatever moves the car
-      const wheels = $$('.wheel', car), roll = () => { const x = gsap.getProperty(car, 'xPercent') * car.offsetWidth / 100; wheels.forEach(w => gsap.set(w, { rotation: (x / (w.offsetWidth / 1.68)) * 180 / Math.PI })); };
+      const wheels = $$('.wheel', car), roll = () => { const x = gsap.getProperty(car, 'xPercent') * car.offsetWidth / 100; wheels.forEach(w => rot(w, (x / (w.offsetWidth / 1.68)) * 180 / Math.PI)); };
       if (wheels.length) gsap.ticker.add(roll);
       gsap.fromTo(car, { xPercent: left ? -40 : 40, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 70%', end: 'top 15%', scrub: .6 } });
       gsap.to(car, { xPercent: left ? 8 : -8, ease: 'none', scrollTrigger: { trigger: row, start: 'center center', end: 'bottom top', scrub: true } });
@@ -225,7 +227,7 @@
       // the cars face left, so scrolling down drives the car forward: right to left, wheels rolling with the distance
       const wheels = $$('.wheel', car), from = () => d.clientWidth + car.offsetWidth * .1;
       gsap.fromTo(car, { x: from }, { x: () => -car.offsetWidth * 1.1, ease: 'none',
-        onUpdate: () => { const travel = from() - gsap.getProperty(car, 'x'); wheels.forEach(w => gsap.set(w, { rotation: -(travel / (w.offsetWidth / 1.68)) * 180 / Math.PI })); },
+        onUpdate: () => { const travel = from() - gsap.getProperty(car, 'x'); wheels.forEach(w => rot(w, -(travel / (w.offsetWidth / 1.68)) * 180 / Math.PI)); },
         scrollTrigger: { trigger: d, start: 'top bottom', end: 'bottom top', scrub: 1.2, invalidateOnRefresh: true } });
       gsap.fromTo(word, { x: () => -word.offsetWidth * .35 }, { x: () => d.clientWidth * .1, ease: 'none', scrollTrigger: { trigger: d, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
 
@@ -282,7 +284,7 @@
   /* ------------------------------------------------------------ tabs (specifications) */
   $$('[data-tabs]').forEach(w => {
     const tabs = $$('[role=tab]', w), panels = $$('[role=tabpanel]', w);
-    const select = (t, focus) => { tabs.forEach((x, i) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; panels[i].hidden = !on; if (on && motion()) gsap.from($$('div', panels[i]), { y: 18, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' }); }); if (focus) t.focus(); };
+    const select = (t, focus) => { tabs.forEach((x, i) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; panels[i].hidden = !on; if (on && motion()) gsap.from($$('div', panels[i]).filter(d => !d.closest('.trim__img')), { y: 18, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' }); }); if (focus) t.focus(); };
     tabs.forEach((t, i) => { t.addEventListener('click', () => select(t)); t.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
   });
 
@@ -461,7 +463,7 @@ document.querySelectorAll('.xf .trim__tabs').forEach(bar => {
     const root = bar.closest('.trim') || document, state = { old: null, tl: null, ghost: null, timer: 0 };
     const visible = () => root.querySelector('.trim__panel:not([hidden])');
     const carOf = box => box && (box.querySelector('.tcar') || box.querySelector('img'));
-    const spin = (car, x) => car.querySelectorAll('.wheel').forEach(w => gsap.set(w, { rotation: (x / (w.offsetWidth / 1.68)) * 180 / Math.PI }));
+    const spin = (car, x) => car.querySelectorAll('.wheel').forEach(w => rot(w, (x / (w.offsetWidth / 1.68)) * 180 / Math.PI));
     bar.addEventListener('click', e => { // capture: runs before the tab switches, so the outgoing car can be copied
       const t = e.target.closest('[role="tab"]'); state.old = null;
       if (!t || t.getAttribute('aria-selected') === 'true') return;
@@ -567,20 +569,43 @@ document.addEventListener('click', e => {
     const wheels = wrap.querySelectorAll(".wheel"), nr = n.getBoundingClientRect(), lr = lab && lab.offsetWidth ? lab.getBoundingClientRect().right : nr.left + 16,
       x0 = -(wrap.getBoundingClientRect().left - (lr + 24)); if (x0 >= 0) { wrap.dataset.lights = "brake"; return; }
     wrap.dataset.lights = "drive";
-    gsap.fromTo(wrap, { x: x0 }, { x: 0, duration: 3.2, ease: "power2.out", onUpdate: () => { const travel = Math.abs(x0) - Math.abs(gsap.getProperty(wrap, "x")); wheels.forEach(w => gsap.set(w, { rotation: -(travel / (w.offsetWidth / 1.68)) * 180 / Math.PI })); }, onComplete: () => { wrap.dataset.lights = "brake"; } }); };
+    gsap.fromTo(wrap, { x: x0 }, { x: 0, duration: 3.2, ease: "power2.out", onUpdate: () => { const travel = Math.abs(x0) - Math.abs(gsap.getProperty(wrap, "x")); wheels.forEach(w => rot(w, -(travel / (w.offsetWidth / 1.68)) * 180 / Math.PI)); }, onComplete: () => { wrap.dataset.lights = "brake"; } }); };
   const check = () => { const r = n.getBoundingClientRect(); if (r.top < window.innerHeight * .95 && r.bottom > 0) { window.removeEventListener("scroll", check); window.removeEventListener("resize", check); go(); } };
   window.addEventListener("scroll", check, { passive: true }); window.addEventListener("resize", check); window.addEventListener("load", check); check(); })();
 
-/* Interior / Exterior sliders: two images per slide; arrows scroll one image, ends disable the arrow */
+/* Interior / Exterior sliders: two images per slide; arrows scroll one image, ends disable the arrow; no arrows when every image already fits */
 document.querySelectorAll("[data-xg]").forEach(sl => {
   const track = sl.querySelector(".xg__track"), prev = sl.querySelector("[data-xg-prev]"), next = sl.querySelector("[data-xg-next]");
   const step = () => { const a = track.children[0], b = track.children[1]; return b ? b.offsetLeft - a.offsetLeft : track.clientWidth; };
-  const upd = () => { prev.disabled = track.scrollLeft <= 4; next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4; };
+  const upd = () => { prev.hidden = next.hidden = track.scrollWidth <= track.clientWidth + 4; prev.disabled = track.scrollLeft <= 4; next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4; };
   prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
   next.addEventListener("click", () => track.scrollBy({ left: step() }));
   track.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
   document.querySelectorAll("[role=tab]").forEach(t => t.addEventListener("click", () => setTimeout(upd, 80)));
 });
+
+/* Gallery lightbox: click an Interior / Exterior image to enlarge it; arrows, swipe-free keys (← → Esc) and buttons step through that tab's images */
+(() => {
+  const imgs = [...document.querySelectorAll(".xg__track img")]; if (!imgs.length) return;
+  const ic = n => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+  const box = document.createElement("div"); box.className = "lb"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML = '<button type="button" class="lb__x" aria-label="Close">' + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="lb__n lb__n--p" aria-label="Previous image">' + ic("arrow-left") + '</button><img class="lb__img" alt=""><button type="button" class="lb__n lb__n--n" aria-label="Next image">' + ic("arrow-right") + '</button><p class="lb__c" aria-live="polite"></p>';
+  document.body.appendChild(box);
+  const pic = box.querySelector(".lb__img"), cnt = box.querySelector(".lb__c"), btns = [...box.querySelectorAll("button")], [x, p, n] = [box.querySelector(".lb__x"), box.querySelector(".lb__n--p"), box.querySelector(".lb__n--n")];
+  let set = [], i = 0, opener = null;
+  const show = k => { i = (k + set.length) % set.length; const im = set[i]; pic.src = im.currentSrc || im.src; pic.alt = im.alt; cnt.textContent = set.length > 1 ? (i + 1) + " / " + set.length : ""; p.hidden = n.hidden = set.length < 2; };
+  const open = im => { opener = im; set = [...im.closest(".xg__track").querySelectorAll("img")]; show(set.indexOf(im)); box.hidden = false; document.documentElement.classList.add("lb-open"); x.focus(); };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove("lb-open"); pic.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); };
+  imgs.forEach(im => { im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Enlarge image: " + im.alt); im.addEventListener("click", () => open(im)); im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(im); } }); });
+  p.addEventListener("click", () => show(i - 1)); n.addEventListener("click", () => show(i + 1)); x.addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  box.addEventListener("wheel", e => { e.preventDefault(); e.stopPropagation(); }, { passive: false }); // keep the page still behind the viewer
+  document.addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft" && set.length > 1) show(i - 1); else if (e.key === "ArrowRight" && set.length > 1) show(i + 1);
+    else if (e.key === "Tab") { const f = btns.filter(b => !b.hidden), a = f.indexOf(document.activeElement); e.preventDefault(); f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+  });
+})();
 
 /* Explore section: the images rise in with a soft reveal when it scrolls into view, and again on each tab switch */
 (() => { const sec = document.getElementById("gallery"); if (!sec || !window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -599,7 +624,7 @@ document.querySelectorAll("[data-xg]").forEach(sl => {
   const trim = document.querySelector(".xf .trim"); if (!trim || !window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sec = trim.closest("section") || trim; let done = false;
   const run = () => { const panel = trim.querySelector(".trim__panel:not([hidden])"), box = panel && panel.querySelector(".trim__img"), car = box && (box.querySelector(".tcar") || box.querySelector("img")); if (!car) return;
-    const inX = (box.clientWidth + car.offsetWidth) / 2 + 24, spin = x => car.querySelectorAll(".wheel").forEach(w => gsap.set(w, { rotation: (x / (w.offsetWidth / 1.68)) * 180 / Math.PI }));
+    const inX = (box.clientWidth + car.offsetWidth) / 2 + 24, spin = x => car.querySelectorAll(".wheel").forEach(w => rot(w, (x / (w.offsetWidth / 1.68)) * 180 / Math.PI));
     gsap.set(car, { x: inX }); spin(inX); box.dataset.lights = "drive";
     gsap.to(car, { x: 0, duration: 1.8, ease: "power2.out", onUpdate: () => spin(gsap.getProperty(car, "x")), onComplete: () => { gsap.set(car, { x: 0 }); spin(0); box.dataset.lights = "brake"; setTimeout(() => { box.dataset.lights = ""; }, 2200); } }); };
   const check = () => { if (done) return; const r = sec.getBoundingClientRect(); if (r.top < window.innerHeight * .6 && r.bottom > window.innerHeight * .25) { done = true; window.removeEventListener("scroll", check); run(); } };

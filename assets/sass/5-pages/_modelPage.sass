@@ -834,6 +834,7 @@ body.vd
 
 .xf .trim__img
   background: #f7f7f7
+  aspect-ratio: 2.75
 
 .xf .trim__img img
   filter: none
@@ -1774,6 +1775,12 @@ body.vd
     opacity: .35
     pointer-events: none
 
+  .xg__btn[hidden]
+    display: none
+
+  .xg__i img
+    cursor: zoom-in
+
   .xg__i
     overflow: hidden
 
@@ -2088,3 +2095,93 @@ body.vd
     opacity: 1
   50%
     opacity: .08
+
+// Gallery lightbox (appended to <body> by js/inner.js, so not scoped to #pageWrapper)
+html.lb-open
+  overflow: hidden
+
+.lb
+  position: fixed
+  inset: 0
+  z-index: 3000
+  display: grid
+  place-items: center
+  padding: 56px 72px
+  background: rgba(8, 8, 10, .93)
+  animation: lbIn .25s ease
+
+.lb[hidden]
+  display: none
+
+.lb__img
+  max-width: 100%
+  max-height: 100%
+  object-fit: contain
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+
+.lb__x,
+.lb__n
+  position: absolute
+  display: grid
+  place-items: center
+  width: 48px
+  height: 48px
+  border-radius: 50%
+  color: #fff
+  background: rgba(255, 255, 255, .12)
+  border: 1px solid rgba(255, 255, 255, .25)
+  cursor: pointer
+  transition: background .25s
+
+.lb__x:hover,
+.lb__n:hover
+  background: #e60012
+
+.lb__x
+  top: 16px
+  right: 16px
+
+.lb__n
+  top: 50%
+  transform: translateY(-50%)
+
+.lb__n[hidden]
+  display: none
+
+.lb__n--p
+  left: 16px
+
+.lb__n--n
+  right: 16px
+
+.lb__x .ic,
+.lb__n .ic
+  width: 20px
+  height: 20px
+
+.lb__c
+  position: absolute
+  bottom: 16px
+  left: 0
+  right: 0
+  text-align: center
+  color: rgba(255, 255, 255, .75)
+  font-size: 13px
+  letter-spacing: .12em
+
+@media (max-width: 700px)
+  .lb
+    padding: 64px 12px
+
+  .lb__n
+    top: auto
+    bottom: 12px
+    transform: none
+
+@media (prefers-reduced-motion: reduce)
+  .lb
+    animation: none
+
+@keyframes lbIn
+  from
+    opacity: 0

@@ -9,16 +9,16 @@
   function enhance(box) {
     const img = box.querySelector('img'); if (!img || box.querySelector('.mcar')) return;
     // geometry sits on the card as data attributes (set in includes/header.php): ar = height/width, wheels = frontX,rearX,frontCy,radius,rearCy, lamp = cx,cy,width,height, lamp-shape = polygon points in %
-    const d = box.dataset; if (!d.wheels) return;
-    const c = { ar: +d.ar, w: d.wheels.split(',').map(Number), l: d.lamp.split(',').map(Number), p: d.lampShape };
-    const [fx, rx, cyF, r, cyR] = c.w, s = 2 * r * K, hr = c.ar;
+    const d = box.dataset; if (!d.lamp) return;
+    const c = { ar: +d.ar, w: d.wheels ? d.wheels.split(',').map(Number) : [0, 0, 0, 0.08], l: d.lamp.split(',').map(Number), p: d.lampShape };
+    const [fx, rx, cyF, r, cyR, k = 1, dk = K] = c.w, s = 2 * r * dk, sw = s * k, hr = c.ar; // k < 1: the tyre is an oval in a 3/4 photo, so the disc is an oval too and spins as a circle seen at an angle
     const wrap = document.createElement('span'); wrap.className = 'mcar';
     wrap.style.setProperty('--roll', (-DIST * 100) + '%');
-    wrap.style.setProperty('--spin', (-(DIST / r) * 57.2958).toFixed(1) + 'deg');
+    wrap.style.setProperty('--k', k); wrap.style.setProperty('--spin', (-(DIST / r) * 57.2958).toFixed(1) + 'deg');
     img.replaceWith(wrap); wrap.appendChild(img);
-    [[fx, cyF], [rx, cyR]].forEach(([cx, cy]) => {
+    (d.wheels ? [[fx, cyF], [rx, cyR]] : []).forEach(([cx, cy]) => {
       const w = document.createElement('i'); w.className = 'mcar__wheel'; w.setAttribute('aria-hidden', 'true');
-      w.style.cssText = 'left:' + cx * 100 + '%;top:' + cy * 100 + '%;width:' + s * 100 + '%;background-image:url(' + img.getAttribute('src') + ');background-size:' + 100 / s + '% auto;background-position:' + (s / 2 - cx) / (s - 1) * 100 + '% ' + (s / 2 - cy * hr) / (s - hr) * 100 + '%';
+      w.style.cssText = 'left:' + cx * 100 + '%;top:' + cy * 100 + '%;width:' + sw * 100 + '%;aspect-ratio:' + k + ';background-image:url(' + img.getAttribute('src') + ');background-size:' + 100 / sw + '% ' + hr / s * 100 + '%;background-position:' + (sw / 2 - cx) / (sw - 1) * 100 + '% ' + (s / 2 - cy * hr) / (s - hr) * 100 + '%';
       wrap.appendChild(w);
     });
     const [lx, ly, lw, lh] = c.l, lamp = document.createElement('i');

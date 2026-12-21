@@ -21,14 +21,14 @@
 </section>
 
 <section class="xh xh--r" id="drive" aria-labelledby="xd-t">
-  <div class="xh__bg"><img src="assets/img/outlander-drive.webp" alt="" width="1625" height="782" loading="lazy" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg"><img src="assets/img/outlander-drive.webp" alt="" width="1625" height="782" loading="lazy" decoding="async" style="object-position:45% 55%"></div><div class="xh__shade"></div>
   <div class="xh__in xh__in--r"><div class="xh__box">
     <p class="xk" data-a>Drive</p><h2 class="xh2" id="xd-t" data-a>Bold and confident</h2><p class="xp" data-a>Dynamic Shield front styling, LED lighting and 18 or 20-inch alloy wheels give the Outlander a confident presence.</p></div></div>
 </section>
 
-<section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/outlander-choice.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+<section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/outlander-choice.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 55%"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Choice</p><h2 class="xh2" id="xb-1" data-a>Choose your trim</h2><p class="xp" data-a>The Outlander is offered in SCL, XCL, XCZL, UCZL, XCZR and XCZL1A trims.</p></div></div></section>
-<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/drive.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/drive.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async" style="object-position:60% 50%"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Drive</p><h2 class="xh2" id="xb-2" data-a>1.5L turbo mild hybrid, CVT</h2><p class="xp" data-a>A 1.5L turbocharged four-cylinder mild hybrid with a CVT, in front-wheel drive or S-AWC all-wheel drive.</p></div></div></section>
 
 

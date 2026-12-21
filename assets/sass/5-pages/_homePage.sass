@@ -74,7 +74,7 @@
 
   .trust__list
     display: grid
-    grid-template-columns: repeat(4, 1fr)
+    grid-template-columns: repeat(3, 1fr)
 
   .trust__list li
     padding: 40px 28px 40px 0
@@ -85,6 +85,15 @@
   .trust__list li+li
     padding-left: 28px
     border-left: 1px solid var(--line)
+
+  .trust__list li:nth-child(2)
+    text-align: center
+    justify-items: center
+
+  .trust__list li:nth-child(3)
+    text-align: right
+    justify-items: end
+    padding-right: 0
 
   .trust__list strong
     font: 600 clamp(44px, 5vw, 76px)/1 var(--display)
@@ -807,6 +816,8 @@
     .trust__list li:nth-child(3)
       padding-left: 0
       border-left: 0
+      text-align: left
+      justify-items: start
 
     .trust__list li:nth-child(n+3)
       border-top: 1px solid var(--line)

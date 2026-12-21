@@ -235,13 +235,20 @@
     text-transform: uppercase
     color: #35353a
 
-@media (min-width: 900px)
+@media (min-width: 700px)
   :where(#pageWrapper.aboutPage)
     .stats
-      grid-template-columns: repeat(4, 1fr)
+      grid-template-columns: repeat(3, 1fr)
 
     .stats li
       border-bottom: 0
+
+    .stats li:nth-child(2)
+      text-align: center
+
+    .stats li:nth-child(3)
+      text-align: right
+      padding-right: 0
 
 :where(#pageWrapper.aboutPage)
   .why2__list

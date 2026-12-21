@@ -21,14 +21,14 @@
 </section>
 
 <section class="xh xh--r" id="drive" aria-labelledby="xd-t">
-  <div class="xh__bg"><img src="assets/img/l200-beyond-tough.webp" alt="" width="1455" height="802" loading="lazy" decoding="async"></div><div class="xh__shade"></div>
+  <div class="xh__bg"><img src="assets/img/l200-beyond-tough.webp" alt="" width="1455" height="802" loading="lazy" decoding="async" style="object-position:30% 65%"></div><div class="xh__shade"></div>
   <div class="xh__in xh__in--r"><div class="xh__box">
     <p class="xk" data-a>Drive</p><h2 class="xh2" id="xd-t" data-a>Beyond tough</h2><p class="xp" data-a>Engineered for the harshest conditions, with a 2442 cc diesel tuned for load-carrying and everyday strength.</p></div></div>
 </section>
 
 <section class="xb" id="exterior" aria-labelledby="xb-1"><div class="xb__bg"><img src="assets/img/web/L200-SCDC.jpg" alt="" width="1000" height="1157" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Space</p><h2 class="xh2" id="xb-1" data-a>Class-leading cabin</h2><p class="xp" data-a>Travel comfortably in the double cab, with generous space and ergonomically designed, high-quality seating.</p></div></div></section>
-<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/l200-active-safety.webp" alt="" width="1463" height="790" loading="lazy" decoding="async"></div><div class="xb__shade"></div>
+<section class="xb" id="interior" aria-labelledby="xb-2"><div class="xb__bg"><img src="assets/img/l200-active-safety.webp" alt="" width="1463" height="790" loading="lazy" decoding="async" style="object-position:55% 65%"></div><div class="xb__shade"></div>
   <div class="xb__in"><div class="xb__txt"><p class="xk" data-a>Control</p><h2 class="xh2" id="xb-2" data-a>Active safety</h2><p class="xp" data-a>ABS with brake assist, ESP with traction control and hill start assist come with the GLX.</p></div></div></section>
 
 

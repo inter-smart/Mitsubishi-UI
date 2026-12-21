@@ -19,7 +19,6 @@
       <div data-a><a class="btn btn--solid" href="vehicles">Explore vehicles <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
   </div>
   <ul class="stats wrap">
-    <li data-a><b data-count="25">25</b><span>Years creating innovative vehicles</span></li>
     <li data-a><b data-count="100" data-suffix="%">100%</b><span>Genuine Mitsubishi parts and accessories</span></li>
     <li data-a><b>24/7</b><span>Customer support and assistance</span></li>
     <li data-a><b data-count="25000">25,000</b><span>sq m central parts warehouse</span></li>

@@ -120,10 +120,10 @@
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="2" data-id="destinator-m-line" data-intro="Mitsubishi Destinator in the M Line trim." data-ar="0.444" data-scale="1" data-wheels="0.2,0.782,0.744,0.0715,0.73">
               <img src="assets/cars/destinator-m-line.webp" alt="" width="420" height="186" loading="lazy" decoding="async"><b>Destinator</b><small>Price upon enquiry</small>
             </button>
-            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="3" data-id="pajero-sport" data-intro="Mitsubishi Pajero Sport, the mid-size SUV." data-ar="0.3976" data-scale="1" data-lift="0.02" data-wheels="0.177,0.78,0.7625,0.083,0.7625">
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="3" data-id="pajero-sport" data-intro="Mitsubishi Pajero Sport, the mid-size SUV." data-ar="0.3925" data-scale="1" data-lift="0.02" data-wheels="0.1882,0.7733,0.7607,0.083,0.7588,1,0.52">
               <img src="assets/cars/pajero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Pajero Sport</b><small>Price upon enquiry</small>
             </button>
-            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="4" data-id="montero-sport" data-intro="Mitsubishi Montero Sport, the 7-seat SUV." data-ar="0.3925" data-scale="1" data-lift="0.0305" data-wheels="0.191,0.7716,0.7506,0.0816,0.7506">
+            <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="4" data-id="montero-sport" data-intro="Mitsubishi Montero Sport, the 7-seat SUV." data-ar="0.3976" data-scale="1" data-lift="0.0305" data-wheels="0.1751,0.7815,0.7756,0.0816,0.7781">
               <img src="assets/cars/montero-sport.webp" alt="" width="420" height="165" loading="lazy" decoding="async"><b>Montero Sport</b><small>Price upon enquiry</small>
             </button>
             <button class="thumb" role="tab" type="button" aria-selected="false" tabindex="-1" data-i="5" data-id="outlander" data-intro="Mitsubishi Outlander." data-ar="0.382" data-scale="0.93" data-lift="0.039" data-wheels="0.191,0.785,0.77,0.0788,0.77">
@@ -226,8 +226,7 @@
           <figure class="about__fig" id="aboutFig"><img src="assets/img/about-bg.webp" alt="Mitsubishi pickup driving through a forest trail" width="1400" height="875" loading="lazy"></figure>
         </div>
         <ul class="trust__list about__stats">
-          <li data-rv><strong>25</strong><span>Years creating innovative vehicles</span></li>
-          <li data-rv><strong>11</strong><span>Vehicles in the showcase</span></li>
+          <li data-rv><strong>7</strong><span>Variants in the line-up</span></li>
           <li data-rv><strong>100%</strong><span>Genuine Mitsubishi parts and accessories</span></li>
           <li data-rv><strong>24/7</strong><span>Customer support and assistance</span></li>
         </ul>
