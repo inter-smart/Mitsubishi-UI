@@ -269,7 +269,7 @@
         <p class="eyebrow" data-rv>Fleet solutions</p>
         <h2 class="h2 h2--xl" id="fleet-title" data-rv>Driving your business further.</h2>
         <div class="fleet__introrow">
-          <p class="lede" data-rv>Every business has unique transportation needs. From one vehicle to a complete fleet, our dedicated<br class="br-lg">team helps you find the right vehicles to support your daily operations and long-term growth.</p>
+          <p class="lede" data-rv>Every business has unique transportation needs. From one vehicle to a complete fleet, our dedicated <br class="br-lg">team helps you find the right vehicles to support your daily operations and long-term growth.</p>
           <div class="fleet__cta" data-rv>
             <a class="btn btn--solid" href="fleet">Explore fleet solutions <svg class="ic"><use href="#i-arrow-right"/></svg></a>
           </div>
