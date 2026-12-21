@@ -285,8 +285,8 @@
           <h2 class="h2" id="media-title" data-rv>What&rsquo;s new at Mitsubishi.</h2>
           <div class="media__cta" data-rv><a class="btn btn--solid" href="media">Discover more <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
           <figure class="media__preview mask" id="mediaPreview" aria-hidden="true">
-            <img src="assets/img/web/sportero-blog.jpg" alt="" width="1200" height="990" loading="lazy">
-            <img src="assets/img/web/p_190725_m_1206_img_01.png" alt="" width="1200" height="800" loading="lazy">
+            <img src="assets/img/web/sportero-blog.webp" alt="" width="1200" height="990" loading="lazy">
+            <img src="assets/img/web/p_190725_m_1206_img_01.webp" alt="" width="1200" height="800" loading="lazy">
             <img src="assets/img/web/cq5dam.web_.1280.1280.jpeg" alt="" width="1280" height="1024" loading="lazy">
           </figure>
         </div>

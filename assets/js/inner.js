@@ -398,6 +398,7 @@ const rot = (w, a) => { const k = +w.dataset.k || 1; w.style.transform = k === 1
     const all = $$('article.art[data-id]'); if (!all.length) return;
     const q = new URLSearchParams(location.search), kind = q.get('k') === 'blog' ? 'blog' : 'news';
     const a = all.find(x => x.dataset.kind === kind && x.dataset.id === q.get('id')) || all.find(x => x.dataset.kind === kind) || all[0];
+    const h = a.querySelector('h2.art__t'); if (h) { const h1 = document.createElement('h1'); h1.className = h.className; h1.innerHTML = h.innerHTML; h.replaceWith(h1); }
     a.hidden = false; document.title = a.dataset.title + ' | Mitsubishi Motors Libya';
   })();
 
@@ -589,13 +590,13 @@ document.querySelectorAll("[data-xg]").forEach(sl => {
   const imgs = [...document.querySelectorAll(".xg__track img")]; if (!imgs.length) return;
   const ic = n => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   const box = document.createElement("div"); box.className = "lb"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer");
-  box.innerHTML = '<button type="button" class="lb__x" aria-label="Close">' + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="lb__n lb__n--p" aria-label="Previous image">' + ic("arrow-left") + '</button><img class="lb__img" alt=""><button type="button" class="lb__n lb__n--n" aria-label="Next image">' + ic("arrow-right") + '</button><p class="lb__c" aria-live="polite"></p>';
+  box.innerHTML = '<button type="button" class="lb__x" aria-label="Close">' + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="lb__n lb__n--p" aria-label="Previous image">' + ic("arrow-left") + '</button><button type="button" class="lb__n lb__n--n" aria-label="Next image">' + ic("arrow-right") + '</button><p class="lb__c" aria-live="polite"></p>';
   document.body.appendChild(box);
-  const pic = box.querySelector(".lb__img"), cnt = box.querySelector(".lb__c"), btns = [...box.querySelectorAll("button")], [x, p, n] = [box.querySelector(".lb__x"), box.querySelector(".lb__n--p"), box.querySelector(".lb__n--n")];
+  const pic = Object.assign(document.createElement("img"), { className: "lb__img" }), cnt = box.querySelector(".lb__c"), btns = [...box.querySelectorAll("button")], [x, p, n] = [box.querySelector(".lb__x"), box.querySelector(".lb__n--p"), box.querySelector(".lb__n--n")];
   let set = [], i = 0, opener = null;
   const show = k => { i = (k + set.length) % set.length; const im = set[i]; pic.src = im.currentSrc || im.src; pic.alt = im.alt; cnt.textContent = set.length > 1 ? (i + 1) + " / " + set.length : ""; p.hidden = n.hidden = set.length < 2; };
-  const open = im => { opener = im; set = [...im.closest(".xg__track").querySelectorAll("img")]; show(set.indexOf(im)); box.hidden = false; document.documentElement.classList.add("lb-open"); x.focus(); };
-  const close = () => { box.hidden = true; document.documentElement.classList.remove("lb-open"); pic.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); };
+  const open = im => { opener = im; set = [...im.closest(".xg__track").querySelectorAll("img")]; show(set.indexOf(im)); box.insertBefore(pic, n); box.hidden = false; document.documentElement.classList.add("lb-open"); x.focus(); };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove("lb-open"); pic.remove(); if (opener) opener.focus({ preventScroll: true }); };
   imgs.forEach(im => { im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Enlarge image: " + im.alt); im.addEventListener("click", () => open(im)); im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(im); } }); });
   p.addEventListener("click", () => show(i - 1)); n.addEventListener("click", () => show(i + 1)); x.addEventListener("click", close);
   box.addEventListener("click", e => { if (e.target === box) close(); });
