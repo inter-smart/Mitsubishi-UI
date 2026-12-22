@@ -142,8 +142,10 @@ const rot = (w, a) => { const k = +w.dataset.k || 1; w.style.transform = k === 1
       // wheels roll with the car's travel (cars face left: moving left rolls them forward); a ticker keeps them in sync with whatever moves the car
       const wheels = $$('.wheel', car), roll = () => { const x = gsap.getProperty(car, 'xPercent') * car.offsetWidth / 100; wheels.forEach(w => rot(w, (x / (w.offsetWidth / 1.68)) * 180 / Math.PI)); };
       if (wheels.length) gsap.ticker.add(roll);
-      gsap.fromTo(car, { xPercent: left ? -40 : 40, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 70%', end: 'top 15%', scrub: .6 } });
-      gsap.to(car, { xPercent: left ? 8 : -8, ease: 'none', scrollTrigger: { trigger: row, start: 'center center', end: 'bottom top', scrub: true } });
+      // one timeline owns xPercent: two separate scrubbed tweens on it overwrote each other when scrolling back out (glitch). Durations are scroll distance in viewport heights.
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: row, start: 'top 70%', end: 'bottom top', scrub: .6 } })
+        .fromTo(car, { xPercent: left ? -40 : 40, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'power3.out', duration: .55 })
+        .fromTo(car, { xPercent: 0 }, { xPercent: left ? 12 : -12, duration: 1 }, .7); // explicit 0 start: a plain .to() inherited the entry's +-40 start and jumped
     });
     // marquee
     $$('[data-marquee]').forEach(m => gsap.to(m, { xPercent: -50, ease: 'none', duration: 40, repeat: -1 }));

@@ -51,7 +51,7 @@
   </div>
   
 </section>
-<section class="vrow vrow--undefined" id="v-pajero-sport" style="--ac:#3a7bd5" aria-labelledby="vr-pajero-sport">
+<section class="vrow vrow--a" id="v-pajero-sport" style="--ac:#3a7bd5" aria-labelledby="vr-pajero-sport">
   <div class="vrow__bg" data-parallax><img src="assets/img/pajero-banner.webp" alt="" width="2000" height="1422" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
   <div class="wrap vrow__in">
     <p class="vrow__no" data-a>04 / 07</p>
@@ -63,7 +63,7 @@
   
 </section>
 <section class="vrow vrow--b" id="v-montero-sport" style="--ac:#8a8f98" aria-labelledby="vr-montero-sport">
-  <div class="vrow__bg" data-parallax><img src="assets/img/pajero-banner.webp" alt="" width="2000" height="1422" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
+  <div class="vrow__bg" data-parallax><img src="assets/img/story-montero-sport.webp" alt="" width="2900" height="1590" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
   <div class="wrap vrow__in">
     <p class="vrow__no" data-a>05 / 07</p>
     <h2 class="big vrow__name" data-split id="vr-montero-sport">Montero Sport</h2>
@@ -73,15 +73,7 @@
   </div>
   
 </section>
-<div class="wrap" style="padding-bottom:28px"><p class="note note--dark">Note: Vehicle images are for representational purposes only and are not actual vehicle images</p></div>
-<section class="strip">
-  <div class="wrap strip__in"><div><p class="eyebrow" data-a>Find your fit</p><h2 class="h2" data-split>Compare the variants</h2><p class="lede" data-a>Put engines, drivetrains and trims side by side before you decide.</p></div><div data-a><a class="btn btn--solid" href="compare">Compare variants <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
-</section>
-
-<section class="cta" aria-labelledby="cta-t">
-  <div class="cta__bg" data-parallax><img src="assets/img/drive.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async"></div><div class="cta__shade"></div>
-  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Make an Enquiry</h2><p class="lede" data-a>Speak to our team about the vehicle that suits you.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
-</section><section class="vrow vrow--c" id="v-outlander" style="--ac:#c7ccd4" aria-labelledby="vr-outlander">
+<section class="vrow vrow--c" id="v-outlander" style="--ac:#c7ccd4" aria-labelledby="vr-outlander">
   <div class="vrow__bg" data-parallax><img src="assets/img/story-outlander.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="vrow__shade"></div>
   <div class="wrap vrow__in">
     <p class="vrow__no" data-a>06 / 07</p>
@@ -103,8 +95,15 @@
   </div>
   
 </section>
+<div class="wrap" style="padding-bottom:28px"><p class="note note--dark">Note: Vehicle images are for representational purposes only and are not actual vehicle images</p></div>
+<section class="strip">
+  <div class="wrap strip__in"><div><p class="eyebrow" data-a>Find your fit</p><h2 class="h2" data-split>Compare the variants</h2><p class="lede" data-a>Put engines, drivetrains and trims side by side before you decide.</p></div><div data-a><a class="btn btn--solid" href="compare">Compare variants <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+</section>
 
-</div>
+<section class="cta" aria-labelledby="cta-t">
+  <div class="cta__bg" data-parallax><img src="assets/img/drive.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async"></div><div class="cta__shade"></div>
+  <div class="wrap cta__in"><p class="eyebrow" data-a>Get in touch</p><h2 class="big cta__t" data-split id="cta-t">Make an Enquiry</h2><p class="lede" data-a>Speak to our team about the vehicle that suits you.</p><div data-a><a class="btn btn--solid" href="contact">Enquire now <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div>
+</section></div>
 <?php include "includes/footer.php"; ?>
 <script src="assets/js/inner.min.js"></script>
 <?php include "includes/footer-end.php"; ?>
