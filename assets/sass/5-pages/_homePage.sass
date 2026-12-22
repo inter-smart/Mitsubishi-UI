@@ -1974,10 +1974,6 @@ html.snap .fleet__intro
     .story__ticks button
       width: 16px !important
 
-    // the arrows and ticks do not fit beside the heading on phones: let them drop to their own row
-    .story__head
-      flex-wrap: wrap
-      gap: 12px
 
 :where(#pageWrapper.homePage)
   // Mitsubishi in Libya: the text under the vehicle name shows with its slide, no reveal animation
@@ -2750,3 +2746,10 @@ html.snap .media__preview
 @keyframes storyTick
   to
     width: 100%
+
+// the arrows and ticks do not fit beside the heading: let them drop to their own row
+@media (max-width: 720px)
+  :where(#pageWrapper.homePage)
+    .story__head
+      flex-wrap: wrap
+      gap: 12px

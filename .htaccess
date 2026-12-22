@@ -16,6 +16,9 @@ RedirectMatch 404 ^/(.*/)?php-vendor/
   RewriteRule ^([^.]+)$ $1.php [L]
 </IfModule>
 
+# --- Wrong URLs show 404.php. This path is for local WAMP only; build-live.js replaces it with /404.php ---
+ErrorDocument 404 /AI_Build/Mitsubishi-UI/404.php
+
 # --- Indexing: remove this block (and the meta tag in main.php and robots.txt) at go-live ---
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"

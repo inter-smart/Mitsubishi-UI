@@ -732,3 +732,28 @@
       height: 25px
       padding-block: 11px
       background-clip: content-box
+
+// dealer band below desktop: photo on top, text under it, so the copy never sits on the car
+@media (max-width: 1023px)
+  :where(#pageWrapper.aboutPage)
+    .dealer
+      flex-direction: column
+      min-height: 0
+      padding-top: 0
+
+    .dealer__bg
+      position: relative
+      inset: auto
+      z-index: 0
+      width: 100%
+      aspect-ratio: 16 / 10
+      overflow: hidden
+      margin-bottom: 32px
+
+    // taller than its box so the parallax shift never shows a gap
+    .dealer__bg img
+      height: 116%
+      margin-top: -5%
+
+    .dealer__shade
+      display: none

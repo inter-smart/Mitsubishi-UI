@@ -147,6 +147,12 @@
   .cn__three+.cn__soc
     margin-top: 36px
 
+// two columns cut off the select text on phones
+@media (max-width: 520px)
+  :where(#pageWrapper.contactPage)
+    .cn__form .form
+      grid-template-columns: 1fr
+
 @media (min-width: 1000px)
   :where(#pageWrapper.contactPage)
     .cn__three
